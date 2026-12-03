@@ -107,6 +107,43 @@ Antes de 04/12, execute `excluirTestes` e depois `alternarModoTeste` (para **des
 
 > Opcional: o `site/index.html` pode ser publicado no GitHub Pages. Para isso, defina `ENDPOINT = 'URL /exec'` no arquivo ou abra a página com `?api=URL`. O formulário servido pelo próprio Apps Script continua sendo o caminho recomendado, porque não depende de CORS.
 
+## 2-B. Versão Google Forms (mesmo banco, mesmas pastas, mesmo PDF)
+
+`apps-script/FormsGoogle.gs` já vem dentro do `PremioTJAC_TudoEmUm.gs`. Ele monta o formulário no Google Forms, na pasta do banco, com a mesma estrutura do formulário do CNJ. Cada envio:
+
+- é gravado nas mesmas abas (`Recursos`, `Itens`, `Impugnacoes`);
+- tem os anexos movidos para `01_Anexos_Recursos/<código - unidade>/<ID>/`;
+- gera o registro em PDF em `02_Registros_PDF/`;
+- envia o PDF ao **e-mail verificado** do respondente (e à `EMAIL_COPIA`).
+
+**Instalação (no projeto do Apps Script já implantado):**
+
+1. Substitua o conteúdo do script pelo novo `PremioTJAC_TudoEmUm.gs` e salve. As propriedades (planilha, pasta, modo de teste) são mantidas.
+2. Execute **`criarFormularioGoogle`** e autorize o acesso ao Google Forms. O formulário tem 87 seções e 473 perguntas; a criação leva de 1 a 3 minutos. O registro de execução mostra os links de edição e de resposta.
+3. No editor do Forms, ajuste o que o Google não permite fazer por script:
+   - **Uploads:** converta as **8 perguntas marcadas "[ANEXO]"** (uma por eixo e uma na impugnação) para o tipo **"Upload de arquivo"**. Use até 10 arquivos de 10 MB cada. Não altere o título da pergunta: o sistema localiza as respostas pelo título.
+   - **Tema:** em *Personalizar tema*, use a cor **#A01027** e a imagem de cabeçalho `assets/logo_pjac.png`.
+   - **Configurações:** confira "Restringir a usuários do TJAC" e "Coletar e-mails: Verificado". O script tenta ligar as duas opções.
+4. Execute **`agendarPrazoGoogleForm`** para abrir o formulário em 04/12 00h00 e fechá-lo em 07/12 23h59min59s.
+
+**Diferenças em relação ao App da Web (limites do Google Forms):**
+
+| Tema | App da Web | Google Forms |
+|---|---|---|
+| Itens recorridos | lista de caixas (1.1) que abre um bloco por item | pergunta "Deseja apresentar recurso referente ao Nº …?" que abre a seção do item |
+| Prazo | o envio é bloqueado fora do prazo | o formulário abre e fecha automaticamente; envio fora do prazo é marcado `INTEMPESTIVO` |
+| Preclusão | o 2º envio é bloqueado | o 2º envio é gravado como `INADMISSÍVEL — PRECLUSÃO CONSUMATIVA` e não gera nova preclusão |
+| Dígito do nº CNJ e quantidade de processos | o envio é bloqueado | o envio é gravado como `RECEBIDO COM PENDÊNCIAS`, que aparecem no PDF e no e-mail |
+| Anexos | um campo por item | um campo por eixo (o arquivo deve ser nomeado com o Nº do item) |
+| Identificação | código enviado ao e-mail | login Google do TJAC e e-mail verificado |
+| Servidores na impugnação | ilimitados | até 5 por envio (pode-se enviar mais de uma impugnação) |
+
+Teste com simulador do FormApp:
+
+```bash
+AGORA=2026-12-05T10:00:00-05:00 node testes/teste_forms.js apps-script/PremioTJAC_TudoEmUm.gs
+```
+
 ### Atualizar a lista de unidades ou os indicadores
 
 ```bash

@@ -57,13 +57,13 @@ var CABECALHOS = {
 
 // Matriz do Anexo I (espelha dados/indicadores.json; usada na validação do servidor).
 var EIXOS = {
-  '1G_GERAIS': { titulo: 'Indicadores Gerais do 1º Grau', itens: [[1, 'IAD-C', 120], [2, 'TPL', 60], [3, 'METAS', 130], [4, 'IREA', 40], [5, 'ISU', 70], [6, 'IRASP', 120]] },
-  '1G_TEMATICOS': { titulo: 'Indicadores Temáticos do 1º Grau', itens: [[7, 'TPL-VDF', 30], [8, 'TPL-FEM', 30], [9, 'TM-MPU', 40], [10, 'TPL-Saúde', 40], [11, 'ICAP', 40], [12, 'IAD-Amb', 30], [13, 'IJ-Amb', 30], [14, 'IPV-PR/LC-SEEU', 60], [15, 'IEP-TP', 30], [16, 'I-ACS', 20], [17, 'C-AI', 20]] },
-  '2G_GERAIS': { titulo: 'Indicadores Gerais do 2º Grau - Gabinetes', itens: [[18, 'IAD-C-2G', 120], [19, 'TPL-2G', 60], [20, 'METAS-2G', 160], [21, 'IREA-2G', 70], [22, 'ISU-2G', 50]] },
-  '2G_TEMATICOS': { titulo: 'Indicadores Temáticos do 2º Grau', itens: [[23, 'TPL-Saúde-2G', 20], [24, 'IAD-Amb-2G', 30], [25, 'IJ-Amb-2G', 20]] },
-  '2G_PRECEDENTES': { titulo: 'Precedentes Qualificados (2º Grau)', itens: [[26, 'IRDR/IAC-SUS', 20], [27, 'IRDR/IAC-TESE', 50]] },
-  'SEJUD': { titulo: 'Índice de Desempenho da Secretaria Judiciária (SEJUD)', itens: [[28, 'ISJ', 650]] },
-  'VPRES': { titulo: 'Índice de Desempenho da Vice-Presidência', itens: [[29, 'IAD-VPRES', 120], [30, 'TPL-VPRES', 120], [31, 'TPL-Saúde-VPRES', 40], [32, 'ISU-VPRES', 70]] }
+  "1G_GERAIS": { titulo: "Indicadores Gerais do 1º Grau", itens: [[1, "IAD-C", 120, "Índice de Atendimento à Demanda - Critério Conjugado"], [2, "TPL", 60, "Tempo Médio de Duração dos Processos Pendentes Líquidos"], [3, "METAS", 130, "Índice de Cumprimento das Metas Nacionais do CNJ"], [4, "IREA", 40, "Índice de Redução de Processos Antigos"], [5, "ISU", 70, "Índice de Saneamento e/ou Consistência de Dados"], [6, "IRASP", 120, "Índice de Alimentação e Correção de Sistemas Prioritários - CNIUPS/SNA e CNIEP"]] },
+  "1G_TEMATICOS": { titulo: "Indicadores Temáticos do 1º Grau", itens: [[7, "TPL-VDF", 30, "Tempo Médio do Pendente Líquido nos Processos de Violência Doméstica e Familiar contra a Mulher"], [8, "TPL-FEM", 30, "Tempo Médio do Pendente Líquido nos Processos de Feminicídio"], [9, "TM-MPU", 40, "Tempo Médio de Medidas Protetivas de Urgência"], [10, "TPL-Saúde", 40, "Tempo Médio do Pendente Líquido nos Processos de Judicialização da Saúde"], [11, "ICAP", 40, "Índice de Celeridade Processual na Tramitação das Ações Penais"], [12, "IAD-Amb", 30, "Índice de Atendimento à Demanda - Ambiental"], [13, "IJ-Amb", 30, "Índice de Julgamento de Ações Ambientais Ingressadas até 31.12.2022"], [14, "IPV-PR/LC-SEEU", 60, "Índice de Julgamento dos Incidentes de Progressão de Regime e Livramento Condicional Vencidos no SEEU"], [15, "IEP-TP", 30, "Índice de Extinção da Pena"], [16, "I-ACS", 20, "Índice de Realização de Audiências Concentradas Infracionais em 30.11.2026"], [17, "C-AI", 20, "Celeridade processual na tramitação de ato infracional (percentual de casos concluídos em até 180 dias)"]] },
+  "2G_GERAIS": { titulo: "Indicadores Gerais do 2º Grau - Gabinetes", itens: [[18, "IAD-C-2G", 120, "Índice de Atendimento à Demanda - Critério Conjugado (2º grau)"], [19, "TPL-2G", 60, "Tempo Médio de Duração dos Processos Pendentes Líquidos (2º grau)"], [20, "METAS-2G", 160, "Índice de Cumprimento das Metas Nacionais do CNJ (2º grau)"], [21, "IREA-2G", 70, "Índice de Redução de Processos Antigos (2º grau)"], [22, "ISU-2G", 50, "Índice de Saneamento e/ou Consistência de Dados (2º grau)"]] },
+  "2G_TEMATICOS": { titulo: "Indicadores Temáticos do 2º Grau", itens: [[23, "TPL-Saúde-2G", 20, "Tempo Médio do Pendente Líquido nos Processos de Judicialização da Saúde (2º grau)"], [24, "IAD-Amb-2G", 30, "Índice de Atendimento à Demanda Ambiental (2º grau)"], [25, "IJ-Amb-2G", 20, "Índice de Julgamento de Ações Ambientais Ingressadas até 31.12.2022 (2º grau)"]] },
+  "2G_PRECEDENTES": { titulo: "Precedentes Qualificados (2º Grau)", itens: [[26, "IRDR/IAC-SUS", 20, "IRDR/IAC suscitado/admitido no período (10 pts por evento, até 2)"], [27, "IRDR/IAC-TESE", 50, "IRDR/IAC julgado com tese fixada no período (25 pts por evento, até 2)"]] },
+  "SEJUD": { titulo: "Índice de Desempenho da Secretaria Judiciária (SEJUD)", itens: [[28, "ISJ", 650, "Índice de Desempenho da Secretaria Judiciária"]] },
+  "VPRES": { titulo: "Índice de Desempenho da Vice-Presidência", itens: [[29, "IAD-VPRES", 120, "Índice de Atendimento à Demanda - VPRES"], [30, "TPL-VPRES", 120, "Tempo Médio do Pendente Líquido - VPRES"], [31, "TPL-Saúde-VPRES", 40, "Tempo Médio do Pendente Líquido - Saúde - VPRES"], [32, "ISU-VPRES", 70, "Índice de Saneamento e/ou Consistência de Dados - VPRES"]] }
 };
 var CATEGORIAS = {
   '1G': { rotulo: 'Unidade judiciária de 1º grau', eixos: ['1G_GERAIS', '1G_TEMATICOS'], avaliada: true },
@@ -140,7 +140,9 @@ function recursoAnterior_(codigo) {
   var linhas = tabela_('Recursos');
   for (var i = 0; i < linhas.length; i++) {
     var r = linhas[i];
-    if (String(r.codigo_unidade) === String(codigo) && r.teste !== 'SIM' && String(r.situacao).toUpperCase() !== 'ANULADO') return r;
+    var sit = String(r.situacao).toUpperCase();
+    // Só o primeiro recurso válido gera preclusão: anulados, testes e envios já rejeitados não contam.
+    if (String(r.codigo_unidade) === String(codigo) && r.teste !== 'SIM' && sit !== 'ANULADO' && sit.indexOf('INADMISS') !== 0 && sit.indexOf('INTEMPEST') !== 0) return r;
   }
   return null;
 }
@@ -242,7 +244,7 @@ function apiEnviarRecurso_(d) {
           var bytes = Math.floor(String(a.base64 || '').length * 3 / 4); totalBytes += bytes;
           if (bytes > CONFIG.LIMITE_ARQ_MB * 1048576) erros.push(rot + ': arquivo ' + a.nome + ' acima de ' + CONFIG.LIMITE_ARQ_MB + ' MB.');
         });
-        var item = { eixo: chave, n: def[0], sigla: def[1], nome: it.nome || def[1], pontosMax: def[2], fundamentacao: fund.trim(), evid: ev, processos: procs, arquivos: it.arquivos || [] };
+        var item = { eixo: chave, n: def[0], sigla: def[1], nome: def[3] || it.nome || def[1], pontosMax: def[2], fundamentacao: fund.trim(), evid: ev, processos: procs, arquivos: it.arquivos || [] };
         reg.itens.push(item); itens.push(item);
       });
     }
@@ -402,6 +404,9 @@ function htmlRegistroRecurso_(rec, decisoes) {
   h.push('<html><head><meta charset="utf-8">' + cssDoc_() + '</head><body>');
   h.push(cabecalhoDoc_('Registro ' + titulo, rec.dataHora));
   if (rec.teste) h.push('<div class="teste">ENVIO DE TESTE — SEM VALOR JURÍDICO</div>');
+  if (rec.situacaoRecebimento) h.push('<div class="decisao"><b>Situação no recebimento:</b> ' + esc_(rec.situacaoRecebimento) +
+    (rec.pendencias && rec.pendencias.length ? '<br><b>Pendências apontadas automaticamente:</b><ul>' + rec.pendencias.map(function (p) { return '<li>' + esc_(p) + '</li>'; }).join('') + '</ul>' : '') +
+    (rec.origem ? '<br>Origem: ' + esc_(rec.origem) : '') + '</div>');
   h.push('<h1>' + esc_(titulo) + '</h1>');
   h.push('<div class="q">Informe o código da sua unidade</div><div class="r">' + esc_(u.codigo) + '</div>');
   h.push('<h2>Identificação do Respondente</h2>');
