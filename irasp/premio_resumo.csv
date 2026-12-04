@@ -1,0 +1,4 @@
+Componente,Edição,Período,Pontos máximos,Universo,ID exigível,IPr,IFPr,Sem inspeção,Aguardando envio,Cumprimento (%),Pontos (situação atual),Regra zero acionada,Próximo prazo,Fonte,Data de referência
+CNIEP,Prêmio CNJ 2027,set/2026 a jun/2027,30,8,16,16,0,0,4,100.0,30,Não,2026-12-07,API de dados abertos do CNIEP/CNJ (Geopresídios),2026-12-04
+CNIUPS fechado,Prêmio CNJ 2027,5º bim/2026 a 3º bim/2027,20,8,8,8,0,0,0,100.0,20,Não,2027-01-11,Exportação do CNIUPS (meio fechado): cniups_fechado.csv,2026-12-04
+CNIUPS aberto,Prêmio CNJ 2027,2º sem/2026 e 1º sem/2027,10,21,0,0,0,0,0,,,Não se aplica,2027-01-11,Exportação do CNIUPS (meio aberto): cniups_aberto.csv,2026-12-04
