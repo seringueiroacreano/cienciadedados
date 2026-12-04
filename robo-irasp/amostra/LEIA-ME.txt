@@ -1,0 +1,2 @@
+Retrato de 04/12/2026 dos CSV do Prêmio CNJ, para conferir o painel antes da primeira execução do robô.
+O painel usa dados-irasp/irasp (parâmetro Premio_Caminho).
