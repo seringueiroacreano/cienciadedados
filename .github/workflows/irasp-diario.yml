@@ -1,8 +1,10 @@
-name: Robô IRASP (SNA e CNIEP)
+name: Robô IRASP (SNA, CNIEP e inspeções do Prêmio CNJ)
 
 # Todo dia às 7h no Acre (12h UTC) o robô consulta os painéis SNA da COGER/TJAC e a API de
 # dados abertos do CNIEP/CNJ, calcula os pontos do IRASP e publica os CSV na ramificação
 # "dados-irasp". O painel Power BI lê esses CSV na atualização agendada.
+# Também calcula as inspeções do Prêmio CNJ (CNIEP pela API; CNIUPS pelas exportações em
+# robo-irasp/entradas/cniups, que o usuário envia à mão).
 # Observação: o GitHub pode atrasar execuções agendadas em alguns minutos nos horários de pico.
 on:
   schedule:
@@ -31,7 +33,7 @@ jobs:
         run: python -m unittest discover -s testes -t .
         working-directory: robo-irasp
 
-      - name: Coletar SNA e CNIEP e calcular pontos
+      - name: Coletar SNA, CNIEP e CNIUPS e calcular pontos
         run: python -m robo_irasp "$GITHUB_WORKSPACE/novo"
         working-directory: robo-irasp
 

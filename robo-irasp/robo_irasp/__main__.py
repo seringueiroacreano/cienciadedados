@@ -4,6 +4,8 @@ Gera, em PASTA_DE_SAIDA, os CSV que o painel Power BI lê (mesmos cabeçalhos da
 planilha) e a memória de cálculo:
   apuracoes.csv   pontuacao.csv   situacao.csv   sintese.csv
   memoria_sna.csv memoria_cniep.csv status.json
+e o monitoramento das inspeções do Prêmio CNJ (CNIEP e CNIUPS, nível Tribunal):
+  premio_resumo.csv premio_matriz.csv premio_alertas.csv
 """
 import argparse
 import csv
@@ -13,7 +15,7 @@ import os
 import sys
 from zoneinfo import ZoneInfo
 
-from . import cniep, sna
+from . import cniep, premio_cnj, sna
 
 ACRE = ZoneInfo("America/Rio_Branco")
 COMPONENTES_SNA = ["SNA a", "SNA b.1", "SNA b.2", "SNA c"]
@@ -33,6 +35,8 @@ def main(argv=None):
     p.add_argument("saida")
     p.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "..", "config.json"))
     p.add_argument("--hoje", help="data de referência AAAA-MM-DD (para testes)")
+    p.add_argument("--cniups", default=os.path.join(os.path.dirname(__file__), "..", "entradas", "cniups"),
+                   help="pasta com as exportações do CNIUPS (xlsx ou CSV enxuto)")
     args = p.parse_args(argv)
 
     with open(args.config, encoding="utf-8") as f:
@@ -54,6 +58,7 @@ def main(argv=None):
         pts_sna, mem_sna, uf_sna = {}, [], {}
 
     # ---- CNIEP ----
+    brutos_cniep = None
     try:
         brutos_cniep = cniep.coletar(cfg["cniep"])
         pts_cniep, mem_cniep, uf_cniep, al = cniep.calcular(cfg["cniep"], brutos_cniep, hoje)
@@ -61,6 +66,15 @@ def main(argv=None):
     except Exception as erro:
         erros.append(f"CNIEP: {erro}")
         pts_cniep, mem_cniep, uf_cniep = {}, [], {}
+
+    # ---- Prêmio CNJ: inspeções CNIEP e CNIUPS (nível Tribunal) ----
+    try:
+        mat_premio, res_premio, al_premio, err = premio_cnj.calcular(
+            cfg["premio_cnj"], brutos_cniep, args.cniups, hoje)
+        erros += [f"Prêmio CNJ {e}" for e in err]
+    except Exception as erro:
+        erros.append(f"Prêmio CNJ: {erro}")
+        mat_premio, res_premio, al_premio = [], [], []
 
     if erros and not (pts_sna or pts_cniep):
         print("\n".join(erros), file=sys.stderr)
@@ -138,6 +152,14 @@ def main(argv=None):
                 "Pontos", "Fonte atualizada em"])
     if mem_cniep:
         gravar_csv(os.path.join(args.saida, "memoria_cniep.csv"), mem_cniep, list(mem_cniep[0]))
+
+    if res_premio:
+        gravar_csv(os.path.join(args.saida, "premio_resumo.csv"), res_premio, list(res_premio[0]))
+        gravar_csv(os.path.join(args.saida, "premio_matriz.csv"), mat_premio, list(mat_premio[0]))
+        gravar_csv(os.path.join(args.saida, "premio_alertas.csv"), al_premio,
+                   ["Nível", "Componente", "Unidade", "Mensagem", "Prazo"])
+        alertas += [f"Prêmio CNJ ({a['Componente']}): {a['Unidade']}: {a['Mensagem']}"
+                    for a in al_premio if a["Nível"] == "Crítico"]
 
     status = {"executado_em": agora.isoformat(), "data_referencia": hoje.isoformat(),
               "componentes_automaticos": automaticos, "erros": erros, "alertas": alertas}
