@@ -68,5 +68,120 @@
     },
     "_fora": "Estabelecimentos do AC no CNIEP deixados fora do cálculo (sem inspeção registrada; confirmar se são de responsabilidade do TJAC).",
     "fora_do_calculo": [5327, 4768]
+  },
+
+  "premio_cnj": {
+    "_leia": "Prêmio CNJ de Qualidade (nível Tribunal). Troque datas e faixas a cada edição. Regras em robo_irasp/premio_cnj.py.",
+    "cniep": {
+      "edicao": "Prêmio CNJ 2027",
+      "periodo_texto": "set/2026 a jun/2027",
+      "inicio": "2026-09",
+      "fim": "2027-06",
+      "data_limite": "2027-07-15",
+      "prazo_dia": 5,
+      "pontos_maximos": 30,
+      "faixas": [
+        {
+          "minimo": 95.0,
+          "pontos": 30
+        },
+        {
+          "minimo": 85.0,
+          "pontos": 15
+        }
+      ],
+      "_regra_zero": "true = um mês sem inspeção em qualquer estabelecimento zera o item (Anexo I do Prêmio 2026). Confirmar no Anexo I da edição 2027.",
+      "regra_zero": true,
+      "fora_do_calculo": [
+        5327,
+        4768
+      ]
+    },
+    "cniups_fechado": {
+      "edicao": "Prêmio CNJ 2027",
+      "periodo_texto": "5º bim/2026 a 3º bim/2027",
+      "inicio": "2026-5",
+      "fim": "2027-3",
+      "prazo_dia": 10,
+      "pontos_maximos": 20,
+      "faixas": [
+        {
+          "minimo": 95.0,
+          "pontos": 20
+        },
+        {
+          "minimo": 85.0,
+          "pontos": 10
+        }
+      ],
+      "regra_zero": false,
+      "estabelecimentos": [
+        "CENTRO SOCIEDUCATIVO MOCINHA MAGALHÃES",
+        "CENTRO SOCIOEDUCATIVO ACRE",
+        "CENTRO SOCIOEDUCATIVO ALTO ACRE - ISE/AC",
+        "CENTRO SOCIOEDUCATIVO AQUIRY",
+        "CENTRO SOCIOEDUCATIVO FEIJÓ",
+        "CENTRO SOCIOEDUCATIVO JURUÁ",
+        "CENTRO SOCIOEDUCATIVO PURUS",
+        "CENTRO SOCIOEDUCATIVO SANTA JULIANA"
+      ],
+      "_fora_do_prazo": "A exportação do CNIUPS não traz a data de finalização. Liste aqui as inspeções finalizadas depois do prazo: {\"unidade\": \"...\", \"periodo\": [2026, 6]}",
+      "fora_do_prazo": []
+    },
+    "cniups_aberto": {
+      "edicao": "Prêmio CNJ 2027",
+      "periodo_texto": "2º sem/2026 e 1º sem/2027",
+      "semestres": [
+        [
+          2026,
+          2
+        ],
+        [
+          2027,
+          1
+        ]
+      ],
+      "prazo_dia": 10,
+      "pontos_maximos": 10,
+      "_faixas": "UF com até 100 municípios (b.1).",
+      "faixas": [
+        {
+          "minimo": 90.0,
+          "pontos": 10
+        },
+        {
+          "minimo": 70.0,
+          "pontos": 6
+        },
+        {
+          "minimo": 50.0,
+          "pontos": 4
+        }
+      ],
+      "_municipios": "Municípios com programa de meio aberto ativo (Santa Rosa do Purus fora: sem programa; confirmar o registro da inatividade no CNIUPS).",
+      "municipios_com_programa": [
+        "ACRELÂNDIA",
+        "ASSIS BRASIL",
+        "BRASILÉIA",
+        "BUJARI",
+        "CAPIXABA",
+        "CRUZEIRO DO SUL",
+        "EPITACIOLÂNDIA",
+        "FEIJÓ",
+        "JORDÃO",
+        "MÂNCIO LIMA",
+        "MANOEL URBANO",
+        "MARECHAL THAUMATURGO",
+        "PLÁCIDO DE CASTRO",
+        "PORTO ACRE",
+        "PORTO WALTER",
+        "RIO BRANCO",
+        "RODRIGUES ALVES",
+        "SENA MADUREIRA",
+        "SENADOR GUIOMARD",
+        "TARAUACÁ",
+        "XAPURI"
+      ]
+    }
   }
 }
