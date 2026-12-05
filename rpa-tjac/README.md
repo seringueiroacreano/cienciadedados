@@ -36,3 +36,15 @@ Cada execução concluída cria uma pasta com data e hora UTC.
 O Power BI virtualiza linhas e colunas. O script percorre a grade nos dois eixos e valida a presença de todas as células esperadas antes de gravar os arquivos. Uma coleta incompleta termina com erro. Alterações de layout ou nos controles do Power BI podem exigir atualização dos seletores.
 
 A tabela preserva células vazias. Quando um selo for exibido apenas como imagem, consulte a categoria em `classificacao.csv`.
+
+## Painel web
+
+O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele consulta o Supabase e usa a coleta validada incluída no projeto quando o banco está indisponível.
+
+Para enviar uma nova coleta, configure `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no ambiente do importador. Execute a partir da pasta `rpa-tjac`:
+
+```bash
+python importar.py /caminho/da/coleta --supabase
+```
+
+A definição da tabela e da política de leitura está em `supabase.sql`. O frontend usa apenas a chave publicável, em `web/supabase.json`.

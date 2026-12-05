@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#005a60">
+<title>Prêmio de Qualidade TJAC 2026 · Unidades Judiciárias</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-content">
+    <img src="tjac.png" alt="Poder Judiciário do Estado do Acre" class="logo">
+    <div><h1>Prêmio de Qualidade TJAC 2026</h1><p>Unidades Judiciárias</p></div>
+    <div class="period"><span>Período de apuração</span><strong>Janeiro a novembro de 2026</strong><small id="updated"></small></div>
+  </div>
+</header>
+<main>
+<nav aria-label="Seções do painel"><a href="#visao">Visão geral</a><a href="#detalhes">Tabela de metas</a></nav>
+<form class="surface filters" id="filters">
+  <h2>Filtros</h2>
+  <label>Grau <select id="grau"><option value="">Todos os graus</option></select></label>
+  <label>Unidade Judiciária <select id="unidade"><option value="">Todas as unidades</option></select></label>
+  <label>Classificação <select id="classe"><option value="">Todas as classificações</option></select></label>
+  <button id="clear" type="button" class="secondary">Limpar filtros</button>
+</form>
+<p id="status" role="status"></p>
+<section id="visao" aria-label="Visão geral">
+  <div id="awards" class="awards"></div>
+  <div class="charts">
+    <section class="surface chart"><h2>Pontuação por Unidade Judiciária</h2><div id="points" class="bars" tabindex="0"></div></section>
+    <section class="surface chart"><h2>Classificação por Unidade Judiciária</h2><div id="ranking" class="bars" tabindex="0"></div></section>
+  </div>
+</section>
+<section class="surface details" id="detalhes">
+  <div class="section-heading"><div><h2>Metas e pontuação</h2><p id="count"></p></div><button type="button" id="export">Baixar CSV</button></div>
+  <div class="table-wrap" tabindex="0"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div>
+</section>
+</main>
+<footer><a id="source" target="_blank" rel="noopener">Consultar painel oficial no Power BI</a></footer>
+</body></html>
