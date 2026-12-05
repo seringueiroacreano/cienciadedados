@@ -7,6 +7,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,s
 h1,h2,p{margin:0}
 h1{font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
 .masthead p{font-size:clamp(1rem,1.5vw,1.3rem);margin-top:.3rem;color:#defafa}
+.masthead .mast-label{margin:0 0 .3rem;color:#defafa;font-size:.85rem;font-weight:650;letter-spacing:.025em}
 .period{margin-left:auto;display:grid;border-left:1px solid #ffffff55;padding-left:1.25rem;min-width:max-content}
 .period span,.period small{color:#defafa;font-size:.88rem}
 main,footer{max-width:1480px;margin:auto;padding:0 2rem}
