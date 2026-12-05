@@ -52,7 +52,16 @@ def collect_grid(page, grid):
                     (column, value) for column, value, field in cells if field
                 )
             if snapshot["top"] >= snapshot["bottom"] - 1:
-                break
+                if snapshot["rows"] and snapshot["rows"][-1][0] >= snapshot["row_count"]:
+                    break
+                page.wait_for_function(
+                    """({ viewport, bottom }) =>
+                        viewport.scrollHeight - viewport.clientHeight > bottom""",
+                    arg={"viewport": grid.locator(".mid-viewport").element_handle(),
+                         "bottom": snapshot["bottom"]},
+                    timeout=15000,
+                )
+                snapshot = grid.evaluate(SNAPSHOT)
             target = min(snapshot["bottom"], snapshot["top"] + snapshot["height"] * 0.82)
             grid.locator(".mid-viewport").evaluate("(e,y) => e.scrollTop = y", target)
             page.wait_for_timeout(120)
@@ -210,6 +219,21 @@ def extract(browser, requested):
     return rows, counts, charts, source_version
 
 
+def extract_assignments(browser):
+    page = browser.new_page(viewport={"width": 1600, "height": 1000})
+    try:
+        page.set_default_timeout(60000)
+        page.goto(URL, wait_until="domcontentloaded")
+        page.get_by_role("button", name="Lotações", exact=True).click()
+        heading = page.get_by_role("columnheader", name="Meses de Permanência", exact=True)
+        heading.wait_for()
+        source_version = page.get_by_text(re.compile(r"^Atualizado em:")).first.inner_text().strip()
+        rows = collect_grid(page, page.locator(".interactive-grid"))
+        print(f"Lotações: {len(rows)} linhas lidas", flush=True)
+        return rows, source_version
+    finally:
+        page.close()
+
 def write_run(output, tables, metadata):
     output.mkdir(parents=True, exist_ok=True)
     name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
@@ -236,12 +260,21 @@ def main():
     parser.add_argument("--grau", action="append", help="Grau a coletar. Pode ser repetido.")
     parser.add_argument("--unidade", help="Nome exato da unidade, sem distinção de maiúsculas.")
     parser.add_argument("--visivel", action="store_true", help="Mostra a janela do navegador.")
+    parser.add_argument("--somente-lotacoes", action="store_true", help="Exporta apenas a lista de Lotações.")
     args = parser.parse_args()
+    if args.somente_lotacoes and (args.grau or args.unidade):
+        parser.error("--somente-lotacoes exporta a lista integral e não aceita --grau ou --unidade.")
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=not args.visivel, executable_path=args.chromium)
-        rows, counts, charts, source_version = extract(browser, args.grau)
+        if args.somente_lotacoes:
+            rows, counts, charts = [], {}, {}
+        else:
+            rows, counts, charts, source_version = extract(browser, args.grau)
+        assignments, assignments_version = extract_assignments(browser)
         browser.close()
+    if args.somente_lotacoes:
+        source_version = assignments_version
 
     wanted = args.unidade.strip().casefold() if args.unidade else None
     if wanted:
@@ -249,7 +282,7 @@ def main():
         if not rows:
             parser.error(f"Unidade não encontrada nos graus selecionados: {args.unidade}")
 
-    tables = {"unidades_judiciarias": rows}
+    tables = {"unidades_judiciarias": rows} if rows else {}
     for name, chart_rows in charts.items():
         selected = [
             row for row in chart_rows
@@ -259,10 +292,13 @@ def main():
             tables[name] = selected
     for table in tables.values():
         table.sort(key=lambda row: (row["Grau"], row["Unidade Judiciária"].casefold()))
+    tables["lotacoes"] = assignments
     destination = write_run(args.saida, tables, {
         "fonte": URL,
         "coletado_em_utc": datetime.now(timezone.utc).isoformat(),
-        "pagina": "Unidades Judiciárias",
+        "pagina": "Lotações" if args.somente_lotacoes else "Unidades Judiciárias",
+        "paginas": ["Lotações"] if args.somente_lotacoes else ["Unidades Judiciárias", "Lotações"],
+        "atualizacao_informada_em_lotacoes": assignments_version,
         "atualizacao_informada_pelo_painel": source_version,
         "linhas_lidas_por_grau": counts,
         "filtro_unidade": args.unidade,

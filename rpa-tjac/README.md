@@ -1,6 +1,6 @@
 # RPA do Prêmio de Qualidade TJAC 2026
 
-A RPA abre o relatório público do Power BI com Playwright, lê a página **Unidades Judiciárias** e percorre as opções do filtro **Grau**. A tabela inclui pontuação, metas e os respectivos pontos por unidade. As páginas “Oficiais de Justiça” e “Lotações” usam outros filtros e ficam fora desta coleta.
+A RPA abre o relatório público do Power BI com Playwright, lê a página **Unidades Judiciárias** e percorre as opções do filtro **Grau**. A tabela inclui pontuação, metas e os respectivos pontos por unidade. A RPA também exporta a lista da página **Lotações** em um CSV separado.
 
 ## Instalação
 
@@ -19,6 +19,7 @@ No Windows, use `.venv\Scripts\Activate.ps1` no PowerShell. Em Linux, se faltare
 
 ```bash
 python extrair.py
+python extrair.py --somente-lotacoes
 python extrair.py --grau G1 --grau JE
 python extrair.py --grau TR --unidade "1ª Turma Recursal" --saida saidas
 ```
@@ -31,6 +32,7 @@ Cada execução concluída cria uma pasta com data e hora UTC.
 
 - `unidades_judiciarias.csv` contém as linhas ordenadas por Grau e Unidade Judiciária. Usa ponto e vírgula, UTF-8 com BOM e preserva a representação exibida pelo painel, incluindo percentuais e “Deduzido”.
 - `pontuacao.csv` e `classificacao.csv` registram os valores dos dois gráficos, por Grau e Unidade Judiciária. A coluna Proporção usa a escala do gráfico, em que `1` equivale a 100%.
+- `lotacoes.csv` contém Matrícula, Servidor, Unidade Judiciária e Meses de Permanência, na ordem da lista do Power BI. A exportação é integral e independente dos filtros da página Unidades Judiciárias. Use `--somente-lotacoes` para gerar apenas essa lista.
 - `manifesto.json` registra o endereço de origem, a data e hora da coleta, a atualização informada pelo painel, os filtros e a contagem de linhas por grau.
 
 O Power BI virtualiza linhas e colunas. O script percorre a grade nos dois eixos e valida a presença de todas as células esperadas antes de gravar os arquivos. Uma coleta incompleta termina com erro. Alterações de layout ou nos controles do Power BI podem exigir atualização dos seletores.
@@ -38,6 +40,8 @@ O Power BI virtualiza linhas e colunas. O script percorre a grade nos dois eixos
 A tabela preserva células vazias. Quando um selo for exibido apenas como imagem, consulte a categoria em `classificacao.csv`.
 
 ## Painel web
+
+O arquivo de Lotações é gerado localmente pela RPA. O importador do Supabase lê somente os três CSVs de Unidades Judiciárias.
 
 O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele consulta o Supabase e usa a coleta validada incluída no projeto quando o banco está indisponível.
 
