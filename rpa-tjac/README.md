@@ -1,0 +1,38 @@
+# RPA do Prêmio de Qualidade TJAC 2026
+
+A RPA abre o relatório público do Power BI com Playwright, lê a página **Unidades Judiciárias** e percorre as opções do filtro **Grau**. A tabela inclui pontuação, metas e os respectivos pontos por unidade. As páginas “Oficiais de Justiça” e “Lotações” usam outros filtros e ficam fora desta coleta.
+
+## Instalação
+
+Requer Python 3.10 ou superior e acesso ao relatório público.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+No Windows, use `.venv\Scripts\Activate.ps1` no PowerShell. Em Linux, se faltarem bibliotecas para o navegador, consulte `python -m playwright install --with-deps chromium`.
+
+## Execução
+
+```bash
+python extrair.py
+python extrair.py --grau G1 --grau JE
+python extrair.py --grau TR --unidade "1ª Turma Recursal" --saida saidas
+```
+
+Sem `--grau`, a RPA descobre as opções no painel. Na versão verificada, elas são G1, G2, JE e TR. Use `--visivel` para acompanhar a janela ou `--chromium` para indicar um Chromium já instalado.
+
+## Arquivos gerados
+
+Cada execução concluída cria uma pasta com data e hora UTC.
+
+- `unidades_judiciarias.csv` contém as linhas ordenadas por Grau e Unidade Judiciária. Usa ponto e vírgula, UTF-8 com BOM e preserva a representação exibida pelo painel, incluindo percentuais e “Deduzido”.
+- `pontuacao.csv` e `classificacao.csv` registram os valores dos dois gráficos, por Grau e Unidade Judiciária. A coluna Proporção usa a escala do gráfico, em que `1` equivale a 100%.
+- `manifesto.json` registra o endereço de origem, a data e hora da coleta, a atualização informada pelo painel, os filtros e a contagem de linhas por grau.
+
+O Power BI virtualiza linhas e colunas. O script percorre a grade nos dois eixos e valida a presença de todas as células esperadas antes de gravar os arquivos. Uma coleta incompleta termina com erro. Alterações de layout ou nos controles do Power BI podem exigir atualização dos seletores.
+
+A tabela preserva células vazias. Quando um selo for exibido apenas como imagem, consulte a categoria em `classificacao.csv`.
