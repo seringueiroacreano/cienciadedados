@@ -1,6 +1,8 @@
 """Converte a saída validada da RPA e, quando configurado, envia ao Supabase."""
 import argparse
 import csv
+from collections import defaultdict
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -26,6 +28,33 @@ def load_run(directory):
         {key(row) for row in table} != chart.keys() or chart.keys() != points.keys()
     ):
         raise ValueError("Use uma coleta integral da RPA, com os três CSVs reconciliados.")
+    indicators = defaultdict(list)
+    if (directory / "indicadores.csv").is_file():
+        from extrair import indicator_key
+
+        seen = set()
+        for entry in read("indicadores.csv"):
+            unit = key(entry)
+            name = entry["Indicador"]
+            identity = (*unit, indicator_key(name))
+            if identity in seen:
+                raise ValueError(f"Indicador duplicado em {unit}: {name}.")
+            seen.add(identity)
+            indicators[unit].append({
+                "nome": name,
+                "situacao": entry["Situação"],
+                "resultado": entry["Resultado"],
+                "obtidos": entry["Pontos obtidos"],
+                "possiveis": entry["Pontos possíveis"],
+            })
+        if indicators.keys() != points.keys():
+            raise ValueError("A cobertura dos indicadores diverge das unidades do painel.")
+        for unit, entries in indicators.items():
+            total = sum(Decimal(entry["obtidos"].replace(",", "."))
+                        for entry in entries if entry["obtidos"])
+            if total != Decimal(points[unit]["Pontos"]):
+                raise ValueError(f"Indicadores com pontos divergentes em {unit}.")
+
     total_assignments = manifest.get("linhas_exportadas_por_arquivo", {}).get("lotacoes.csv")
     assignment_summary = (
         {"lotacoes": {"total": total_assignments, "coletado": manifest["coletado_em_utc"]}}
@@ -43,6 +72,7 @@ def load_run(directory):
                 "classe": chart[key(row)]["Classificação"],
                 "proporcao": float(chart[key(row)]["Proporção"] or 0),
                 "pontos": float(points[key(row)]["Pontos"] or 0),
+                **({"indicadores": indicators[key(row)]} if indicators else {}),
                 "metas": {k: v for k, v in row.items() if k not in {
                     "Grau", "Unidade Judiciária", "Sum(Table1.ordem)",
                     "Table1.selo_comp_final", "Pontos Obtidos",

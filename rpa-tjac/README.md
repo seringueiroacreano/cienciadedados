@@ -52,4 +52,8 @@ Para enviar uma nova coleta, configure `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_K
 python importar.py /caminho/da/coleta --supabase
 ```
 
+Nas seções Metas e indicadores e Lotações, o botão **Baixar PDF** usa a seleção atual de cada tabela. Para gerar a versão geral, deixe os filtros da seção em todas as unidades. O PDF de metas inclui o detalhamento dos tooltips e, quando há várias unidades, resumo e índice clicável. O PDF de lotações traz a lista da seleção com cabeçalhos repetidos a cada página. Ambos usam A4 e reservam espaço para o papel timbrado. Imprima em tamanho real (100%).
+
+O importador inclui os indicadores detalhados em novas coletas do Supabase. Para coletas anteriores, o painel usa os indicadores da cópia embarcada quando a pontuação por unidade coincide.
+
 A definição da tabela e da política de leitura está em `supabase.sql`. O frontend usa apenas a chave publicável, em `web/supabase.json`.

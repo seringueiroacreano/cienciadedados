@@ -113,6 +113,7 @@ function render() {
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
   $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
   $('export').disabled = !filtered.length;
+  $('export-pdf').disabled = !filtered.length || $('export-pdf').getAttribute('aria-busy') === 'true';
   fillRows($('records'), filtered.map(tableValues));
 }
 
@@ -132,6 +133,46 @@ function downloadCsv(filename, rows) {
   link.href = url; link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function downloadPdf(button, status, enabled, generate) {
+  const label = button.textContent;
+  button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  button.textContent = 'Gerando PDF…';
+  status.textContent = '';
+  try {
+    await generate(await import('./pdf.js'));
+  } catch (error) {
+    console.error(error);
+    status.textContent = error.message.startsWith('Os indicadores')
+      ? error.message
+      : 'Não foi possível gerar o PDF. Tente novamente.';
+  } finally {
+    button.textContent = label;
+    button.removeAttribute('aria-busy');
+    button.disabled = !enabled();
+  }
+}
+
+function collectionDate(timestamp) {
+  return new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Rio_Branco'}).format(new Date(timestamp));
+}
+
+async function buildIndicatorsPdf(pdf, selection, scope) {
+  const source = selection.every(unit => unit.indicadores?.length) ? data : await json('dados.json');
+  if (source !== data && data.atualizado && source.atualizado && data.atualizado !== source.atualizado) {
+    throw new Error('Os indicadores da coleta atual ainda não estão disponíveis para exportar.');
+  }
+  const sourceUnits = new Map(source.registros.map(unit => [JSON.stringify([unit.grau, unit.unidade]), unit]));
+  const units = selection.map(unit => {
+    const sourceUnit = sourceUnits.get(JSON.stringify([unit.grau, unit.unidade]));
+    if (!sourceUnit?.indicadores?.length || sourceUnit.pontos !== unit.pontos) {
+      throw new Error('Os indicadores da unidade selecionada não correspondem à pontuação atual do painel.');
+    }
+    return {...unit, percentual: percent.format(unit.proporcao), indicadores: sourceUnit.indicadores};
+  });
+  await pdf.downloadIndicatorsPdf(units, scope, 'Coleta em ' + collectionDate(source.coletado));
 }
 
 function parseCsv(text) {
@@ -162,6 +203,7 @@ async function initLotacoes() {
     fillRows($('lotacoes-columns'), [columns], 'th');
     const unit = $('lotacoes-unidade');
     const button = $('lotacoes-export');
+    const pdfButton = $('lotacoes-export-pdf');
     options(unit.id, [...new Set(records.map(row => row[unitIndex]).filter(Boolean))].sort(order.compare));
     unit.disabled = false;
     let selection = records;
@@ -171,9 +213,18 @@ async function initLotacoes() {
       $('lotacoes-count').textContent = decimal.format(selection.length) +
         (selection.length === 1 ? ' registro' : ' registros');
       button.disabled = !selection.length;
+      pdfButton.disabled = !selection.length || pdfButton.getAttribute('aria-busy') === 'true';
     };
     unit.addEventListener('change', renderLotacoes);
     button.addEventListener('click', () => downloadCsv('lotacoes.csv', [columns, ...selection]));
+    pdfButton.addEventListener('click', () => {
+      const rows = selection;
+      const chosen = unit.value;
+      void downloadPdf(pdfButton, $('lotacoes-pdf-status'), () => selection.length, async pdf => {
+        const summary = lotacoes ?? await json('lotacoes-resumo.json');
+        await pdf.downloadAssignmentsPdf(rows, chosen, 'Coleta em ' + collectionDate(summary.coletado));
+      });
+    });
     renderLotacoes();
   } catch (error) {
     console.error(error);
@@ -189,6 +240,13 @@ $('clear').addEventListener('click', () => {
 });
 $('export').addEventListener('click', () =>
   downloadCsv('qualidade-tjac-2026.csv', [headers(), ...filtered.map(tableValues)]));
+$('export-pdf').addEventListener('click', () => {
+  const selection = filtered;
+  const scope = [$('grau').value, $('unidade').value, $('classe').value].filter(Boolean).join(' · ')
+    || 'Todas as unidades';
+  void downloadPdf($('export-pdf'), $('indicadores-pdf-status'), () => filtered.length,
+    pdf => buildIndicatorsPdf(pdf, selection, scope));
+});
 void initLotacoes();
 
 $('status').textContent = 'Carregando dados…';

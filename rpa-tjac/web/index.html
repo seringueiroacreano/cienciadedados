@@ -34,15 +34,26 @@
   </div>
 </section>
 <section class="surface details" id="detalhes">
-  <div class="section-heading"><div><h2>Metas e pontuação</h2><p id="count"></p></div><button type="button" id="export">Baixar CSV</button></div>
+  <div class="section-heading">
+    <div><h2>Metas e indicadores</h2><p id="count"></p></div>
+    <div class="export-actions">
+      <button type="button" id="export" disabled>Baixar CSV</button>
+      <button type="button" id="export-pdf" disabled>Baixar PDF</button>
+    </div>
+  </div>
+  <p class="export-error" id="indicadores-pdf-status" role="status"></p>
   <p class="table-hint">Deslize a tabela para ver todas as metas.</p>
   <div class="table-wrap" tabindex="0" aria-label="Tabela de metas e pontuação"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div>
 </section>
 <section class="surface details" id="lotacoes" aria-labelledby="lotacoes-title">
   <div class="section-heading">
     <div><h2 id="lotacoes-title">Lotações</h2><p id="lotacoes-count" role="status">Carregando lotações…</p></div>
-    <button type="button" id="lotacoes-export" disabled>Baixar CSV</button>
+    <div class="export-actions">
+      <button type="button" id="lotacoes-export" disabled>Baixar CSV</button>
+      <button type="button" id="lotacoes-export-pdf" disabled>Baixar PDF</button>
+    </div>
   </div>
+  <p class="export-error" id="lotacoes-pdf-status" role="status"></p>
   <label class="lotacoes-filter">Unidade Judiciária
     <select id="lotacoes-unidade" disabled><option value="">Todas as unidades</option></select>
   </label>
