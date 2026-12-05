@@ -15,7 +15,7 @@ const labels = {
 const order = new Intl.Collator('pt-BR', {numeric: true});
 const decimal = new Intl.NumberFormat('pt-BR');
 const percent = new Intl.NumberFormat('pt-BR', {style:'percent', maximumFractionDigits:2});
-let data, lotacoes, filtered = [], metaKeys = [];
+let data, lotacoes, filtered = [], metaKeys = [], xlsManifest;
 
 async function json(url, options) {
   const response = await fetch(url, options);
@@ -23,7 +23,7 @@ async function json(url, options) {
   return response.json();
 }
 
-async function load() {
+async function loadSupabase() {
   const settings = await json('supabase.json');
   if (settings.url && settings.publishableKey) {
     try {
@@ -33,12 +33,23 @@ async function load() {
         headers: {apikey: settings.publishableKey},
         signal: AbortSignal.timeout(9000),
       });
-      if (result[0]?.dados?.registros?.length) return [result[0].dados, 'Dados do Supabase'];
+      if (result[0]?.dados?.registros?.length) return result[0].dados;
     } catch (error) {
       console.warn('Consulta ao Supabase indisponível', error);
     }
   }
-  return [await json('dados.json'), 'Cópia da coleta do painel oficial'];
+  return null;
+}
+
+async function load() {
+  const [remote, published] = await Promise.all([
+    loadSupabase().catch(() => null), json('dados.json').catch(() => null),
+  ]);
+  if (remote && (!published || Date.parse(remote.coletado) >= Date.parse(published.coletado))) {
+    return [remote, 'Dados do Supabase'];
+  }
+  if (published) return [published, 'Coleta publicada do painel oficial'];
+  throw new Error('Nenhuma coleta disponível.');
 }
 
 function options(id, values) {
@@ -113,6 +124,7 @@ function render() {
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
   $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
   $('export').disabled = !filtered.length;
+  $('export-xls').disabled = !filtered.length;
   $('export-pdf').disabled = !filtered.length || $('export-pdf').getAttribute('aria-busy') === 'true';
   fillRows($('records'), filtered.map(tableValues));
 }
@@ -155,6 +167,27 @@ async function downloadPdf(button, status, enabled, generate) {
   }
 }
 
+async function downloadXls(key, timestamp, status, name) {
+  status.textContent = '';
+  try {
+    xlsManifest ??= await json('xls/manifesto.json');
+    const assignments = key[0] === 'lotacoes';
+    const published = assignments ? xlsManifest.lotacoes_coletado : xlsManifest.coletado;
+    const filename = xlsManifest.arquivos[JSON.stringify(key)];
+    if (published !== timestamp || !filename) {
+      status.textContent = 'A planilha desta seleção ainda não está disponível para a coleta exibida.';
+      return;
+    }
+    const link = el('a');
+    link.href = 'xls/' + filename;
+    link.download = name + '.xls';
+    link.click();
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Não foi possível baixar o XLS. Tente novamente.';
+  }
+}
+
 function collectionDate(timestamp) {
   return new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Rio_Branco'}).format(new Date(timestamp));
 }
@@ -191,11 +224,18 @@ function parseCsv(text) {
   return rows;
 }
 
-async function initLotacoes() {
+async function initLotacoes(snapshot) {
   try {
-    const response = await fetch('lotacoes.csv');
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const [columns, ...records] = parseCsv(await response.text());
+    const sample = await snapshot.then(([payload]) => payload.lotacoes).catch(() => null);
+    let columns = sample?.colunas;
+    let records = sample?.registros;
+    let summary = sample;
+    if (!columns || !records) {
+      const response = await fetch('lotacoes.csv');
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      [columns, ...records] = parseCsv(await response.text());
+      summary = await json('lotacoes-resumo.json');
+    }
     const unitIndex = columns?.indexOf('Unidade Judiciária') ?? -1;
     if (unitIndex === -1 || records.some(row => row.length !== columns.length)) {
       throw new Error('Colunas inválidas no CSV de Lotações.');
@@ -204,6 +244,7 @@ async function initLotacoes() {
     const unit = $('lotacoes-unidade');
     const button = $('lotacoes-export');
     const pdfButton = $('lotacoes-export-pdf');
+    const xlsButton = $('lotacoes-export-xls');
     options(unit.id, [...new Set(records.map(row => row[unitIndex]).filter(Boolean))].sort(order.compare));
     unit.disabled = false;
     let selection = records;
@@ -213,6 +254,7 @@ async function initLotacoes() {
       $('lotacoes-count').textContent = decimal.format(selection.length) +
         (selection.length === 1 ? ' registro' : ' registros');
       button.disabled = !selection.length;
+      xlsButton.disabled = !selection.length;
       pdfButton.disabled = !selection.length || pdfButton.getAttribute('aria-busy') === 'true';
     };
     unit.addEventListener('change', renderLotacoes);
@@ -221,9 +263,12 @@ async function initLotacoes() {
       const rows = selection;
       const chosen = unit.value;
       void downloadPdf(pdfButton, $('lotacoes-pdf-status'), () => selection.length, async pdf => {
-        const summary = lotacoes ?? await json('lotacoes-resumo.json');
         await pdf.downloadAssignmentsPdf(rows, chosen, 'Coleta em ' + collectionDate(summary.coletado));
       });
+    });
+    xlsButton.addEventListener('click', () => {
+      void downloadXls(['lotacoes', unit.value], summary.coletado, $('lotacoes-pdf-status'),
+        unit.value ? 'lotacoes-tjac-unidade' : 'lotacoes-tjac');
     });
     renderLotacoes();
   } catch (error) {
@@ -247,14 +292,20 @@ $('export-pdf').addEventListener('click', () => {
   void downloadPdf($('export-pdf'), $('indicadores-pdf-status'), () => filtered.length,
     pdf => buildIndicatorsPdf(pdf, selection, scope));
 });
-void initLotacoes();
+$('export-xls').addEventListener('click', () => {
+  const key = ['metas', $('grau').value, $('unidade').value, $('classe').value];
+  void downloadXls(key, data.coletado, $('indicadores-pdf-status'),
+    key[2] ? 'metas-e-indicadores-tjac-unidade' : 'metas-e-indicadores-tjac');
+});
+const snapshot = load();
+void initLotacoes(snapshot);
 
 $('status').textContent = 'Carregando dados…';
 $('export').disabled = true;
 try {
-  const [payload, origin] = await load();
+  const [payload, origin] = await snapshot;
   data = payload;
-  lotacoes = await json('lotacoes-resumo.json').catch(() => null);
+  lotacoes = data.lotacoes ?? await json('lotacoes-resumo.json').catch(() => null);
   metaKeys = Object.keys(data.registros[0].metas);
   const row = el('tr');
   row.append(...headers().map(value => el('th', value)));

@@ -2,10 +2,12 @@
 import argparse
 import csv
 from collections import defaultdict
+from datetime import datetime
 from decimal import Decimal
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlencode, urlsplit
 import urllib.request
 
 
@@ -56,10 +58,20 @@ def load_run(directory):
                 raise ValueError(f"Indicadores com pontos divergentes em {unit}.")
 
     total_assignments = manifest.get("linhas_exportadas_por_arquivo", {}).get("lotacoes.csv")
-    assignment_summary = (
-        {"lotacoes": {"total": total_assignments, "coletado": manifest["coletado_em_utc"]}}
-        if isinstance(total_assignments, int) and total_assignments >= 0 else {}
-    )
+    assignment_summary = {}
+    if isinstance(total_assignments, int) and total_assignments >= 0:
+        assignment_data = {"total": total_assignments, "coletado": manifest["coletado_em_utc"]}
+        if (directory / "lotacoes.csv").is_file():
+            columns = ["Matrícula", "Servidor", "Unidade Judiciária", "Meses de Permanência"]
+            assignments = read("lotacoes.csv")
+            if len(assignments) != total_assignments or any(
+                set(row) != set(columns) or None in row.values() for row in assignments
+            ):
+                raise ValueError("A lista de lotações diverge das colunas ou do total do manifesto.")
+            assignment_data.update(colunas=columns, registros=[
+                [row[column] for column in columns] for row in assignments
+            ])
+        assignment_summary["lotacoes"] = assignment_data
     return {
         **assignment_summary,
         "fonte": manifest["fonte"],
@@ -83,35 +95,61 @@ def load_run(directory):
     }
 
 
+def publish_snapshot(payload):
+    url = os.environ["SUPABASE_URL"].rstrip("/")
+    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    base = urlsplit(url)
+    if base.scheme != "https" or not base.hostname or not base.hostname.endswith(".supabase.co") or base.path:
+        raise ValueError("Informe a URL HTTPS do projeto Supabase.")
+    endpoint = f"{url}/rest/v1/qualidade_tjac_snapshot"
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if not key.startswith("sb_secret_"):
+        headers["Authorization"] = f"Bearer {key}"
+
+    def request(method, query, data=None):
+        req = urllib.request.Request(
+            endpoint + "?" + urlencode(query),
+            data=json.dumps(data).encode() if data is not None else None,
+            headers={**headers, "Prefer": "return=representation"},
+            method=method,
+        )
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return json.load(response)
+
+    by_id = {"id": "eq.2026"}
+    stored = request("GET", {**by_id, "select": "dados"})
+    if not stored:
+        request("POST", {}, {"id": "2026", "dados": payload})
+    elif stored[0]["dados"] != payload:
+        version = stored[0]["dados"].get("coletado")
+        if version and datetime.fromisoformat(version) > datetime.fromisoformat(payload["coletado"]):
+            raise ValueError("O Supabase já tem uma coleta mais recente.")
+        request("PATCH", {**by_id, "dados->>coletado": f"eq.{version}" if version else "is.null"},
+                {"dados": payload})
+    if request("GET", {**by_id, "select": "dados"}) != [{"dados": payload}]:
+        raise RuntimeError("O conteúdo retornado pelo Supabase difere da coleta enviada.")
+    print(f"Supabase conferido. {len(payload['registros'])} unidades e "
+          f"{payload.get('lotacoes', {}).get('total', 0)} lotações.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pasta", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("pasta", type=Path, nargs="?")
+    source.add_argument("--snapshot", type=Path, help="Snapshot JSON já validado na publicação.")
     parser.add_argument("--json", type=Path)
     parser.add_argument("--supabase", action="store_true")
     args = parser.parse_args()
-    payload = load_run(args.pasta)
+    payload = (
+        json.loads(args.snapshot.read_text(encoding="utf-8"))
+        if args.snapshot else load_run(args.pasta)
+    )
     if not (args.json or args.supabase):
         parser.error("Informe --json ou --supabase.")
     if args.json:
         args.json.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
     if args.supabase:
-        url = os.environ["SUPABASE_URL"].rstrip("/")
-        key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-        if not url.startswith("https://") or not url.endswith(".supabase.co"):
-            parser.error("Informe a URL HTTPS do projeto Supabase.")
-        request = urllib.request.Request(
-            f"{url}/rest/v1/qualidade_tjac_snapshot?on_conflict=id",
-            data=json.dumps({"id": "2026", "dados": payload}).encode(),
-            headers={
-                "apikey": key,
-                "Authorization": f"Bearer {key}",
-                "Content-Type": "application/json",
-                "Prefer": "resolution=merge-duplicates,return=minimal",
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=30) as response:
-            print(f"Supabase HTTP {response.status}. {len(payload['registros'])} unidades.")
+        publish_snapshot(payload)
 
 
 if __name__ == "__main__":

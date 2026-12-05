@@ -42,9 +42,9 @@ A tabela preserva células vazias. Quando um selo for exibido apenas como imagem
 
 ## Painel web
 
-O card de Lotações mostra o total e oferece o download do CSV da coleta publicada. A seção Lotações mostra a tabela geral, permite filtrar por Unidade Judiciária e exporta as linhas exibidas. Para atualizar o download, substitua `web/lotacoes.csv` pelo arquivo gerado pela RPA e registre o total e a data da mesma coleta em `web/lotacoes-resumo.json`. O importador do Supabase lê os três CSVs de Unidades Judiciárias e leva apenas o total de Lotações do manifesto.
+O card de Lotações mostra o total e oferece o download do CSV da coleta publicada. A seção Lotações mostra a tabela geral, permite filtrar por Unidade Judiciária e exporta as linhas exibidas. Para atualizar o download, substitua `web/lotacoes.csv` pelo arquivo gerado pela RPA e registre o total e a data da mesma coleta em `web/lotacoes-resumo.json`. O importador inclui a lista de Lotações e o detalhamento de indicadores na coleta do Supabase.
 
-O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele consulta o Supabase e usa a coleta validada incluída no projeto quando o banco está indisponível.
+O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele usa a coleta mais recente entre o Supabase e a cópia validada no repositório.
 
 Para enviar uma nova coleta, configure `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no ambiente do importador. Execute a partir da pasta `rpa-tjac`:
 
@@ -53,6 +53,17 @@ python importar.py /caminho/da/coleta --supabase
 ```
 
 Nas seções Metas e indicadores e Lotações, o botão **Baixar PDF** usa a seleção atual de cada tabela. Para gerar a versão geral, deixe os filtros da seção em todas as unidades. O PDF de metas inclui o detalhamento dos tooltips e, quando há várias unidades, resumo e índice clicável. O PDF de lotações traz a lista da seleção com cabeçalhos repetidos a cada página. Ambos usam A4 e reservam espaço para o papel timbrado. Imprima em tamanho real (100%).
+
+O botão **Baixar XLS** aplica os mesmos filtros dos demais downloads. Os arquivos são planilhas Excel BIFF8 com áreas de impressão A4, margens para papel timbrado e cabeçalhos repetidos nas folhas. Para imprimir o relatório geral inteiro, selecione **Imprimir toda a pasta de trabalho** no Excel.
+
+A cada nova publicação, gere `web/dados.json` e as planilhas `web/xls/` a partir da mesma pasta de coleta. Atualize também `web/lotacoes.csv` e `web/lotacoes-resumo.json` com o CSV e os metadados dessa coleta. O índice XLS vincula cada seleção à revisão dos dados em exibição.
+
+```bash
+python importar.py /caminho/da/coleta --json web/dados.json
+python gerar_xls.py /caminho/da/coleta --destino web/xls
+```
+
+O workflow **Sincronizar Qualidade TJAC no Supabase** envia e confere o snapshot quando `web/dados.json` muda na branch `main`. Ele usa o secret existente `SUPABASE_SERVICE_KEY`.
 
 O importador inclui os indicadores detalhados em novas coletas do Supabase. Para coletas anteriores, o painel usa os indicadores da cópia embarcada quando a pontuação por unidade coincide.
 
