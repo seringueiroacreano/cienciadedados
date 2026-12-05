@@ -17,7 +17,7 @@
   </div>
 </header>
 <main>
-<nav aria-label="Seções do painel"><a href="#visao">Visão geral</a><a href="#detalhes">Tabela de metas</a></nav>
+<nav aria-label="Seções do painel"><a href="#visao">Visão geral</a><a href="#detalhes">Tabela de metas</a><a href="#lotacoes">Lotações</a></nav>
 <form class="surface filters" id="filters">
   <h2>Filtros</h2>
   <label>Unidade Judiciária <select id="unidade"><option value="">Todas as unidades</option></select></label>
@@ -37,6 +37,19 @@
   <div class="section-heading"><div><h2>Metas e pontuação</h2><p id="count"></p></div><button type="button" id="export">Baixar CSV</button></div>
   <p class="table-hint">Deslize a tabela para ver todas as metas.</p>
   <div class="table-wrap" tabindex="0" aria-label="Tabela de metas e pontuação"><table><thead id="columns"></thead><tbody id="records"></tbody></table></div>
+</section>
+<section class="surface details" id="lotacoes" aria-labelledby="lotacoes-title">
+  <div class="section-heading">
+    <div><h2 id="lotacoes-title">Lotações</h2><p id="lotacoes-count" role="status">Carregando lotações…</p></div>
+    <button type="button" id="lotacoes-export" disabled>Baixar CSV</button>
+  </div>
+  <label class="lotacoes-filter">Unidade Judiciária
+    <select id="lotacoes-unidade" disabled><option value="">Todas as unidades</option></select>
+  </label>
+  <p class="table-hint">Deslize a tabela para ver todas as colunas.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de lotações">
+    <table><thead id="lotacoes-columns"></thead><tbody id="lotacoes-records"></tbody></table>
+  </div>
 </section>
 </main>
 <footer><a id="source" target="_blank" rel="noopener">Consultar painel oficial no Power BI</a></footer>

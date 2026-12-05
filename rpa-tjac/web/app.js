@@ -102,18 +102,83 @@ function render() {
     download.href = 'lotacoes.csv';
     download.download = 'lotacoes.csv';
     download.setAttribute('aria-label', 'Baixar lista de lotações em CSV');
-    card.append(el('h2', 'Lotações'), el('strong', decimal.format(lotacoes.total)), download);
+    const title = el('a', 'Lotações');
+    title.href = '#lotacoes';
+    const heading = el('h2');
+    heading.append(title);
+    card.append(heading, el('strong', decimal.format(lotacoes.total)), download);
     $('awards').append(card);
   }
   chart('points', [...filtered].sort((a,b) => b.pontos - a.pontos), 'pontos', decimal, 1);
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
   $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
   $('export').disabled = !filtered.length;
-  $('records').replaceChildren(...filtered.map(record => {
+  fillRows($('records'), filtered.map(tableValues));
+}
+
+function fillRows(container, records, cellType = 'td') {
+  container.replaceChildren(...records.map(record => {
     const row = el('tr');
-    row.append(...tableValues(record).map(value => el('td', value)));
+    row.append(...record.map(value => el(cellType, value)));
     return row;
   }));
+}
+
+function downloadCsv(filename, rows) {
+  const cell = value => '"' + String(value).replaceAll('"', '""') + '"';
+  const csv = rows.map(row => row.map(cell).join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type:'text/csv;charset=utf-8'}));
+  const link = el('a');
+  link.href = url; link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  const fields = /("(?:[^"]|"")*"|[^";\r\n]*)(;|\r\n|\n|\r|$)/g;
+  for (const match of text.replace(/^\uFEFF/, '').trimEnd().matchAll(fields)) {
+    if (!match[0] && !row.length) continue;
+    const [, value, separator] = match;
+    row.push(value.startsWith('"') ? value.slice(1,-1).replaceAll('""', '"') : value);
+    if (separator !== ';') {
+      rows.push(row);
+      row = [];
+    }
+  }
+  return rows;
+}
+
+async function initLotacoes() {
+  try {
+    const response = await fetch('lotacoes.csv');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const [columns, ...records] = parseCsv(await response.text());
+    const unitIndex = columns?.indexOf('Unidade Judiciária') ?? -1;
+    if (unitIndex === -1 || records.some(row => row.length !== columns.length)) {
+      throw new Error('Colunas inválidas no CSV de Lotações.');
+    }
+    fillRows($('lotacoes-columns'), [columns], 'th');
+    const unit = $('lotacoes-unidade');
+    const button = $('lotacoes-export');
+    options(unit.id, [...new Set(records.map(row => row[unitIndex]).filter(Boolean))].sort(order.compare));
+    unit.disabled = false;
+    let selection = records;
+    const renderLotacoes = () => {
+      selection = unit.value ? records.filter(row => row[unitIndex] === unit.value) : records;
+      fillRows($('lotacoes-records'), selection);
+      $('lotacoes-count').textContent = decimal.format(selection.length) +
+        (selection.length === 1 ? ' registro' : ' registros');
+      button.disabled = !selection.length;
+    };
+    unit.addEventListener('change', renderLotacoes);
+    button.addEventListener('click', () => downloadCsv('lotacoes.csv', [columns, ...selection]));
+    renderLotacoes();
+  } catch (error) {
+    console.error(error);
+    $('lotacoes-count').textContent = 'Não foi possível carregar a tabela de lotações.';
+  }
 }
 
 $('filters').addEventListener('change', render);
@@ -122,15 +187,9 @@ $('clear').addEventListener('click', () => {
   $('filters').reset();
   render();
 });
-$('export').addEventListener('click', () => {
-  const cell = value => '"' + String(value).replaceAll('"', '""') + '"';
-  const csv = [headers(), ...filtered.map(tableValues)].map(row => row.map(cell).join(';')).join('\r\n');
-  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type:'text/csv;charset=utf-8'}));
-  const link = el('a');
-  link.href = url; link.download = 'qualidade-tjac-2026.csv';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+$('export').addEventListener('click', () =>
+  downloadCsv('qualidade-tjac-2026.csv', [headers(), ...filtered.map(tableValues)]));
+void initLotacoes();
 
 $('status').textContent = 'Carregando dados…';
 $('export').disabled = true;
