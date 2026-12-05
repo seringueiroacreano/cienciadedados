@@ -41,7 +41,7 @@ A tabela preserva células vazias. Quando um selo for exibido apenas como imagem
 
 ## Painel web
 
-O arquivo de Lotações é gerado localmente pela RPA. O importador do Supabase lê somente os três CSVs de Unidades Judiciárias.
+O arquivo de Lotações é gerado localmente pela RPA. O painel web mostra o total geral de Lotações. O importador do Supabase lê os três CSVs de Unidades Judiciárias e leva apenas o total de Lotações do manifesto.
 
 O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele consulta o Supabase e usa a coleta validada incluída no projeto quando o banco está indisponível.
 

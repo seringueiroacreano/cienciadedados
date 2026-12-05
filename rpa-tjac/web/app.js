@@ -15,7 +15,7 @@ const labels = {
 const order = new Intl.Collator('pt-BR', {numeric: true});
 const decimal = new Intl.NumberFormat('pt-BR');
 const percent = new Intl.NumberFormat('pt-BR', {style:'percent', maximumFractionDigits:2});
-let data, filtered = [], metaKeys = [];
+let data, lotacoes, filtered = [], metaKeys = [];
 
 async function json(url, options) {
   const response = await fetch(url, options);
@@ -96,6 +96,12 @@ function render() {
       el('p', range + ' de pontuação'));
     return card;
   }));
+  if (Number.isInteger(lotacoes?.total)) {
+    const card = el('article', undefined, 'award award-lotacoes');
+    card.append(el('h2', 'Lotações'), el('strong', decimal.format(lotacoes.total)),
+      el('p', 'Total geral da lista de lotações'));
+    $('awards').append(card);
+  }
   chart('points', [...filtered].sort((a,b) => b.pontos - a.pontos), 'pontos', decimal, 1);
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
   $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
@@ -128,6 +134,7 @@ $('export').disabled = true;
 try {
   const [payload, origin] = await load();
   data = payload;
+  lotacoes = data.lotacoes ?? await json('lotacoes-resumo.json').catch(() => null);
   metaKeys = Object.keys(data.registros[0].metas);
   const row = el('tr');
   row.append(...headers().map(value => el('th', value)));

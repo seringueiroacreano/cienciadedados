@@ -26,7 +26,13 @@ def load_run(directory):
         {key(row) for row in table} != chart.keys() or chart.keys() != points.keys()
     ):
         raise ValueError("Use uma coleta integral da RPA, com os três CSVs reconciliados.")
+    total_assignments = manifest.get("linhas_exportadas_por_arquivo", {}).get("lotacoes.csv")
+    assignment_summary = (
+        {"lotacoes": {"total": total_assignments, "coletado": manifest["coletado_em_utc"]}}
+        if isinstance(total_assignments, int) and total_assignments >= 0 else {}
+    )
     return {
+        **assignment_summary,
         "fonte": manifest["fonte"],
         "atualizado": manifest.get("atualizacao_informada_pelo_painel"),
         "coletado": manifest["coletado_em_utc"],
