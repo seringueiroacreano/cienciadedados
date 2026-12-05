@@ -1,6 +1,6 @@
 {
-  "executado_em": "2026-12-04T14:57:44.438427-05:00",
-  "data_referencia": "2026-12-04",
+  "executado_em": "2026-12-05T14:37:31.562285-05:00",
+  "data_referencia": "2026-12-05",
   "componentes_automaticos": [
     "SNA a",
     "SNA b.1",
@@ -10,10 +10,6 @@
   ],
   "erros": [],
   "alertas": [
-    "CNIEP: sem inspeção em 02/2026 no estabelecimento 5 (UNIDADE PENITENCIÁRIA MOACIR PRADO); zera a vara 8156.",
-    "Prêmio CNJ (CNIEP): UNIDADE DE RECOLHIMENTO PROVISÓRIO DE RIO BRANCO: Inspeção de nov/2026 ainda não enviada. Prazo nominal 05/12/2026 (prorrogação para 07/12/2026 só se o dia cair em fim de semana ou recesso).",
-    "Prêmio CNJ (CNIEP): UNIDADE DE REGIME FECHADO FEMININO DE RIO BRANCO: Inspeção de nov/2026 ainda não enviada. Prazo nominal 05/12/2026 (prorrogação para 07/12/2026 só se o dia cair em fim de semana ou recesso).",
-    "Prêmio CNJ (CNIEP): UNIDADE DE REGIME FECHADO Nº 01 DE RIO BRANCO: Inspeção de nov/2026 ainda não enviada. Prazo nominal 05/12/2026 (prorrogação para 07/12/2026 só se o dia cair em fim de semana ou recesso).",
-    "Prêmio CNJ (CNIEP): UNIDADE DE REGIME FECHADO Nº 2 DE RIO BRANCO: Inspeção de nov/2026 ainda não enviada. Prazo nominal 05/12/2026 (prorrogação para 07/12/2026 só se o dia cair em fim de semana ou recesso)."
+    "CNIEP: sem inspeção em 02/2026 no estabelecimento 5 (UNIDADE PENITENCIÁRIA MOACIR PRADO); zera a vara 8156."
   ]
 }
