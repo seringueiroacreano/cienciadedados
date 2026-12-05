@@ -2,10 +2,12 @@
 import argparse
 import csv
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 import re
 import tempfile
+from unicodedata import normalize
 
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import expect, sync_playwright
@@ -120,6 +122,64 @@ CHART_SNAPSHOT = """g => ({
 BAR_SELECTOR = "[data-automation-type=column-chart-rect]"
 
 
+def indicator_key(name):
+    normalized = " ".join(normalize("NFKC", name).casefold().split())
+    return re.sub(r"\s*[-‐‑‒–—−]\s*", "-", normalized)
+
+
+def deduplicate_indicators(rows):
+    unique = {}
+    for row in rows:
+        name = row["Indicador"]
+        key = indicator_key(name)
+        previous = unique.get(key)
+        if previous is None:
+            unique[key] = row
+            continue
+        fields = ("Situação", "Resultado", "Pontos obtidos", "Pontos possíveis")
+        if any(row[field] != previous[field] for field in fields):
+            raise ValueError(f"Registros conflitantes para o indicador {name!r}.")
+    return list(unique.values())
+
+
+def points_total(rows):
+    return sum(Decimal(row["Pontos obtidos"].replace(",", "."))
+               for row in rows if row["Pontos obtidos"])
+
+
+def reconcile_scores(degree, grid_rows, score_rows, indicators):
+    unit_field = "Unidade Judiciária"
+    grid_scores = {row[unit_field]: row["Pontos Obtidos"] for row in grid_rows}
+    chart_scores = {row[unit_field]: row["Pontos"] for row in score_rows}
+    if len(grid_rows) != len(grid_scores) or len(score_rows) != len(chart_scores):
+        raise RuntimeError(f"Unidade duplicada na tabela ou no gráfico do grau {degree}.")
+    if grid_scores.keys() != chart_scores.keys() or chart_scores.keys() != indicators.keys():
+        missing = sorted(grid_scores.keys() - indicators.keys())
+        raise RuntimeError(f"A cobertura da tabela, do gráfico e dos tooltips diverge em {degree}. "
+                           f"Unidades sem tooltip: {missing}.")
+
+    for unit, grid_value in grid_scores.items():
+        earned = points_total(indicators[unit])
+        chart_value = chart_scores[unit]
+        try:
+            chart_points = Decimal(chart_value)
+            # A grade pode exibir separadores de agrupamento, ao contrário do valor bruto no gráfico.
+            shown = grid_value.strip().replace("\u00a0", "").replace("\u202f", "").replace(" ", "")
+            grid_candidates = set()
+            for pattern, value in (
+                (r"\d+(?:[.,]\d+)?", shown.replace(",", ".")),
+                (r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", shown.replace(",", "")),
+                (r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", shown.replace(".", "").replace(",", ".")),
+            ):
+                if re.fullmatch(pattern, shown):
+                    grid_candidates.add(Decimal(value))
+        except InvalidOperation as exc:
+            raise RuntimeError(f"Pontuação ilegível para {degree} – {unit}.") from exc
+        if earned != chart_points or chart_points not in grid_candidates:
+            raise RuntimeError(f"Pontuação divergente para {degree} – {unit}: "
+                               f"indicadores {earned}, gráfico {chart_value}, tabela {grid_value}.")
+
+
 def parse_indicators(text, degree, unit):
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     results_start = lines.index("● INDICADORES COM RESULTADO")
@@ -156,9 +216,7 @@ def parse_indicators(text, degree, unit):
             raise ValueError(f"Pontuação inesperada para {name}: {points}.")
         rows.append(record(name, "Com resultado", result, *match.groups()))
     rows.extend(record(name, "Deduzido") for name in deduction_lines)
-    if len({row["Indicador"] for row in rows}) != len(rows):
-        raise ValueError("O tooltip contém indicadores duplicados.")
-    return rows
+    return deduplicate_indicators(rows)
 
 
 def read_indicator_tooltip(page, chart, position, degree, unit, points):
@@ -175,13 +233,13 @@ def read_indicator_tooltip(page, chart, position, degree, unit, points):
             target.hover(timeout=8000)
             title.wait_for(timeout=12000)
             rows = parse_indicators(iframe.locator("body").inner_text(), degree, unit)
-            earned = sum(float(row["Pontos obtidos"].replace(",", ".")) for row in rows if row["Pontos obtidos"])
-            if abs(earned - float(points)) > 0.01:
+            earned = points_total(rows)
+            if earned != Decimal(points):
                 raise ValueError(f"Total do tooltip {earned:g} diverge da pontuação do gráfico {points}.")
             page.mouse.move(0, 0)
             tooltip.wait_for(state="hidden", timeout=5000)
             return rows
-        except (PlaywrightTimeoutError, ValueError) as error:
+        except (PlaywrightTimeoutError, ValueError, InvalidOperation) as error:
             last_error = error
     raise RuntimeError(f"Tooltip não validado para {degree} – {unit}: {last_error}") from last_error
 
@@ -253,6 +311,8 @@ def extract(browser, requested):
         version = page.get_by_text(re.compile(r"^Atualizado em:")).first.inner_text().strip()
         if source_version is not None and version != source_version:
             raise RuntimeError("O painel atualizou durante a coleta. Execute novamente.")
+        if source_version is None:
+            print(version, flush=True)
         source_version = version
         popup = open_degrees(page)
         if pending is None:
@@ -281,19 +341,19 @@ def extract(browser, requested):
         )
         expected = int(grid.get_attribute("aria-rowcount")) - 1
         unit_indicators = {}
-        for key, (title, column) in CHARTS.items():
-            charts[key].extend(collect_chart(
-                page, title, column, degree, expected,
-                unit_indicators if key == "pontuacao" else None,
-            ))
+        degree_charts = {
+            key: collect_chart(page, title, column, degree, expected,
+                               unit_indicators if key == "pontuacao" else None)
+            for key, (title, column) in CHARTS.items()
+        }
         data = collect_grid(page, grid)
-        missing = {row["Unidade Judiciária"] for row in data} - unit_indicators.keys()
-        if missing:
-            raise RuntimeError(f"Unidades sem tooltip validado no grau {degree}: {sorted(missing)}.")
+        reconcile_scores(degree, data, degree_charts["pontuacao"], unit_indicators)
+        for key, chart_rows in degree_charts.items():
+            charts[key].extend(chart_rows)
         indicators.extend(row for records in unit_indicators.values() for row in records)
         counts[degree] = len(data)
         rows.extend({"Grau": degree, **row} for row in data)
-        print(f"{degree}: {len(data)} linhas lidas", flush=True)
+        print(f"{degree}: {len(data)} unidades reconciliadas; {sum(map(len, unit_indicators.values()))} indicadores únicos", flush=True)
     page.close()
     if not requested and len(rows) != reference_count:
         raise RuntimeError(f"Os graus cobrem {len(rows)} das {reference_count} linhas da tabela geral.")
