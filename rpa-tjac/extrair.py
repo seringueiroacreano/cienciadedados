@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import tempfile
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import expect, sync_playwright
 
 URL = (
@@ -116,7 +117,76 @@ CHART_SNAPSHOT = """g => ({
 })"""
 
 
-def collect_chart(page, title, column, degree, expected):
+BAR_SELECTOR = "[data-automation-type=column-chart-rect]"
+
+
+def parse_indicators(text, degree, unit):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    results_start = lines.index("● INDICADORES COM RESULTADO")
+    deductions_start = lines.index("● INDICADORES DEDUZIDOS")
+    total_match = re.fullmatch(r"Total de indicadores:\s*(\d+)", lines[-1])
+    if not total_match:
+        raise ValueError("Total de indicadores ausente no tooltip.")
+
+    # O Power BI exibe o contador vazio quando a categoria não tem linhas.
+    result_label = lines[results_start + 1]
+    deduction_label = lines[deductions_start + 1]
+    result_count = 0 if result_label == "Resultados apurados e pontuação alcançada" else int(result_label)
+    deduction_count = 0 if deduction_label == "Indicadores não considerados na apuração" else int(deduction_label)
+    result_lines = []
+    if result_count:
+        header_end = lines.index("PONTOS", results_start, deductions_start)
+        result_lines = lines[header_end + 1:deductions_start]
+    deduction_lines = lines[deductions_start + 3:-1] if deduction_count else []
+    if (len(result_lines) != result_count * 3 or len(deduction_lines) != deduction_count
+            or result_count + deduction_count != int(total_match[1])):
+        raise ValueError("A contagem exibida no tooltip não corresponde aos indicadores lidos.")
+
+    def record(name, status, result="", earned="", possible=""):
+        return {
+            "Grau": degree, "Unidade Judiciária": unit, "Indicador": name,
+            "Situação": status, "Resultado": result,
+            "Pontos obtidos": earned, "Pontos possíveis": possible,
+        }
+
+    rows = []
+    for name, result, points in zip(result_lines[::3], result_lines[1::3], result_lines[2::3]):
+        match = re.fullmatch(r"(\d+(?:[,.]\d+)?)\s*/\s*(\d+(?:[,.]\d+)?)", points)
+        if not match:
+            raise ValueError(f"Pontuação inesperada para {name}: {points}.")
+        rows.append(record(name, "Com resultado", result, *match.groups()))
+    rows.extend(record(name, "Deduzido") for name in deduction_lines)
+    if len({row["Indicador"] for row in rows}) != len(rows):
+        raise ValueError("O tooltip contém indicadores duplicados.")
+    return rows
+
+
+def read_indicator_tooltip(page, chart, position, degree, unit, points):
+    tooltip = page.locator(".tooltip-container canvas-tooltip")
+    iframe = tooltip.locator("iframe").content_frame
+    title = iframe.get_by_text("ACOMPANHAMENTO DOS INDICADORES", exact=True)
+    target = chart.locator(
+        f'{BAR_SELECTOR}[aria-posinset="{position}"][aria-label]:not([aria-label="null"]):not([width="0"])'
+    )
+    for _ in range(2):
+        try:
+            page.mouse.move(0, 0)
+            tooltip.wait_for(state="hidden", timeout=5000)
+            target.hover(timeout=8000)
+            title.wait_for(timeout=12000)
+            rows = parse_indicators(iframe.locator("body").inner_text(), degree, unit)
+            earned = sum(float(row["Pontos obtidos"].replace(",", ".")) for row in rows if row["Pontos obtidos"])
+            if abs(earned - float(points)) > 0.01:
+                raise ValueError(f"Total do tooltip {earned:g} diverge da pontuação do gráfico {points}.")
+            page.mouse.move(0, 0)
+            tooltip.wait_for(state="hidden", timeout=5000)
+            return rows
+        except (PlaywrightTimeoutError, ValueError) as error:
+            last_error = error
+    raise RuntimeError(f"Tooltip não validado para {degree} – {unit}: {last_error}") from last_error
+
+
+def collect_chart(page, title, column, degree, expected, indicators=None):
     chart = page.get_by_role("group", name=title, exact=True)
     ticks = chart.locator("[data-automation-type=axis-tick-text][aria-posinset]")
     expect(ticks.first).to_have_attribute("aria-setsize", str(expected), timeout=60000)
@@ -136,6 +206,8 @@ def collect_chart(page, title, column, degree, expected):
                 "Grau": degree, "Unidade Judiciária": unit,
                 "Classificação": series, column: value,
             }
+            if indicators is not None and unit not in indicators and value:
+                indicators[unit] = read_indicator_tooltip(page, chart, position, degree, unit, value)
         if rows.keys() == set(range(1, total + 1)):
             return [rows[position] for position in sorted(rows)]
 
@@ -171,6 +243,7 @@ def extract(browser, requested):
     counts = {}
     pending = None
     charts = {name: [] for name in CHARTS}
+    indicators = []
     reference_count = None
     source_version = None
     while pending is None or pending:
@@ -207,16 +280,24 @@ def extract(browser, requested):
             }""", arg=original_count
         )
         expected = int(grid.get_attribute("aria-rowcount")) - 1
+        unit_indicators = {}
         for key, (title, column) in CHARTS.items():
-            charts[key].extend(collect_chart(page, title, column, degree, expected))
+            charts[key].extend(collect_chart(
+                page, title, column, degree, expected,
+                unit_indicators if key == "pontuacao" else None,
+            ))
         data = collect_grid(page, grid)
+        missing = {row["Unidade Judiciária"] for row in data} - unit_indicators.keys()
+        if missing:
+            raise RuntimeError(f"Unidades sem tooltip validado no grau {degree}: {sorted(missing)}.")
+        indicators.extend(row for records in unit_indicators.values() for row in records)
         counts[degree] = len(data)
         rows.extend({"Grau": degree, **row} for row in data)
         print(f"{degree}: {len(data)} linhas lidas", flush=True)
     page.close()
     if not requested and len(rows) != reference_count:
         raise RuntimeError(f"Os graus cobrem {len(rows)} das {reference_count} linhas da tabela geral.")
-    return rows, counts, charts, source_version
+    return rows, counts, charts, indicators, source_version
 
 
 def extract_assignments(browser):
@@ -268,9 +349,9 @@ def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=not args.visivel, executable_path=args.chromium)
         if args.somente_lotacoes:
-            rows, counts, charts = [], {}, {}
+            rows, counts, charts, indicators = [], {}, {}, []
         else:
-            rows, counts, charts, source_version = extract(browser, args.grau)
+            rows, counts, charts, indicators, source_version = extract(browser, args.grau)
         assignments, assignments_version = extract_assignments(browser)
         browser.close()
     if args.somente_lotacoes:
@@ -283,6 +364,8 @@ def main():
             parser.error(f"Unidade não encontrada nos graus selecionados: {args.unidade}")
 
     tables = {"unidades_judiciarias": rows} if rows else {}
+    if indicators:
+        charts["indicadores"] = indicators
     for name, chart_rows in charts.items():
         selected = [
             row for row in chart_rows
