@@ -98,8 +98,11 @@ function render() {
   }));
   if (Number.isInteger(lotacoes?.total)) {
     const card = el('article', undefined, 'award award-lotacoes');
-    card.append(el('h2', 'Lotações'), el('strong', decimal.format(lotacoes.total)),
-      el('p', 'Total geral da lista de lotações'));
+    const download = el('a', 'Baixar CSV', 'download-lotacoes');
+    download.href = 'lotacoes.csv';
+    download.download = 'lotacoes.csv';
+    download.setAttribute('aria-label', 'Baixar lista de lotações em CSV');
+    card.append(el('h2', 'Lotações'), el('strong', decimal.format(lotacoes.total)), download);
     $('awards').append(card);
   }
   chart('points', [...filtered].sort((a,b) => b.pontos - a.pontos), 'pontos', decimal, 1);
@@ -134,7 +137,7 @@ $('export').disabled = true;
 try {
   const [payload, origin] = await load();
   data = payload;
-  lotacoes = data.lotacoes ?? await json('lotacoes-resumo.json').catch(() => null);
+  lotacoes = await json('lotacoes-resumo.json').catch(() => null);
   metaKeys = Object.keys(data.registros[0].metas);
   const row = el('tr');
   row.append(...headers().map(value => el('th', value)));
