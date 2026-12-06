@@ -120,7 +120,6 @@ function render() {
     card.append(heading, el('strong', decimal.format(lotacoes.total)), download);
     $('awards').append(card);
   }
-  chart('points', [...filtered].sort((a,b) => b.pontos - a.pontos), 'pontos', decimal, 1);
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
   $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
   $('export').disabled = !filtered.length;
