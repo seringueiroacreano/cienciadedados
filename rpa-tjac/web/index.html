@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#005a60">
 <title>Prêmio de Qualidade TJAC 2026 · Unidades Judiciárias</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js?v=20261206-1"></script>
+<link rel="stylesheet" href="style.css?v=20261206-2">
+<script type="module" src="app.js?v=20261206-2"></script>
 </head>
 <body>
 <header class="masthead">
@@ -19,13 +19,14 @@
 <main>
 <nav aria-label="Seções do painel"><a href="#visao">Visão geral</a><a href="#detalhes">Tabela de metas</a><a href="#lotacoes">Lotações</a></nav>
 <form class="surface filters" id="filters">
-  <h2>Filtros</h2>
+  <h2>Filtros do painel</h2>
   <label>Unidade Judiciária <select id="unidade"><option value="">Todas as unidades</option></select></label>
   <label>Grau <select id="grau"><option value="">Todos os graus</option></select></label>
   <label>Classificação <select id="classe"><option value="">Todas</option></select></label>
   <button id="clear" type="button" class="secondary">Limpar filtros</button>
 </form>
 <p id="status" role="status"></p>
+<p id="filter-context" class="filter-context" role="status"></p>
 <section id="visao" aria-label="Visão geral">
   <div id="awards" class="awards"></div>
   <section class="surface chart"><h2>Classificação por Unidade Judiciária</h2><div id="ranking" class="bars" tabindex="0"></div></section>
@@ -53,7 +54,7 @@
     </div>
   </div>
   <p class="export-error" id="lotacoes-pdf-status" role="status"></p>
-  <label class="lotacoes-filter">Unidade Judiciária
+  <label class="lotacoes-filter">Unidade Judiciária · filtro do painel
     <select id="lotacoes-unidade" disabled><option value="">Todas as unidades</option></select>
   </label>
   <p class="table-hint">Deslize a tabela para ver todas as colunas.</p>

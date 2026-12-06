@@ -121,3 +121,7 @@ footer{padding-block:1.2rem 2rem}footer a{color:var(--teal)}
 .export-actions button{min-height:2.75rem;white-space:nowrap}
 .export-error{margin-bottom:.6rem;color:#9b2535;font-size:.9rem}
 .export-error:empty{display:none}
+
+.filter-context{margin:0 0 .7rem;color:var(--teal);font-weight:650;font-size:.9rem}
+.filter-context:empty{display:none}
+.download-lotacoes:disabled{opacity:.5}

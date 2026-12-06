@@ -138,13 +138,13 @@ def indicator_book(units, date):
     return book
 
 
-def assignment_book(rows, unit, date):
+def assignment_book(rows, scope, date):
     book = workbook()
     count = 26
     for index in range(0, len(rows), count):
         tab = sheet(book, f"Lotações {index // count + 1:02}", (13, 35, 41, 14), index // count + 1)
         banner(tab, "RPA DE EXTRAÇÃO DE DADOS", "Lotações",
-               (unit or "Todas as unidades") + "  ·  Coleta em " + date,
+               (scope or "Todas as unidades") + "  ·  Coleta em " + date,
                f"{number(len(rows))} registros  ·  Prêmio de Qualidade TJAC 2026")
         table(tab, COLUMNS, rows[index:index + count], right=(3,))
     return book
@@ -202,6 +202,24 @@ def main():
     for unit in selected:
         rows = [row for row in records if not unit or row[2] == unit]
         add(["lotacoes", unit], ("lotacoes", unit), lambda: assignment_book(rows, unit, assignments_date))
+
+    aliases = json.loads((Path(__file__).parent / "web/unidades-lotacoes.json").read_text(encoding="utf-8"))
+    names = [aliases.get(row[2], row[2]) for row in records]
+    units_by_name = {unit["unidade"]: unit for unit in units}
+    for degree, unit, prize in product(degrees, ["", *sorted(set(names) - {""})], classes):
+        matched = {
+            name for name, row in units_by_name.items()
+            if (not degree or row["grau"] == degree) and (not prize or row["classe"] == prize)
+        }
+        indices = tuple(i for i, name in enumerate(names)
+                        if (not unit or name == unit) and (not (degree or prize) or name in matched))
+        if indices:
+            selected_names = {names[i] for i in indices}
+            scope = next(iter(selected_names)) if len(selected_names) == 1 else "Unidades selecionadas"
+            legacy = ("lotacoes", unit)
+            cache_key = legacy if not (degree or prize) and legacy in files else ("lotacoes", indices)
+            add(["lotacoes", degree, unit, prize], cache_key,
+                lambda: assignment_book([records[i] for i in indices], scope, assignments_date))
 
     index = {"coletado": payload["coletado"], "lotacoes_coletado": raw["coletado"], "arquivos": exports}
     (dest / "manifesto.json").write_text(json.dumps(index, ensure_ascii=False) + "\n", encoding="utf-8")

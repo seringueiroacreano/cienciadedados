@@ -42,7 +42,7 @@ A tabela preserva células vazias. Quando um selo for exibido apenas como imagem
 
 ## Painel web
 
-O card de Lotações mostra o total e oferece o download do CSV da coleta publicada. A seção Lotações mostra a tabela geral, permite filtrar por Unidade Judiciária e exporta as linhas exibidas. Para atualizar o download, substitua `web/lotacoes.csv` pelo arquivo gerado pela RPA e registre o total e a data da mesma coleta em `web/lotacoes-resumo.json`. O importador inclui a lista de Lotações e o detalhamento de indicadores na coleta do Supabase.
+Os filtros de Grau, Unidade Judiciária e Classificação valem para todo o painel, inclusive para o card, a tabela e as exportações de Lotações. O seletor de unidade na seção Lotações espelha o filtro geral. A correspondência entre os nomes da tabela de metas e os da lista de lotações está em `web/unidades-lotacoes.json`. A lotação compartilhada da Secretaria das Turmas Recursais tem uma opção própria. Para atualizar o download, substitua `web/lotacoes.csv` pelo arquivo gerado pela RPA e registre o total e a data da mesma coleta em `web/lotacoes-resumo.json`. O importador inclui a lista de Lotações e o detalhamento de indicadores na coleta do Supabase.
 
 O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele usa a coleta mais recente entre o Supabase e a cópia validada no repositório.
 

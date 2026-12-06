@@ -226,10 +226,10 @@ export async function downloadIndicatorsPdf(units, scope, date) {
   finish(doc, 'metas-e-indicadores-tjac.pdf', indexPage, indexPage + indexCount);
 }
 
-export async function downloadAssignmentsPdf(rows, unit, date) {
+export async function downloadAssignmentsPdf(rows, unit, date, scope = unit || "Todas as unidades") {
   const doc = await createPdf('Lotações · TJAC 2026');
   const start = () => heading(doc, 'RPA DE EXTRAÇÃO DE DADOS', 'Lotações',
-    (unit || 'Todas as unidades') + '  ·  Prêmio de Qualidade TJAC 2026');
+    scope + '  ·  Prêmio de Qualidade TJAC 2026');
   const y = start();
   text(doc, number.format(rows.length) + ' registros  ·  ' + date, left, y - 2, {size: 9, color: muted});
   const columns = [

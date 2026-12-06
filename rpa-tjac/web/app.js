@@ -15,7 +15,7 @@ const labels = {
 const order = new Intl.Collator('pt-BR', {numeric: true});
 const decimal = new Intl.NumberFormat('pt-BR');
 const percent = new Intl.NumberFormat('pt-BR', {style:'percent', maximumFractionDigits:2});
-let data, lotacoes, filtered = [], metaKeys = [], xlsManifest;
+let data, assignments, filtered = [], filteredAssignments = [], metaKeys = [], xlsManifest;
 
 async function json(url, options) {
   const response = await fetch(url, options);
@@ -89,12 +89,55 @@ function headers() {
   return ['Grau', 'Unidade Judiciária', 'Classificação', 'Pontos', 'Percentual', ...metaKeys];
 }
 
+function currentFilters() {
+  return [$('grau').value, $('unidade').value, $('classe').value];
+}
+
+function filterScope(filters) {
+  return filters.filter(Boolean).join(' · ') || 'Todas as unidades';
+}
+
+function unitOptions() {
+  const names = new Set(data?.registros.map(row => row.unidade));
+  assignments?.records.forEach(row => names.add(assignments.unitName(row)));
+  const sorted = [...names].filter(Boolean).sort(order.compare);
+  options('unidade', sorted);
+  options('lotacoes-unidade', sorted);
+  $('lotacoes-unidade').value = $('unidade').value;
+  $('lotacoes-unidade').disabled = !assignments;
+}
+
+function renderAssignments(selection, filters) {
+  if (!assignments) return;
+  const [degree, unit, prize] = filters;
+  const matched = new Set(selection.map(row => row.unidade));
+  filteredAssignments = assignments.records.filter(row => {
+    const name = assignments.unitName(row);
+    return (!unit || name === unit) && (!(degree || prize) || matched.has(name));
+  });
+  fillRows($('lotacoes-records'), filteredAssignments);
+  const count = filteredAssignments.length;
+  $('lotacoes-count').textContent = count
+    ? decimal.format(count) + (count === 1 ? ' registro' : ' registros')
+    : 'Nenhuma lotação para os filtros selecionados.';
+  $('lotacoes-export').disabled = !count;
+  $('lotacoes-export-xls').disabled = !count;
+  const pdf = $('lotacoes-export-pdf');
+  pdf.disabled = !count || pdf.getAttribute('aria-busy') === 'true';
+}
+
 function render() {
-  if (!data) return;
-  const pool = data.registros.filter(row => !$('grau').value || row.grau === $('grau').value);
-  options('unidade', [...new Set(pool.map(row => row.unidade))].sort(order.compare));
-  filtered = pool.filter(row => (!$('unidade').value || row.unidade === $('unidade').value)
-    && (!$('classe').value || row.classe === $('classe').value));
+  const filters = currentFilters();
+  if (!data) {
+    renderAssignments([], filters);
+    return;
+  }
+  const [degree, unit, prize] = filters;
+  $('lotacoes-unidade').value = unit;
+  filtered = data.registros.filter(row => (!degree || row.grau === degree)
+    && (!unit || row.unidade === unit) && (!prize || row.classe === prize));
+  renderAssignments(filtered, filters);
+  $('filter-context').textContent = filterScope(filters);
 
   $('awards').replaceChildren(...Object.entries(labels).slice(0, 4).map(([name, [asset, range, tone, tint]]) => {
     const card = el('article', undefined, 'award');
@@ -107,21 +150,23 @@ function render() {
       el('p', range + ' de pontuação'));
     return card;
   }));
-  if (Number.isInteger(lotacoes?.total)) {
+  if (assignments) {
     const card = el('article', undefined, 'award award-lotacoes');
-    const download = el('a', 'Baixar CSV', 'download-lotacoes');
-    download.href = 'lotacoes.csv';
-    download.download = 'lotacoes.csv';
+    const download = el('button', 'Baixar CSV', 'download-lotacoes');
+    download.type = 'button';
+    download.disabled = !filteredAssignments.length;
+    download.addEventListener('click', () => $('lotacoes-export').click());
     download.setAttribute('aria-label', 'Baixar lista de lotações em CSV');
     const title = el('a', 'Lotações');
     title.href = '#lotacoes';
     const heading = el('h2');
     heading.append(title);
-    card.append(heading, el('strong', decimal.format(lotacoes.total)), download);
+    card.append(heading, el('strong', decimal.format(filteredAssignments.length)), download);
     $('awards').append(card);
   }
   chart('ranking', [...filtered].sort((a,b) => b.proporcao - a.proporcao), 'proporcao', percent, 1);
-  $('count').textContent = filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
+  $('count').textContent = !filtered.length ? 'Nenhum indicador para os filtros selecionados.' :
+    filtered.length === 1 ? '1 unidade' : filtered.length + ' unidades';
   $('export').disabled = !filtered.length;
   $('export-xls').disabled = !filtered.length;
   $('export-pdf').disabled = !filtered.length || $('export-pdf').getAttribute('aria-busy') === 'true';
@@ -153,7 +198,7 @@ async function downloadPdf(button, status, enabled, generate) {
   button.textContent = 'Gerando PDF…';
   status.textContent = '';
   try {
-    await generate(await import('./pdf.js'));
+    await generate(await import('./pdf.js?v=20261206-2'));
   } catch (error) {
     console.error(error);
     status.textContent = error.message.startsWith('Os indicadores')
@@ -169,7 +214,7 @@ async function downloadPdf(button, status, enabled, generate) {
 async function downloadXls(key, timestamp, status, name) {
   status.textContent = '';
   try {
-    xlsManifest ??= await json('xls/manifesto.json');
+    xlsManifest ??= await json('xls/manifesto.json?v=20261206-2');
     const assignments = key[0] === 'lotacoes';
     const published = assignments ? xlsManifest.lotacoes_coletado : xlsManifest.coletado;
     const filename = xlsManifest.arquivos[JSON.stringify(key)];
@@ -225,7 +270,10 @@ function parseCsv(text) {
 
 async function initLotacoes(snapshot) {
   try {
-    const sample = await snapshot.then(([payload]) => payload.lotacoes).catch(() => null);
+    const [sample, aliases] = await Promise.all([
+      snapshot.then(([payload]) => payload.lotacoes).catch(() => null),
+      json('unidades-lotacoes.json'),
+    ]);
     let columns = sample?.colunas;
     let records = sample?.registros;
     let summary = sample;
@@ -240,36 +288,31 @@ async function initLotacoes(snapshot) {
       throw new Error('Colunas inválidas no CSV de Lotações.');
     }
     fillRows($('lotacoes-columns'), [columns], 'th');
-    const unit = $('lotacoes-unidade');
-    const button = $('lotacoes-export');
-    const pdfButton = $('lotacoes-export-pdf');
-    const xlsButton = $('lotacoes-export-xls');
-    options(unit.id, [...new Set(records.map(row => row[unitIndex]).filter(Boolean))].sort(order.compare));
-    unit.disabled = false;
-    let selection = records;
-    const renderLotacoes = () => {
-      selection = unit.value ? records.filter(row => row[unitIndex] === unit.value) : records;
-      fillRows($('lotacoes-records'), selection);
-      $('lotacoes-count').textContent = decimal.format(selection.length) +
-        (selection.length === 1 ? ' registro' : ' registros');
-      button.disabled = !selection.length;
-      xlsButton.disabled = !selection.length;
-      pdfButton.disabled = !selection.length || pdfButton.getAttribute('aria-busy') === 'true';
+    assignments = {
+      records,
+      unitName: row => aliases[row[unitIndex]] ?? row[unitIndex],
     };
-    unit.addEventListener('change', renderLotacoes);
-    button.addEventListener('click', () => downloadCsv('lotacoes.csv', [columns, ...selection]));
+    const unit = $('lotacoes-unidade');
+    const pdfButton = $('lotacoes-export-pdf');
+    unitOptions();
+    unit.addEventListener('change', () => {
+      $('unidade').value = unit.value;
+      render();
+    });
+    $('lotacoes-export').addEventListener('click', () =>
+      downloadCsv('lotacoes.csv', [columns, ...filteredAssignments]));
     pdfButton.addEventListener('click', () => {
-      const rows = selection;
-      const chosen = unit.value;
-      void downloadPdf(pdfButton, $('lotacoes-pdf-status'), () => selection.length, async pdf => {
-        await pdf.downloadAssignmentsPdf(rows, chosen, 'Coleta em ' + collectionDate(summary.coletado));
-      });
+      const rows = filteredAssignments;
+      const filters = currentFilters();
+      void downloadPdf(pdfButton, $('lotacoes-pdf-status'), () => filteredAssignments.length, pdf =>
+        pdf.downloadAssignmentsPdf(rows, filters[1], 'Coleta em ' + collectionDate(summary.coletado), filterScope(filters)));
     });
-    xlsButton.addEventListener('click', () => {
-      void downloadXls(['lotacoes', unit.value], summary.coletado, $('lotacoes-pdf-status'),
-        unit.value ? 'lotacoes-tjac-unidade' : 'lotacoes-tjac');
+    $('lotacoes-export-xls').addEventListener('click', () => {
+      const filters = currentFilters();
+      void downloadXls(['lotacoes', ...filters], summary.coletado, $('lotacoes-pdf-status'),
+        filters[1] ? 'lotacoes-tjac-unidade' : 'lotacoes-tjac');
     });
-    renderLotacoes();
+    render();
   } catch (error) {
     console.error(error);
     $('lotacoes-count').textContent = 'Não foi possível carregar a tabela de lotações.';
@@ -286,13 +329,12 @@ $('export').addEventListener('click', () =>
   downloadCsv('qualidade-tjac-2026.csv', [headers(), ...filtered.map(tableValues)]));
 $('export-pdf').addEventListener('click', () => {
   const selection = filtered;
-  const scope = [$('grau').value, $('unidade').value, $('classe').value].filter(Boolean).join(' · ')
-    || 'Todas as unidades';
+  const scope = filterScope(currentFilters());
   void downloadPdf($('export-pdf'), $('indicadores-pdf-status'), () => filtered.length,
     pdf => buildIndicatorsPdf(pdf, selection, scope));
 });
 $('export-xls').addEventListener('click', () => {
-  const key = ['metas', $('grau').value, $('unidade').value, $('classe').value];
+  const key = ['metas', ...currentFilters()];
   void downloadXls(key, data.coletado, $('indicadores-pdf-status'),
     key[2] ? 'metas-e-indicadores-tjac-unidade' : 'metas-e-indicadores-tjac');
 });
@@ -304,7 +346,7 @@ $('export').disabled = true;
 try {
   const [payload, origin] = await snapshot;
   data = payload;
-  lotacoes = data.lotacoes ?? await json('lotacoes-resumo.json').catch(() => null);
+  unitOptions();
   metaKeys = Object.keys(data.registros[0].metas);
   const row = el('tr');
   row.append(...headers().map(value => el('th', value)));
