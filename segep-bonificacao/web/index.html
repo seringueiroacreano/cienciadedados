@@ -26,15 +26,19 @@ nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.05rem}nav a{color:white;fo
 .actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.8rem 0}.actions button,.actions a{border:1px solid var(--teal);background:var(--teal);color:white;border-radius:.5rem;min-height:2.7rem;padding:.45rem .75rem;font:650 .91rem system-ui;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}.actions button:disabled{opacity:.55}.actions :focus-visible{outline:3px solid #087f9e;outline-offset:3px}
 .manager{margin-top:.9rem}.manager .controls{margin:0 0 .8rem}.scroll{overflow-x:auto}.queue-table{min-width:34rem}.queue-table td,.queue-table th{text-align:left}.queue-table select{min-width:9rem;font-size:.9rem}.queue-table td:last-child{white-space:normal}
 .chart{display:grid;gap:.66rem;margin:.75rem 0}.bar{display:grid;grid-template-columns:1fr auto;gap:.18rem .58rem;color:var(--muted);font-size:.91rem}.bar strong{color:var(--navy)}.track{grid-column:1/-1;background:#e5efef;height:.52rem;border-radius:1rem;overflow:hidden}.track i{display:block;height:100%;background:var(--bar,var(--teal));border-radius:inherit}.feedback{color:var(--muted);font-size:.9rem}.feedback:empty{display:none}
+
+.unit-summary{margin:1rem 0 .65rem;color:var(--teal);font-weight:680}
+.unit-link{background:none;border:0;padding:0;color:var(--teal);font:inherit;text-decoration:underline;text-align:left;cursor:pointer}.rateio-table{min-width:34rem}.rateio-table td,.rateio-table th{text-align:left}
+.rateio-table td:last-child,.rateio-table th:last-child{text-align:right}
 </style>
 <script defer src="../../rpa-tjac/web/pdf-vendor/jspdf-4.2.0.umd.min.js"></script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap hero">
   <div class="brand"><img src="../../rpa-tjac/web/tjac.png" alt="Tribunal de Justiça do Estado do Acre"><div class="secretarias"><span>Secretaria de Governança e Gestão Estratégica - SEGOV</span><span>Secretaria de Gestão de Pessoas - SEGEP</span></div></div>
   <h1>Bonificação do Prêmio TJAC de Qualidade</h1><p>Edição 2026 · Prévia da ferramenta</p>
-<nav aria-label="Seções"><a href="#visao">Visão gerencial</a><a href="#fila">Fila de conferência</a></nav></div></header>
+<nav aria-label="Seções"><a href="#visao">Visão gerencial</a><a href="#rateios">Rateio por unidade</a><a href="#fila">Fila de conferência</a></nav></div></header>
 <main class="wrap">
   <p class="notice"><strong>Demonstração com dados fictícios.</strong> Os totais ilustram o funcionamento do filtro e do rateio.</p>
   <section class="controls" aria-labelledby="visao">
@@ -50,6 +54,25 @@ nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.05rem}nav a{color:white;fo
     <section class="surface"><h2>Rateio por categoria</h2><div id="chart-prizes" class="chart" aria-label="Valores simulados por categoria"></div><table><thead><tr><th scope="col">Categoria</th><th scope="col">Unidades</th><th scope="col">Valor simulado</th></tr></thead><tbody id="categories"></tbody></table></section>
     <section class="surface"><h2>Andamento da conferência</h2><div id="chart-progress" class="chart" aria-live="polite"></div><p class="feedback" id="progress-summary"></p></section>
   </div>
+  <section id="rateios" class="surface manager" aria-labelledby="rateio-title">
+    <div class="controls">
+      <div><h2 id="rateio-title">Rateio por unidade</h2><p>Consulte unidades, gabinetes, juizados e turmas no grau selecionado.</p></div>
+      <label for="unidade-rateio">Unidade<select id="unidade-rateio"><option value="">Selecione uma unidade</option></select></label>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Totais por unidade">
+      <table class="rateio-table"><thead><tr><th scope="col">Unidade</th><th scope="col">Categoria</th><th scope="col">Servidores</th><th scope="col">Total simulado</th></tr></thead><tbody id="totais-unidade"></tbody></table>
+    </div>
+    <p id="rateio-summary" class="unit-summary" role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Parcelas simuladas por servidor">
+      <table class="rateio-table"><thead><tr><th scope="col">Matrícula</th><th scope="col">Servidor</th><th scope="col">Situação</th><th scope="col">Parcela provisória</th></tr></thead><tbody id="rateio-records"></tbody></table>
+    </div>
+    <div class="actions" aria-label="Exportações do rateio da unidade">
+      <button type="button" id="rateio-csv" disabled>Baixar CSV</button>
+      <button type="button" id="rateio-xls" disabled>Baixar XLS</button>
+      <button type="button" id="rateio-pdf" disabled>Baixar PDF</button>
+    </div>
+    <p id="rateio-status" class="feedback" role="status"></p>
+  </section>
   <section id="fila" class="surface manager" aria-labelledby="fila-title">
     <div class="controls">
       <div><h2 id="fila-title">Fila de conferência</h2><p>As alterações desta demonstração ficam no navegador.</p></div>

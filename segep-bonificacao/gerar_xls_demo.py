@@ -13,6 +13,30 @@ def main():
     demo = json.loads((web / "demo.json").read_text(encoding="utf-8"))
     output = web / "relatorios"
     output.mkdir(exist_ok=True)
+    from relatorios_unidade import unit_books
+
+    units = []
+    for grade, (unit_count, *prizes) in demo["graus"].items():
+        allocations = [(category, amount) for (category, amount), count in zip(demo["categorias"], prizes)
+                       for _ in range(count)]
+        allocations.extend([("Sem premiação", 0)] * (unit_count - len(allocations)))
+        kind = {"G1": "Unidade", "G2": "Gabinete", "JE": "Juizado", "TR": "Turma"}[grade]
+        for i, (category, amount) in enumerate(allocations, start=1):
+            code = f"{grade.lower()}-{i:02}"
+            name = f"{kind} demonstrativa {i}" if kind in ("Unidade", "Turma") else f"{kind} demonstrativo {i}"
+            people = i + 2
+            total = amount * 100
+            share, remaining = divmod(total, people)
+            rows = [(f"DEMO-{grade}-{i:02}-{j + 1:02}", f"Servidor fictício {j + 1:02}",
+                     "Provisório" if total else "Sem parcela",
+                     share + (j < remaining) if total else None) for j in range(people)]
+            units.append({"id": code, "nome": name, "grau": grade, "categoria": category,
+                          "centavos": total, "servidores": rows})
+            unit_books(name, f"{grade} · {category}", total, rows, demo=True).save(
+                str(output / f"rateio-{code}.xls"))
+    (web / "unidades-demo.json").write_text(json.dumps(units, ensure_ascii=False, indent=2) + "\n",
+                                            encoding="utf-8")
+
     for name in ("geral", *demo["graus"]):
         selected = (list(demo["graus"].values()) if name == "geral" else [demo["graus"][name]])
         rows = []

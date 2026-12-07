@@ -7,7 +7,11 @@ try { edits = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
 const response = await fetch('demo.json?v=2');
 if (!response.ok) throw new Error('Dados da demonstração indisponíveis.');
 const demo = await response.json();
+const unitsResponse = await fetch('unidades-demo.json?v=3');
+if (!unitsResponse.ok) throw new Error('Rateios fictícios indisponíveis.');
+const unitRecords = await unitsResponse.json();
 const grade = el('grau');
+const unitSelector = el('unidade-rateio');
 const stateFilter = el('status-filter');
 
 function summary() {
@@ -96,6 +100,7 @@ function render() {
   chart(el('chart-prizes'),data.categories.map(([name,,amount]) => [name,amount]),money.format,['#006e73','#287d9e','#997116']);
   el('xls').href = 'relatorios/segep-' + (grade.value.toLowerCase() || 'geral') + '.xls';
   renderQueue();
+  renderUnitOptions();
 }
 
 function csv(name,rows) {
@@ -149,6 +154,95 @@ el('pdf').addEventListener('click',() => {
     el('export-status').textContent = 'O PDF não foi gerado. Tente novamente.';
   }
 });
+function chosenUnit() {
+  return unitRecords.find(unit => unit.id === unitSelector.value);
+}
+
+function renderUnitOptions() {
+  const value = unitSelector.value;
+  const available = unitRecords.filter(unit => !grade.value || unit.grau === grade.value);
+  unitSelector.replaceChildren(new Option('Selecione uma unidade',''), ...available
+    .map(unit => new Option(unit.nome + ' · ' + unit.grau,unit.id)));
+  el('totais-unidade').replaceChildren(...available.map(unit => {
+    const row = document.createElement('tr');
+    const button = document.createElement('button');
+    button.className = 'unit-link';
+    button.type = 'button';
+    button.textContent = unit.nome + ' · ' + unit.grau;
+    button.addEventListener('click',() => {
+      unitSelector.value = unit.id;
+      renderUnit();
+      el('rateio-summary').scrollIntoView({block:'nearest'});
+    });
+    row.insertCell().append(button);
+    for (const value of [unit.categoria,unit.servidores.length,money.format(unit.centavos/100)]) {
+      row.insertCell().textContent = value;
+    }
+    return row;
+  }));
+  if ([...unitSelector.options].some(option => option.value === value)) unitSelector.value = value;
+  renderUnit();
+}
+
+function unitRows(unit) {
+  return unit.servidores.map(([id,name,status,cents]) => [
+    id,name,status,cents === null ? '—' : money.format(cents / 100),
+  ]);
+}
+
+function renderUnit() {
+  const unit = chosenUnit();
+  el('rateio-status').textContent = '';
+  for (const id of ['rateio-csv','rateio-xls','rateio-pdf']) el(id).disabled = !unit;
+  el('rateio-summary').textContent = unit ?
+    unit.categoria + ' · ' + unit.servidores.length + ' servidores · ' + money.format(unit.centavos / 100) + ' de total simulado' :
+    'Selecione uma unidade para ver as parcelas por servidor.';
+  el('rateio-records').replaceChildren(...(unit ? unitRows(unit) : []).map(values => {
+    const row = document.createElement('tr');
+    for (const value of values) row.insertCell().textContent = value;
+    return row;
+  }));
+}
+
+unitSelector.addEventListener('change',renderUnit);
+el('rateio-csv').addEventListener('click',() => {
+  const unit = chosenUnit();
+  csv('rateio-' + unit.id + '.csv',[
+    ['Demonstração com dados fictícios'], ['Unidade',unit.nome], ['Grau',unit.grau],
+    ['Categoria',unit.categoria], ['Total simulado',money.format(unit.centavos/100)],
+    ['Matrícula','Servidor','Situação','Parcela provisória'], ...unitRows(unit),
+  ]);
+});
+el('rateio-xls').addEventListener('click',() => {
+  const link = document.createElement('a');
+  link.href = 'relatorios/rateio-' + chosenUnit().id + '.xls';
+  link.download = '';
+  link.click();
+});
+el('rateio-pdf').addEventListener('click',() => {
+  const unit = chosenUnit();
+  try {
+    const doc = new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    doc.setTextColor('#006e73'); doc.setFontSize(10); doc.text('SEGOV E SEGEP · RATEIO PROVISÓRIO',17,35);
+    doc.setTextColor('#0b2543'); doc.setFontSize(20); doc.text(unit.nome,17,48);
+    doc.setFontSize(10); doc.text('Demonstração com dados fictícios · ' + unit.grau + ' · ' + unit.categoria,17,57);
+    doc.setFillColor('#e7f4f3'); doc.rect(17,63,176,13,'F');
+    doc.text(unit.servidores.length + ' servidores · Total ' + money.format(unit.centavos/100),21,71);
+    doc.setFillColor('#006e73'); doc.rect(17,83,176,7,'F'); doc.setTextColor('#ffffff');
+    for (const [label,x] of [['Matrícula',21],['Servidor',66],['Situação',116],['Parcela',166]]) doc.text(label,x,88);
+    doc.setTextColor('#0b2543');
+    unitRows(unit).forEach(([id,name,state,value],index) => {
+      const y = 90 + index*8;
+      if(index%2===0){doc.setFillColor('#f3f8f8');doc.rect(17,y,176,8,'F');}
+      doc.text(id,21,y+5); doc.text(name,66,y+5); doc.text(state,116,y+5); doc.text(value,189,y+5,{align:'right'});
+    });
+    doc.setFontSize(9); doc.text('Portaria nº 5.030/2026 · Simulação para conferência',17,270);
+    doc.save('rateio-' + unit.id + '.pdf');
+  } catch {
+    el('rateio-status').textContent = 'O PDF não foi gerado. Tente novamente.';
+  }
+});
+
 grade.addEventListener('change',render);
 stateFilter.addEventListener('change',() => renderQueue());
 render();

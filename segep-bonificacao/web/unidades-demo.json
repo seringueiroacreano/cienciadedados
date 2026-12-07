@@ -1,0 +1,620 @@
+[
+  {
+    "id": "g1-01",
+    "nome": "Unidade demonstrativa 1",
+    "grau": "G1",
+    "categoria": "Excelência",
+    "centavos": 10000000,
+    "servidores": [
+      [
+        "DEMO-G1-01-01",
+        "Servidor fictício 01",
+        "Provisório",
+        3333334
+      ],
+      [
+        "DEMO-G1-01-02",
+        "Servidor fictício 02",
+        "Provisório",
+        3333333
+      ],
+      [
+        "DEMO-G1-01-03",
+        "Servidor fictício 03",
+        "Provisório",
+        3333333
+      ]
+    ]
+  },
+  {
+    "id": "g1-02",
+    "nome": "Unidade demonstrativa 2",
+    "grau": "G1",
+    "categoria": "Excelência",
+    "centavos": 10000000,
+    "servidores": [
+      [
+        "DEMO-G1-02-01",
+        "Servidor fictício 01",
+        "Provisório",
+        2500000
+      ],
+      [
+        "DEMO-G1-02-02",
+        "Servidor fictício 02",
+        "Provisório",
+        2500000
+      ],
+      [
+        "DEMO-G1-02-03",
+        "Servidor fictício 03",
+        "Provisório",
+        2500000
+      ],
+      [
+        "DEMO-G1-02-04",
+        "Servidor fictício 04",
+        "Provisório",
+        2500000
+      ]
+    ]
+  },
+  {
+    "id": "g1-03",
+    "nome": "Unidade demonstrativa 3",
+    "grau": "G1",
+    "categoria": "Diamante",
+    "centavos": 7000000,
+    "servidores": [
+      [
+        "DEMO-G1-03-01",
+        "Servidor fictício 01",
+        "Provisório",
+        1400000
+      ],
+      [
+        "DEMO-G1-03-02",
+        "Servidor fictício 02",
+        "Provisório",
+        1400000
+      ],
+      [
+        "DEMO-G1-03-03",
+        "Servidor fictício 03",
+        "Provisório",
+        1400000
+      ],
+      [
+        "DEMO-G1-03-04",
+        "Servidor fictício 04",
+        "Provisório",
+        1400000
+      ],
+      [
+        "DEMO-G1-03-05",
+        "Servidor fictício 05",
+        "Provisório",
+        1400000
+      ]
+    ]
+  },
+  {
+    "id": "g1-04",
+    "nome": "Unidade demonstrativa 4",
+    "grau": "G1",
+    "categoria": "Ouro",
+    "centavos": 5000000,
+    "servidores": [
+      [
+        "DEMO-G1-04-01",
+        "Servidor fictício 01",
+        "Provisório",
+        833334
+      ],
+      [
+        "DEMO-G1-04-02",
+        "Servidor fictício 02",
+        "Provisório",
+        833334
+      ],
+      [
+        "DEMO-G1-04-03",
+        "Servidor fictício 03",
+        "Provisório",
+        833333
+      ],
+      [
+        "DEMO-G1-04-04",
+        "Servidor fictício 04",
+        "Provisório",
+        833333
+      ],
+      [
+        "DEMO-G1-04-05",
+        "Servidor fictício 05",
+        "Provisório",
+        833333
+      ],
+      [
+        "DEMO-G1-04-06",
+        "Servidor fictício 06",
+        "Provisório",
+        833333
+      ]
+    ]
+  },
+  {
+    "id": "g1-05",
+    "nome": "Unidade demonstrativa 5",
+    "grau": "G1",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-G1-05-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-06",
+        "Servidor fictício 06",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-05-07",
+        "Servidor fictício 07",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "g1-06",
+    "nome": "Unidade demonstrativa 6",
+    "grau": "G1",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-G1-06-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-06",
+        "Servidor fictício 06",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-07",
+        "Servidor fictício 07",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-06-08",
+        "Servidor fictício 08",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "g1-07",
+    "nome": "Unidade demonstrativa 7",
+    "grau": "G1",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-G1-07-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-06",
+        "Servidor fictício 06",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-07",
+        "Servidor fictício 07",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-08",
+        "Servidor fictício 08",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G1-07-09",
+        "Servidor fictício 09",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "g2-01",
+    "nome": "Gabinete demonstrativo 1",
+    "grau": "G2",
+    "categoria": "Excelência",
+    "centavos": 10000000,
+    "servidores": [
+      [
+        "DEMO-G2-01-01",
+        "Servidor fictício 01",
+        "Provisório",
+        3333334
+      ],
+      [
+        "DEMO-G2-01-02",
+        "Servidor fictício 02",
+        "Provisório",
+        3333333
+      ],
+      [
+        "DEMO-G2-01-03",
+        "Servidor fictício 03",
+        "Provisório",
+        3333333
+      ]
+    ]
+  },
+  {
+    "id": "g2-02",
+    "nome": "Gabinete demonstrativo 2",
+    "grau": "G2",
+    "categoria": "Ouro",
+    "centavos": 5000000,
+    "servidores": [
+      [
+        "DEMO-G2-02-01",
+        "Servidor fictício 01",
+        "Provisório",
+        1250000
+      ],
+      [
+        "DEMO-G2-02-02",
+        "Servidor fictício 02",
+        "Provisório",
+        1250000
+      ],
+      [
+        "DEMO-G2-02-03",
+        "Servidor fictício 03",
+        "Provisório",
+        1250000
+      ],
+      [
+        "DEMO-G2-02-04",
+        "Servidor fictício 04",
+        "Provisório",
+        1250000
+      ]
+    ]
+  },
+  {
+    "id": "g2-03",
+    "nome": "Gabinete demonstrativo 3",
+    "grau": "G2",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-G2-03-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-03-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-03-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-03-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-03-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "g2-04",
+    "nome": "Gabinete demonstrativo 4",
+    "grau": "G2",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-G2-04-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-04-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-04-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-04-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-04-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-G2-04-06",
+        "Servidor fictício 06",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "je-01",
+    "nome": "Juizado demonstrativo 1",
+    "grau": "JE",
+    "categoria": "Excelência",
+    "centavos": 10000000,
+    "servidores": [
+      [
+        "DEMO-JE-01-01",
+        "Servidor fictício 01",
+        "Provisório",
+        3333334
+      ],
+      [
+        "DEMO-JE-01-02",
+        "Servidor fictício 02",
+        "Provisório",
+        3333333
+      ],
+      [
+        "DEMO-JE-01-03",
+        "Servidor fictício 03",
+        "Provisório",
+        3333333
+      ]
+    ]
+  },
+  {
+    "id": "je-02",
+    "nome": "Juizado demonstrativo 2",
+    "grau": "JE",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-JE-02-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-02-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-02-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-02-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "je-03",
+    "nome": "Juizado demonstrativo 3",
+    "grau": "JE",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-JE-03-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-03-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-03-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-03-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-JE-03-05",
+        "Servidor fictício 05",
+        "Sem parcela",
+        null
+      ]
+    ]
+  },
+  {
+    "id": "tr-01",
+    "nome": "Turma demonstrativa 1",
+    "grau": "TR",
+    "categoria": "Diamante",
+    "centavos": 7000000,
+    "servidores": [
+      [
+        "DEMO-TR-01-01",
+        "Servidor fictício 01",
+        "Provisório",
+        2333334
+      ],
+      [
+        "DEMO-TR-01-02",
+        "Servidor fictício 02",
+        "Provisório",
+        2333333
+      ],
+      [
+        "DEMO-TR-01-03",
+        "Servidor fictício 03",
+        "Provisório",
+        2333333
+      ]
+    ]
+  },
+  {
+    "id": "tr-02",
+    "nome": "Turma demonstrativa 2",
+    "grau": "TR",
+    "categoria": "Sem premiação",
+    "centavos": 0,
+    "servidores": [
+      [
+        "DEMO-TR-02-01",
+        "Servidor fictício 01",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-TR-02-02",
+        "Servidor fictício 02",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-TR-02-03",
+        "Servidor fictício 03",
+        "Sem parcela",
+        null
+      ],
+      [
+        "DEMO-TR-02-04",
+        "Servidor fictício 04",
+        "Sem parcela",
+        null
+      ]
+    ]
+  }
+]
