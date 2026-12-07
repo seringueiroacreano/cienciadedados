@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Área restrita | Bonificação do Prêmio TJAC</title>
+<link rel="stylesheet" href="restrito.css">
+<script defer src="../../gabinete-ma/web/vendor/supabase-2.118.0.js"></script>
+<script defer src="../../rpa-tjac/web/pdf-vendor/jspdf-4.2.0.umd.min.js"></script>
+<script defer src="vendor/xlsx-0.20.3.js"></script>
+<script defer src="restrito.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<p>Secretaria de Governança e Gestão Estratégica - SEGOV<br>Secretaria de Gestão de Pessoas - SEGEP</p>
+<h1>Bonificação do Prêmio TJAC de Qualidade</h1>
+<a href="./">Voltar à demonstração</a>
+</div></header>
+<main class="wrap">
+<section id="login" class="card">
+<h2>Acesso institucional</h2>
+<p>Use a conta autorizada pela SEGEP no Supabase Auth.</p>
+<form id="form">
+<label>E-mail institucional<input name="email" type="email" autocomplete="username" required></label>
+<label>Senha<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Entrar</button>
+</form>
+</section>
+<p id="mensagem" role="status" aria-live="polite"></p>
+<section id="painel" hidden>
+<div class="card">
+<div class="bar"><h2>Simulação de rateio</h2><button id="sair">Sair</button></div>
+<p id="atualizacao"></p>
+<p>Valores provisórios para conferência da SEGEP, conforme a Portaria nº 5.030/2026.</p>
+<div class="bar filtros">
+<label>Grau<select id="grau"></select></label>
+<label>Unidade judiciária<select id="unidade"></select></label>
+</div>
+<p id="resumo"></p>
+<h3>Valor simulado por classificação</h3>
+<div id="grafico"></div>
+</div>
+<div class="card">
+<div class="bar"><h2 id="titulo-tabela">Resultados por unidade</h2><div class="bar" aria-label="Exportações">
+<button data-export="csv">CSV</button><button data-export="xls">XLS</button><button data-export="pdf">PDF</button>
+</div></div>
+<div class="tabela" role="region" aria-labelledby="titulo-tabela" tabindex="0">
+<table><thead id="colunas"></thead><tbody id="linhas"></tbody></table>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

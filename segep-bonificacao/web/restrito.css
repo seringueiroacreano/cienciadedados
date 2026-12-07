@@ -1,0 +1,29 @@
+:root { font: 16px/1.5 system-ui, sans-serif; color: #0b2543; background: #eef6f5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { color: #fff; background: linear-gradient(110deg, #003d46f5, #006e73d9), url('../../rpa-tjac/web/faixa.png') center/cover; }
+header .wrap { padding-block: 1.5rem; }
+header p { margin: 0; }
+header a { color: inherit; }
+h1 { font-size: clamp(1.55rem, 5vw, 2.5rem); margin: .55rem 0; line-height: 1.15; }
+h2 { margin: 0; }
+.wrap { width: min(1100px, 100% - 2rem); margin: auto; }
+.card { background: white; padding: clamp(1rem, 4vw, 1.6rem); border: 1px solid #c9dfde; border-radius: 1rem; margin: 1rem 0; }
+#login { max-width: 32rem; }
+form, label { display: grid; gap: .35rem; }
+form { gap: .85rem; }
+button, input, select { font: inherit; border: 1px solid #779797; border-radius: .5rem; padding: .55rem .7rem; min-height: 44px; min-width: 0; }
+button { background: #00666c; color: white; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.filtros label { flex: 1 1 12rem; min-width: 0; }
+.tabela { border: 1px solid #c9dfde; border-radius: .5rem; overflow: auto; margin-top: 1rem; max-height: 65vh; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid #dce9e8; }
+th { position: sticky; top: 0; background: #e1efef; }
+tbody tr:nth-child(even) { background: #f2f8f8; }
+#mensagem:empty { display: none; }
+#grafico { display: grid; gap: .5rem; }
+#grafico div { display: grid; gap: .1rem; }
+#grafico meter { width: 100%; height: .9rem; accent-color: #00666c; }
+#grafico meter::-webkit-meter-optimum-value { background: #00666c; }

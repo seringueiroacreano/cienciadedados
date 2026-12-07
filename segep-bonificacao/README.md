@@ -35,3 +35,14 @@ python segep-bonificacao/relatorios_unidade.py /caminho/simulacao-restrita.json 
 ```
 
 O ZIP traz um índice e três formatos para cada unidade. Mantenha o pacote sob acesso restrito. A soma das parcelas é validada antes da exportação. Vínculos em múltiplas unidades premiadas aparecem sinalizados e a situação de pagamento permanece provisória.
+
+### Área restrita
+
+A página `web/restrito.html` consulta a coleta mais recente pelo RPC de leitura
+`public.segep_painel_restrito()`. Aplique `painel_restrito.sql` após `migracao.sql`.
+A página aceita contas existentes no Supabase Auth com e-mail e senha. Um
+administrador da SEGEP habilita exclusivamente as contas autorizadas na
+tabela `segep_bonificacao.membros`, com o UUID do Auth e `ativo = true`.
+A função verifica o vínculo ativo em cada consulta; os dados nominais são
+entregues pelo Supabase após essa validação. A sessão fica em memória e é
+encerrada ao recarregar a página.
