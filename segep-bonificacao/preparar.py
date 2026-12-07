@@ -126,12 +126,13 @@ def main():
     coleta["id"] = hashlib.sha256(raw.encode()).hexdigest()
     with os.fdopen(os.open(args.saida, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as file:
         json.dump(coleta, file, ensure_ascii=False, indent=2)
-    print(json.dumps(coleta["resumo"], ensure_ascii=False))
     if args.publicar:
         result = consultar("rpc/segep_importar_bonificacao", os.environ["SUPABASE_SERVICE_ROLE_KEY"], {"lote": coleta})
         if result != coleta["id"]:
             raise RuntimeError("Supabase não confirmou o identificador da coleta.")
         print(f"Carga confirmada pelo Supabase: {result}.")
+    else:
+        print(json.dumps(coleta["resumo"], ensure_ascii=False))
 
 
 if __name__ == "__main__":
