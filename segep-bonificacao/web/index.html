@@ -21,13 +21,20 @@ table{width:100%;border-spacing:0;text-align:left;font-size:.92rem}th,td{padding
 ul{margin:0;padding-left:1rem}li+li{margin-top:.48rem}footer{padding:1.2rem 0 2rem;font-size:.9rem;color:var(--muted)}
 @media(max-width:700px){.details{grid-template-columns:1fr}}
 @media(max-width:520px){.controls{align-items:start;flex-direction:column}.controls label,.controls select{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.metrics .accent{grid-column:1/-1}.surface,.metrics>div{padding:.72rem}th,td{padding:.4rem .24rem}}
+
+nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.05rem}nav a{color:white;font-weight:650;font-size:.94rem;text-underline-offset:.22rem}
+.actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.8rem 0}.actions button,.actions a{border:1px solid var(--teal);background:var(--teal);color:white;border-radius:.5rem;min-height:2.7rem;padding:.45rem .75rem;font:650 .91rem system-ui;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}.actions button:disabled{opacity:.55}.actions :focus-visible{outline:3px solid #087f9e;outline-offset:3px}
+.manager{margin-top:.9rem}.manager .controls{margin:0 0 .8rem}.scroll{overflow-x:auto}.queue-table{min-width:34rem}.queue-table td,.queue-table th{text-align:left}.queue-table select{min-width:9rem;font-size:.9rem}.queue-table td:last-child{white-space:normal}
+.chart{display:grid;gap:.66rem;margin:.75rem 0}.bar{display:grid;grid-template-columns:1fr auto;gap:.18rem .58rem;color:var(--muted);font-size:.91rem}.bar strong{color:var(--navy)}.track{grid-column:1/-1;background:#e5efef;height:.52rem;border-radius:1rem;overflow:hidden}.track i{display:block;height:100%;background:var(--bar,var(--teal));border-radius:inherit}.feedback{color:var(--muted);font-size:.9rem}.feedback:empty{display:none}
 </style>
+<script defer src="../../rpa-tjac/web/pdf-vendor/jspdf-4.2.0.umd.min.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap hero">
   <div class="brand"><img src="../../rpa-tjac/web/tjac.png" alt="Tribunal de Justiça do Estado do Acre">Secretaria de Gestão de Pessoas</div>
   <h1>Bonificação do Prêmio TJAC de Qualidade</h1><p>Edição 2026 · Prévia da ferramenta</p>
-</div></header>
+<nav aria-label="Seções"><a href="#visao">Visão gerencial</a><a href="#fila">Fila de conferência</a></nav></div></header>
 <main class="wrap">
   <p class="notice"><strong>Demonstração com dados fictícios.</strong> Os totais ilustram o funcionamento do filtro e do rateio.</p>
   <section class="controls" aria-labelledby="visao">
@@ -35,38 +42,27 @@ ul{margin:0;padding-left:1rem}li+li{margin-top:.48rem}footer{padding:1.2rem 0 2r
     <label for="grau">Grau<select id="grau"><option value="">Todos os graus</option><option>G1</option><option>G2</option><option>JE</option><option>TR</option></select></label>
   </section>
   <dl class="metrics" aria-live="polite"><div><dt>Unidades analisadas</dt><dd id="units">—</dd></div><div><dt>Unidades na simulação</dt><dd id="prizes">—</dd></div><div class="accent"><dt>Valor simulado das unidades</dt><dd id="total">—</dd></div></dl>
-  <div class="details">
-    <section class="surface"><h2>Rateio por categoria</h2><table><thead><tr><th scope="col">Categoria</th><th scope="col">Unidades</th><th scope="col">Valor simulado</th></tr></thead><tbody id="categories"></tbody></table></section>
-    <section class="surface"><h2>Conferência da SEGEP</h2><ul><li>Validar o enquadramento de cada grau e unidade.</li><li>Conferir lotações e vínculos para o rateio.</li><li>Confirmar o vencedor da premiação de Oficial de Justiça Mais Eficiente.</li></ul></section>
+  <div class="actions" aria-label="Exportações da simulação">
+    <button type="button" id="csv">Baixar CSV</button><a id="xls" href="relatorios/segep-geral.xls" download>Baixar XLS</a><button type="button" id="pdf">Baixar PDF</button>
   </div>
+  <p id="export-status" class="feedback" role="status"></p>
+  <div class="details">
+    <section class="surface"><h2>Rateio por categoria</h2><div id="chart-prizes" class="chart" aria-label="Valores simulados por categoria"></div><table><thead><tr><th scope="col">Categoria</th><th scope="col">Unidades</th><th scope="col">Valor simulado</th></tr></thead><tbody id="categories"></tbody></table></section>
+    <section class="surface"><h2>Andamento da conferência</h2><div id="chart-progress" class="chart" aria-live="polite"></div><p class="feedback" id="progress-summary"></p></section>
+  </div>
+  <section id="fila" class="surface manager" aria-labelledby="fila-title">
+    <div class="controls">
+      <div><h2 id="fila-title">Fila de conferência</h2><p>As alterações desta demonstração ficam no navegador.</p></div>
+      <label for="status-filter">Situação<select id="status-filter"><option value="">Todas</option><option>Pendente</option><option>Em análise</option><option>Conferido</option></select></label>
+    </div>
+    <p id="queue-count" class="feedback" role="status"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Pendências da conferência"><table class="queue-table">
+      <thead><tr><th scope="col">Grau</th><th scope="col">Conferência</th><th scope="col">Área responsável</th><th scope="col">Situação</th></tr></thead>
+      <tbody id="queue"></tbody>
+    </table></div>
+    <div class="actions"><button type="button" id="queue-csv">Baixar fila em CSV</button></div>
+  </section>
 </main>
 <footer class="wrap">Referência normativa · Portaria nº 5.030/2026</footer>
-<script>
-const demo = {G1: [7,2,1,1], G2: [4,1,0,1], JE: [3,1,0,0], TR: [2,0,1,0]};
-const categories = [['Excelência',100000],['Diamante',70000],['Ouro',50000]];
-const currency = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const el = id => document.getElementById(id);
-function render() {
-  const grade = el('grau').value;
-  const group = grade ? [demo[grade]] : Object.values(demo);
-  let prizes = 0, total = 0;
-  const rows = categories.map(([name, cap], index) => {
-    const count = group.reduce((sum, item) => sum + item[index+1], 0);
-    prizes += count;
-    total += count * cap;
-    const row = document.createElement('tr');
-    for (const value of [name, count, currency.format(count * cap)]) {
-      row.insertCell().textContent = value;
-    }
-    return row;
-  });
-  el('categories').replaceChildren(...rows);
-  el('units').textContent = group.reduce((sum,item) => sum + item[0], 0);
-  el('prizes').textContent = prizes;
-  el('total').textContent = currency.format(total);
-}
-el('grau').addEventListener('change',render);
-render();
-</script>
 </body>
 </html>

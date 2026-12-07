@@ -1,0 +1,12 @@
+{
+  "graus": {"G1":[7,2,1,1],"G2":[4,1,0,1],"JE":[3,1,0,0],"TR":[2,0,1,0]},
+  "categorias": [["Excelência",100000],["Diamante",70000],["Ouro",50000]],
+  "conferencias": [
+    ["g1-vinculos","G1","Conferir vínculos para o rateio","Cadastro funcional","Pendente"],
+    ["g1-calculo","G1","Reconciliar parcelas por unidade","Equipe de cálculo","Em análise"],
+    ["g2-regra","G2","Revisar enquadramento normativo","Coordenação SEGEP","Pendente"],
+    ["g2-vinculos","G2","Conferir vínculos para o rateio","Cadastro funcional","Conferido"],
+    ["je-rateio","JE","Revisar proposta de rateio","Equipe de cálculo","Em análise"],
+    ["tr-lotacao","TR","Conferir lotação compartilhada","Cadastro funcional","Pendente"]
+  ]
+}
