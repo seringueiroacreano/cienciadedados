@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,8 +20,16 @@ def consultar(url, key, body=None):
         headers["Authorization"] = f"Bearer {key}"
     request = Request(URL + "/rest/v1/" + url, headers=headers,
                       data=json.dumps(body).encode() if body is not None else None)
-    with urlopen(request, timeout=45) as response:
-        return json.load(response)
+    try:
+        with urlopen(request, timeout=45) as response:
+            return json.load(response)
+    except HTTPError as error:
+        try:
+            code = json.load(error).get("code", "")
+        except (ValueError, AttributeError):
+            code = ""
+        safe_code = code if isinstance(code, str) and code.isalnum() and len(code) <= 12 else "sem código"
+        raise RuntimeError(f"Supabase recusou {url.split('?')[0]} (HTTP {error.code}, {safe_code}).") from None
 
 
 def carregar(snapshot, oficiais, aliases):
@@ -122,6 +131,7 @@ def main():
         result = consultar("rpc/segep_importar_bonificacao", os.environ["SUPABASE_SERVICE_ROLE_KEY"], {"lote": coleta})
         if result != coleta["id"]:
             raise RuntimeError("Supabase não confirmou o identificador da coleta.")
+        print(f"Carga confirmada pelo Supabase: {result}.")
 
 
 if __name__ == "__main__":
