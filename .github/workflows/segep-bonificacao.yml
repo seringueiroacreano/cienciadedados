@@ -1,0 +1,35 @@
+name: Importar simulação SEGEP no Supabase
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: segep-bonificacao
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps chromium
+      - name: Coletar e sincronizar a simulação
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          umask 077
+          python segep-bonificacao/extrair_oficiais.py "$RUNNER_TEMP/oficiais.csv"
+          python segep-bonificacao/preparar.py --oficiais "$RUNNER_TEMP/oficiais.csv" \
+            --saida "$RUNNER_TEMP/simulacao.json" --publicar
