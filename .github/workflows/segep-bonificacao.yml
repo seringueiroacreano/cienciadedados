@@ -22,6 +22,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Conferir se a função de importação está acessível
+        working-directory: segep-bonificacao
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          from preparar import consultar
+          try:
+              consultar("rpc/segep_importar_bonificacao", os.environ["SUPABASE_SERVICE_ROLE_KEY"], {"lote": {}})
+          except RuntimeError as error:
+              if "23502" not in str(error):
+                  raise
+              print("Função de importação acessível. Lote vazio rejeitado como esperado.")
+          else:
+              raise SystemExit("A função aceitou um lote vazio inesperadamente.")
+          PYTHON
       - run: |
           python -m pip install 'playwright>=1.50,<2'
           python -m playwright install --with-deps chromium
