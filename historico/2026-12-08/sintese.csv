@@ -1,0 +1,6 @@
+Apuração,Componente,Pontos de referência,Valor bruto,Situação,Base / fonte
+AUTO,SNA a,20,99.3056,Apurado,"Média TJAC no painel SNA da COGER: 144 registros, 1 pendências; fonte atualizada em 2026-12-08T17:07:22.418158-05:00"
+AUTO,SNA b.1,10,100.0,Apurado,"Média TJAC no painel SNA da COGER: 5 registros, 0 pendências; fonte atualizada em 2026-12-08T17:11:35.259766-05:00"
+AUTO,SNA b.2,0,33.3333,Apurado,"Média TJAC no painel SNA da COGER: 3 registros, 2 pendências; fonte atualizada em 2026-12-08T17:16:08.631017-05:00"
+AUTO,SNA c,10,96.5278,Apurado,"Média TJAC no painel SNA da COGER: 144 registros, 5 pendências; fonte atualizada em 2026-12-08T17:24:08.286733-05:00"
+AUTO,CNIEP,0,29.4375,Apurado,API CNIEP/CNJ: 78 IPr + 1 IFPr; 8 estabelecimentos; 10 meses encerrados e 1 em andamento; 1 lacunas
