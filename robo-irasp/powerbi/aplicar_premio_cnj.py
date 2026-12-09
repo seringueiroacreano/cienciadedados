@@ -168,11 +168,11 @@ def _cor(comp):
 RETURN
     SWITCH (
         _s,
-        "No prazo", "#D9F2E3",
-        "Fora do prazo", "#FFF1C2",
-        "Sem inspeção", "#F8C9C4",
-        "Aguardando envio", "#FFD9A8",
-        "Período em curso", "#E6ECF5",
+        "No prazo", "#D6EEF9",
+        "Fora do prazo", "#F5EBCB",
+        "Sem inspeção", "#F4C7C3",
+        "Aguardando envio", "#FFE0B2",
+        "Período em curso", "#E8EDF3",
         "Período futuro", "#FFFFFF"
     )"""
 
@@ -218,7 +218,7 @@ MEDIDAS = [
      f'"Retrato de " & FORMAT ( MAX ( {R}[Data de referência] ), "dd/MM/yyyy" )',
      None, "Alertas", "Data da última carga do robô."),
     ("Prêmio · Cor do alerta",
-     f'SWITCH ( SELECTEDVALUE ( {A}[Nível] ), "Crítico", "#F8C9C4", "Atenção", "#FFE6B3", "#EEF2F7" )',
+     f'SWITCH ( SELECTEDVALUE ( {A}[Nível] ), "Crítico", "#F4C7C3", "Atenção", "#F5EBCB", "#F1F4F8" )',
      None, "Formatação", "Cor de fundo da linha de alerta."),
     ("Sigla · CNIEP", _sigla("CNIEP"), None, "Matriz", "✔ no prazo · ½ fora do prazo · ✖ sem inspeção · ! aguardando envio · … em curso · · futuro"),
     ("Sigla · CNIUPS fechado", _sigla("CNIUPS fechado"), None, "Matriz", "Mesma legenda, por bimestre."),
@@ -429,13 +429,26 @@ def container(nome, x, y, w, h, z, visual):
             "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": z}, "visual": visual}
 
 
-def texto(nome, x, y, w, h, z, partes):
+NAVY = "#0B2341"
+
+
+def faixa_navy(vco):
+    """Fundo azul-marinho com cantos arredondados (cabeçalho no padrão do painel do CNJ)."""
+    vco["background"] = [{"properties": {"show": lit("true"), "color": cor(NAVY), "transparency": lit("0D")}}]
+    vco["border"] = [{"properties": {"show": lit("true"), "color": cor(NAVY), "radius": lit("14D")}}]
+    return vco
+
+
+def texto(nome, x, y, w, h, z, partes, faixa=False):
     runs = [{"value": t, "textStyle": {"fontFamily": "Segoe UI Semibold" if neg else "Segoe UI",
                                        "fontSize": f"{tam}pt", "color": c}} for t, tam, c, neg in partes]
+    vco = moldura(False, False)
+    if faixa:
+        faixa_navy(vco)
     return container(nome, x, y, w, h, z, {
         "visualType": "textbox",
         "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": runs}]}}]},
-        "visualContainerObjects": moldura(False, False), "drillFilterOtherVisuals": True})
+        "visualContainerObjects": vco, "drillFilterOtherVisuals": True})
 
 
 def cartao(nome, x, y, w, h, z, medida, rotulo):
@@ -448,6 +461,19 @@ def cartao(nome, x, y, w, h, z, medida, rotulo):
             "categoryLabels": [{"properties": {"show": lit("true"), "color": cor("#666666"), "fontSize": lit("9D")}}],
             "wordWrap": [{"properties": {"show": lit("true")}}]},
         "visualContainerObjects": moldura(), "drillFilterOtherVisuals": True})
+
+
+def rotulo_faixa(nome, x, y, w, h, z, medida):
+    """Cartão de texto claro sobre a faixa azul-marinho (ex.: data do retrato)."""
+    vco = moldura(False, False)
+    return container(nome, x, y, w, h, z, {
+        "visualType": "card",
+        "query": {"queryState": {"Values": {"projections": [campo_medida(medida)]}}},
+        "objects": {
+            "labels": [{"properties": {"color": cor("#7CC4EC"), "fontSize": lit("12D"),
+                                       "fontFamily": lit("'Segoe UI Semibold'")}}],
+            "categoryLabels": [{"properties": {"show": lit("false")}}]},
+        "visualContainerObjects": vco, "drillFilterOtherVisuals": True})
 
 
 def estilo_tabela(larguras=None, fundo_por=None):
@@ -506,9 +532,9 @@ RODAPE = ("Fonte: API de dados abertos do CNIEP/CNJ (diária, robô IRASP) e exp
 
 def pagina_visao():
     v = [
-        texto("v-titulo", 16, 8, 900, 40, 1000, [("Prêmio CNJ · Inspeções em estabelecimentos penais e socioeducativos",
-                                                  16, AZUL, True)]),
-        cartao("v-ref", 916, 10, 348, 44, 1500, "Prêmio · Data de referência", "Retrato"),
+        texto("v-titulo", 16, 4, 1248, 48, 1000, [("Prêmio CNJ · Inspeções em estabelecimentos penais e socioeducativos",
+                                                   16, "#FFFFFF", True)], faixa=True),
+        rotulo_faixa("v-ref", 940, 12, 316, 32, 1500, "Prêmio · Data de referência"),
         cartao("v-cniep", 16, 64, 300, 92, 2000, "Prêmio · Rótulo CNIEP", "CNIEP · art. 9º, XXV, a (mensal)"),
         cartao("v-fech", 332, 64, 300, 92, 3000, "Prêmio · Rótulo CNIUPS fechado", "CNIUPS meio fechado · art. 9º, IX, a"),
         cartao("v-aber", 648, 64, 300, 92, 4000, "Prêmio · Rótulo CNIUPS aberto", "CNIUPS meio aberto · art. 9º, IX, b"),
@@ -550,8 +576,9 @@ def pagina_visao():
 def pagina_matriz():
     legenda = "Legenda: ✔ no prazo · ½ fora do prazo (vale metade) · ✖ sem inspeção (no CNIEP zera o item) · ! período encerrado, aguardando envio · … período em curso · · período futuro"
     v = [
-        texto("m-titulo", 16, 8, 1248, 36, 1000, [("Prêmio CNJ · Matriz de inspeções por estabelecimento e período", 16, AZUL, True)]),
-        texto("m-legenda", 16, 44, 1248, 24, 1500, [(legenda, 9, "#333333", False)]),
+        texto("m-titulo", 16, 4, 1248, 42, 1000, [("Prêmio CNJ · Matriz de inspeções por estabelecimento e período", 14, "#FFFFFF", True)],
+              faixa=True),
+        texto("m-legenda", 16, 48, 1248, 24, 1500, [(legenda, 9, "#333333", False)]),
         matriz("m-cniep", 16, 76, 1248, 300, 2000, "CNIEP", "Unidade",
                "CNIEP · inspeção mensal, envio até o dia 5 do mês seguinte"),
         matriz("m-fech", 16, 388, 700, 300, 3000, "CNIUPS fechado", "Unidade",
