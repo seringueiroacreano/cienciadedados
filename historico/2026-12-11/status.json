@@ -1,0 +1,15 @@
+{
+  "executado_em": "2026-12-11T23:39:10.063636-05:00",
+  "data_referencia": "2026-12-11",
+  "componentes_automaticos": [
+    "SNA a",
+    "SNA b.1",
+    "SNA b.2",
+    "SNA c",
+    "CNIEP"
+  ],
+  "erros": [],
+  "alertas": [
+    "CNIEP: sem inspeção em 02/2026 no estabelecimento 5 (UNIDADE PENITENCIÁRIA MOACIR PRADO); zera a vara 8156."
+  ]
+}
