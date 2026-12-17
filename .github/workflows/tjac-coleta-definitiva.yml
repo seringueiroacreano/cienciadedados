@@ -1,0 +1,44 @@
+name: Validar coleta definitiva de lotações TJAC
+
+on:
+  push:
+    branches: [codex/coleta-lotacoes-definitivas-tjac]
+
+permissions:
+  contents: read
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r rpa-tjac/requirements.txt
+      - name: Coletar a lista oficial e gerar exportações
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null; then
+            navegador=(--chromium "$(command -v google-chrome)")
+          else
+            python -m playwright install --with-deps chromium
+            navegador=()
+          fi
+          python rpa-tjac/extrair.py --somente-lotacoes --saida "$RUNNER_TEMP/coleta" "${navegador[@]}"
+          coletas=("$RUNNER_TEMP"/coleta/*)
+          test "${#coletas[@]}" -eq 1
+          python rpa-tjac/atualizar_lotacoes.py "${coletas[0]}"
+          python rpa-tjac/gerar_xls.py --snapshot rpa-tjac/web/dados.json --destino "$RUNNER_TEMP/xls"
+          rm -r rpa-tjac/web/xls
+          mv "$RUNNER_TEMP/xls" rpa-tjac/web/xls
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lotacoes-definitivas-validadas
+          path: |
+            rpa-tjac/web/lotacoes.csv
+            rpa-tjac/web/lotacoes-resumo.json
+          retention-days: 1

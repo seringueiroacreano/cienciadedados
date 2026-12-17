@@ -152,11 +152,13 @@ def assignment_book(rows, scope, date):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("coleta", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("coleta", type=Path, nargs="?")
+    source.add_argument("--snapshot", type=Path)
     parser.add_argument("--destino", type=Path, required=True)
     args = parser.parse_args()
 
-    payload = load_run(args.coleta)
+    payload = json.loads(args.snapshot.read_text(encoding="utf-8")) if args.snapshot else load_run(args.coleta)
     units = payload["registros"]
     if not all(u.get("indicadores") for u in units):
         parser.error("A coleta deve incluir os indicadores de todas as unidades.")

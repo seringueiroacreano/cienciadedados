@@ -46,6 +46,12 @@ async function load() {
     loadSupabase().catch(() => null), json('dados.json').catch(() => null),
   ]);
   if (remote && (!published || Date.parse(remote.coletado) >= Date.parse(published.coletado))) {
+    const lotacoes = published?.lotacoes;
+    if (lotacoes?.registros?.length && (
+      !remote.lotacoes?.coletado || Date.parse(lotacoes.coletado) > Date.parse(remote.lotacoes.coletado)
+    )) {
+      return [{ ...remote, lotacoes }, 'Dados do Supabase'];
+    }
     return [remote, 'Dados do Supabase'];
   }
   if (published) return [published, 'Coleta publicada do painel oficial'];
