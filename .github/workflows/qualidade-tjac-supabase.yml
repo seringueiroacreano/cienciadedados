@@ -24,11 +24,11 @@ jobs:
           persist-credentials: false
       - name: Gravar e conferir o snapshot completo
         env:
-          SUPABASE_URL: https://nktvgbzwhqslrgoefmxx.supabase.co
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_URL: https://lpsawpgspnvxwtynonlm.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_QUALIDADE_SERVICE_KEY }}
         run: |
           if [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
-            echo "::error::O segredo SUPABASE_SERVICE_KEY está indisponível."
+            echo "::error::O segredo SUPABASE_QUALIDADE_SERVICE_KEY está indisponível."
             exit 1
           fi
           python3 rpa-tjac/importar.py --snapshot rpa-tjac/web/dados.json --supabase

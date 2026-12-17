@@ -44,7 +44,7 @@ A tabela preserva células vazias. Quando um selo for exibido apenas como imagem
 
 Os filtros de Grau, Unidade Judiciária e Classificação valem para todo o painel, inclusive para o card, a tabela e as exportações de Lotações. O seletor de unidade na seção Lotações espelha o filtro geral. A correspondência entre os nomes da tabela de metas e os da lista de lotações está em `web/unidades-lotacoes.json`. A lotação compartilhada da Secretaria das Turmas Recursais tem uma opção própria. Para atualizar o download, substitua `web/lotacoes.csv` pelo arquivo gerado pela RPA e registre o total e a data da mesma coleta em `web/lotacoes-resumo.json`. O importador inclui a lista de Lotações e o detalhamento de indicadores na coleta do Supabase.
 
-O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele usa a coleta mais recente entre o Supabase e a cópia validada no repositório.
+O [Painel de Qualidade TJAC 2026](https://seringueiroacreano.github.io/cienciadedados/rpa-tjac/web/) é publicado pelo GitHub Pages a partir de `rpa-tjac/web/`. Ele lê a coleta validada incluída na publicação.
 
 Para enviar uma nova coleta, configure `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no ambiente do importador. Execute a partir da pasta `rpa-tjac`:
 
@@ -63,8 +63,8 @@ python importar.py /caminho/da/coleta --json web/dados.json
 python gerar_xls.py /caminho/da/coleta --destino web/xls
 ```
 
-O workflow **Sincronizar Qualidade TJAC no Supabase** envia e confere o snapshot quando `web/dados.json` muda na branch `main`. Ele usa o secret existente `SUPABASE_SERVICE_KEY`.
+O workflow **Sincronizar Qualidade TJAC no Supabase** envia e confere o snapshot quando `web/dados.json` muda na branch `main`. Ele usa o secret `SUPABASE_QUALIDADE_SERVICE_KEY` do projeto Supabase `lpsawpgspnvxwtynonlm`. A aplicação web usa o snapshot publicado no GitHub e a tabela do Supabase é reservada à integração de servidor.
 
-O importador inclui os indicadores detalhados em novas coletas do Supabase. Para coletas anteriores, o painel usa os indicadores da cópia embarcada quando a pontuação por unidade coincide.
+O importador inclui os indicadores detalhados e as lotações em novas coletas do Supabase.
 
-A definição da tabela e da política de leitura está em `supabase.sql`. O frontend usa apenas a chave publicável, em `web/supabase.json`.
+A definição da tabela e das permissões de serviço está em `supabase.sql`.

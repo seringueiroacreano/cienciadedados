@@ -23,39 +23,10 @@ async function json(url, options) {
   return response.json();
 }
 
-async function loadSupabase() {
-  const settings = await json('supabase.json');
-  if (settings.url && settings.publishableKey) {
-    try {
-      const endpoint = new URL('/rest/v1/qualidade_tjac_snapshot', settings.url);
-      endpoint.search = 'select=dados&id=eq.2026';
-      const result = await json(endpoint, {
-        headers: {apikey: settings.publishableKey},
-        signal: AbortSignal.timeout(9000),
-      });
-      if (result[0]?.dados?.registros?.length) return result[0].dados;
-    } catch (error) {
-      console.warn('Consulta ao Supabase indisponível', error);
-    }
-  }
-  return null;
-}
-
 async function load() {
-  const [remote, published] = await Promise.all([
-    loadSupabase().catch(() => null), json('dados.json').catch(() => null),
-  ]);
-  if (remote && (!published || Date.parse(remote.coletado) >= Date.parse(published.coletado))) {
-    const lotacoes = published?.lotacoes;
-    if (lotacoes?.registros?.length && (
-      !remote.lotacoes?.coletado || Date.parse(lotacoes.coletado) > Date.parse(remote.lotacoes.coletado)
-    )) {
-      return [{ ...remote, lotacoes }, 'Dados do Supabase'];
-    }
-    return [remote, 'Dados do Supabase'];
-  }
-  if (published) return [published, 'Coleta publicada do painel oficial'];
-  throw new Error('Nenhuma coleta disponível.');
+  const published = await json('dados.json');
+  if (!published?.registros?.length) throw new Error('Nenhuma coleta disponível.');
+  return [published, 'Coleta publicada do painel oficial'];
 }
 
 function options(id, values) {

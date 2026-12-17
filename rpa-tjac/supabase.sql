@@ -4,10 +4,5 @@ create table if not exists public.qualidade_tjac_snapshot (
 );
 
 alter table public.qualidade_tjac_snapshot enable row level security;
-revoke all on public.qualidade_tjac_snapshot from anon, authenticated;
-grant select on public.qualidade_tjac_snapshot to anon, authenticated;
+revoke all on public.qualidade_tjac_snapshot from public, anon, authenticated;
 grant select, insert, update on public.qualidade_tjac_snapshot to service_role;
-
-drop policy if exists qualidade_tjac_snapshot_read on public.qualidade_tjac_snapshot;
-create policy qualidade_tjac_snapshot_read on public.qualidade_tjac_snapshot
-  for select to anon, authenticated using (id = '2026');
