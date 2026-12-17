@@ -7,14 +7,14 @@
  */
 var RESULTADOS_OFICIAIS = {
  "2024": {
-  "premiacao": null,
+  "premiacao": "Ouro",
   "pontuacao": 1719,
   "maximo": 2109,
   "cumprimento": "81,51%",
   "itens": 94
  },
  "2025": {
-  "premiacao": null,
+  "premiacao": "Ouro",
   "pontuacao": 1937.79,
   "maximo": 2299,
   "cumprimento": "84,29%",

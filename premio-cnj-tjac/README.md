@@ -30,8 +30,8 @@ A interface conversa com o servidor por um adaptador compatível com `supabase-j
 
 | Edição | Situação | Conteúdo | Fonte |
 |---|---|---|---|
-| 2024 | Memória | Resultado do TJAC: **1.719 de 2.109 pontos (81,51%)**, em 94 itens | Ficha Avaliativa 2024 (Portaria CNJ 353/2023). Total conferido com o "Resultado Final" oficial. |
-| 2025 | Memória | Resultado do TJAC: **1.937,79 de 2.299 pontos (84,29%)**, em 93 itens | Ficha Avaliativa 2025. A ficha não traz o total oficial: a soma foi calculada item a item. |
+| 2024 | Memória | Resultado do TJAC: **Ouro, 1.719 de 2.109 pontos (81,51%)**, em 94 itens | Ficha Avaliativa 2024 (Portaria CNJ 353/2023). Total conferido com o "Resultado Final" oficial. Selo conforme a planilha consolidada de conferência. |
+| 2025 | Memória | Resultado do TJAC: **Ouro, 1.937,79 de 2.299 pontos (84,29%)**, em 93 itens | Ficha Avaliativa 2025. Soma item a item, coerente com os 84,3% da capa. Selo conforme a planilha consolidada de conferência. |
 | 2026 | Memória | Resultado do TJAC: **Diamante, 2.085 de 2.375 pontos (87,79%)**, em 96 itens | Ficha Avaliativa 2026. Totais por eixo conferidos com a ficha. |
 | 2027 | **Vigente** | 56 requisitos, valendo **2.425 pontos** possíveis | Portaria Presidência CNJ nº 471/2025, Anexos V a VIII (incluídos pela Portaria nº 554/2026) |
 
