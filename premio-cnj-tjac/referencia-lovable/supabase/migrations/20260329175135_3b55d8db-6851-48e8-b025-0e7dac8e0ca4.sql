@@ -1,0 +1,1 @@
+ALTER TABLE public.indicadores ADD COLUMN polaridade text NOT NULL DEFAULT 'maior_melhor' CHECK (polaridade IN ('maior_melhor', 'menor_melhor'));

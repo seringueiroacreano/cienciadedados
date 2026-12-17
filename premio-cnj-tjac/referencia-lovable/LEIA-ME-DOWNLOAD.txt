@@ -1,0 +1,15 @@
+CÓDIGO-FONTE DO SISTEMA CNJ
+
+Esta cópia contém o código atual disponível no projeto: telas, recursos estáticos, funções e histórico de migrações.
+
+Não inclui os registros atuais do Lovable Cloud, contas e senhas, arquivos enviados pelos usuários, configurações de provedores Google ou segredos de serviços. Não é um backup completo dos dados.
+
+Execução local para equipe técnica:
+1. Instale o Bun.
+2. Copie .env.example para .env e preencha as configurações públicas do ambiente escolhido.
+3. Execute bun install.
+4. Execute bun run dev.
+
+As funções, autenticação, armazenamento e serviços externos precisam ser configurados no ambiente de destino. O histórico de migrações está em supabase/migrations; ele não substitui uma exportação dos dados atuais.
+
+O pacote foi conferido quanto à integridade dos arquivos; não foi testada a instalação em um novo ambiente.
