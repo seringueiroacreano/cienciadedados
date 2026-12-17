@@ -76,7 +76,7 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed: boolean; onNavig
         </AnimatePresence>
       </div>
 
-      {/* Seletor de edição (memória 2025/2026; vigente 2027) */}
+      {/* Seletor de edição (memória 2024–2026; vigente 2027) */}
       {!collapsed && (
         <div className="px-4 pt-4">
           <label className="block text-[10px] uppercase tracking-wider text-sidebar-foreground/50 mb-1">Edição do Prêmio</label>

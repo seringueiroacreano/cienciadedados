@@ -61,7 +61,7 @@ export default function Login() {
               Sistema de Planos de Ação do Prêmio CNJ de Qualidade no TJAC
             </CardTitle>
             <CardDescription className="text-muted-foreground">
-              Tribunal de Justiça do Estado do Acre • Edições 2025 · 2026 · 2027
+              Tribunal de Justiça do Estado do Acre • Edição 2027 · memória 2024–2026
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">

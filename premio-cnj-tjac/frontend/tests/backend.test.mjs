@@ -31,15 +31,17 @@ t('troca de senha valida regras', () => {
   assert.equal(r.error, null);
   assert.equal(r.data.must_change_password, false);
 });
-t('edições: 2027 vigente; 2026 com resultado oficial; 2025 vazia', () => {
+t('edições: 2027 vigente; 2024–2026 com resultados oficiais', () => {
   const ed = api('meta.edicoes', {}, tokAdmin).data;
-  assert.deepEqual(ed, { lista: ['2025', '2026', '2027'], ativa: '2027', encerradas: ['2025', '2026'] });
-  const r26 = api('db', { table: 'itens_premio', op: 'select' }, tokAdmin, '2026').data;
-  assert.equal(r26.length, 96);
-  assert.equal(r26.reduce((s, i) => s + i.pontuacao_obtida, 0), 2085);
-  assert.equal(r26.reduce((s, i) => s + i.valor_premio, 0), 2375);
-  assert.equal(api('db', { table: 'itens_premio', op: 'select', count: true }, tokAdmin).count, 96);
-  assert.equal(api('db', { table: 'itens_premio', op: 'select', count: true }, tokAdmin, '2025').count, 0);
+  assert.deepEqual(ed, { lista: ['2024', '2025', '2026', '2027'], ativa: '2027', encerradas: ['2024', '2025', '2026'] });
+  const soma = (ed) => {
+    const l = api('db', { table: 'itens_premio', op: 'select' }, tokAdmin, ed).data;
+    return [l.length, Math.round(l.reduce((s, i) => s + (i.pontuacao_obtida || 0), 0) * 100) / 100, l.reduce((s, i) => s + i.valor_premio, 0)];
+  };
+  assert.deepEqual(soma('2024'), [94, 1719, 2109]);
+  assert.deepEqual(soma('2025'), [93, 1937.79, 2299]);
+  assert.deepEqual(soma('2026'), [96, 2085, 2375]);
+  assert.deepEqual(soma('2027'), [56, 0, 2425]);
 });
 t('admin cria avaliador', () => {
   const r = api('fn', { name: 'create-user', body: { email: 'maria.souza@tjac.jus.br', nome: 'Maria Souza', unidade: 'SEGOV', role: 'avaliador' } }, tokAdmin);
@@ -119,6 +121,33 @@ t('edição encerrada fica somente leitura para avaliador (admin pode registrar 
 t('bloqueio após 5 tentativas', () => {
   for (let i = 0; i < 5; i++) api('auth.login', { email: 'maria.souza@tjac.jus.br', password: 'errada' });
   assert.match(api('auth.login', { email: 'maria.souza@tjac.jus.br', password: 'Segov2026ok' }).error.message, /bloqueado/);
+});
+t('migração: instalação antiga com 2027 provisória é atualizada', () => {
+  const rt2 = createGasRuntime({});
+  
+  // simula o estado da versão anterior: 2027 com estrutura provisória e sem 2024
+  const st = rt2.estado();
+  const plan = st.planilhas[st.props.DB_ID];
+  const aba = plan.abas.find((a) => a.nome === 'itens_premio');
+  const cab = aba.linhas[0]; const iEd = cab.indexOf('edicao');
+  aba.linhas = [cab, ...aba.linhas.slice(1).filter((l) => l[iEd] !== '2024' && l[iEd] !== '2027')];
+  aba.linhas.push(...aba.linhas.slice(1).filter((l) => l[iEd] === '2026').map((l) => {
+    const c = l.slice(); c[iEd] = '2027';
+    c[cab.indexOf('status')] = 'pendente';
+    for (const col of ['pontuacao_obtida', 'percentual_atingido', 'comentario_cnj']) c[cab.indexOf(col)] = '';
+    return c;
+  }));
+  const cfgAba = plan.abas.find((a) => a.nome === 'system_settings');
+  const ck = cfgAba.linhas[0];
+  cfgAba.linhas.push(ck.map((c) => (c === 'key' ? 'estrutura_provisoria' : c === 'value' ? JSON.stringify({ 2027: 'provisória' }) : c === 'id' ? 'prov' : '')));
+  const msg = rt2.chamar('atualizarDadosOficiais');
+  assert.match(msg, /substituída/);
+  const r = JSON.parse(rt2.chamar('api', JSON.stringify({ action: 'auth.login', payload: { email: ADMIN, password: '1234' } })));
+  const tk = r.data.token;
+  JSON.parse(rt2.chamar('api', JSON.stringify({ action: 'auth.changePassword', payload: { currentPassword: '1234', password: 'Premio2026x' }, token: tk })));
+  const c = (ed) => JSON.parse(rt2.chamar('api', JSON.stringify({ action: 'db', payload: { table: 'itens_premio', op: 'select', count: true, head: true }, token: tk, edicao: ed }))).count;
+  assert.equal(c('2027'), 56);
+  assert.equal(c('2024'), 94);
 });
 t('token inválido → SESSION_EXPIRED', () => {
   assert.equal(api('db', { table: 'acoes', op: 'select' }, 'xyz').error.code, 'SESSION_EXPIRED');

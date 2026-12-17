@@ -10,8 +10,8 @@ var APP_NOME = 'Sistema de Planos de Ação do Prêmio CNJ de Qualidade no TJAC'
 var DOMINIO_INSTITUCIONAL = 'tjac.jus.br';
 var ADMIN_PRINCIPAL_PADRAO = 'josue.silva@tjac.jus.br';
 var SENHA_INICIAL = '1234';
-// 2025 e 2026 preservadas como memória (somente leitura para avaliadores); 2027 é a edição vigente.
-var EDICOES_PADRAO = { lista: ['2025', '2026', '2027'], ativa: '2027', encerradas: ['2025', '2026'] };
+// 2024, 2025 e 2026 preservadas como memória (somente leitura para avaliadores); 2027 é a edição vigente.
+var EDICOES_PADRAO = { lista: ['2024', '2025', '2026', '2027'], ativa: '2027', encerradas: ['2024', '2025', '2026'] };
 var SESSAO_TTL_SEGUNDOS = 6 * 60 * 60; // máximo do CacheService
 var MAX_TENTATIVAS_LOGIN = 5;
 var BLOQUEIO_MINUTOS = 15;

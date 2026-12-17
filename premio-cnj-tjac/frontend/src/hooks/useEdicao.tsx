@@ -4,7 +4,7 @@ import { callGas, getEdicao, setEdicao as persistEdicao } from '@/integrations/g
 import { useAuth } from '@/hooks/useAuth';
 
 /**
- * Edições do Prêmio CNJ de Qualidade mantidas em memória no sistema (ex.: 2025, 2026 e 2027).
+ * Edições do Prêmio CNJ de Qualidade mantidas em memória no sistema (ex.: 2024 a 2027).
  * Todas as tabelas da edição (ações, evidências, indicadores, itens do prêmio, formulário
  * prévio) são filtradas no servidor pela edição selecionada aqui.
  * Edições "encerradas" ficam somente-leitura para avaliadores.
@@ -26,7 +26,7 @@ const EdicaoContext = createContext<EdicaoContextType | undefined>(undefined);
 export function EdicaoProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [edicoes, setEdicoes] = useState<string[]>(['2025', '2026', '2027']);
+  const [edicoes, setEdicoes] = useState<string[]>(['2024', '2025', '2026', '2027']);
   const [ativa, setAtiva] = useState<string>('2027');
   const [encerradas, setEncerradas] = useState<string[]>([]);
   const [edicao, setEdicaoState] = useState<string>(getEdicao() || '2027');

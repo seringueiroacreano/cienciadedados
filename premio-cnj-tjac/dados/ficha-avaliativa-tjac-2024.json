@@ -1,0 +1,949 @@
+{
+ "edicao": "2024",
+ "tribunal": "TJAC",
+ "pontuacao": 1719.0,
+ "maximo": 2109.0,
+ "cumprimento": "81,51%",
+ "itens": [
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, I",
+   "requisito": "Priorização do Primeiro Grau de Jurisdição",
+   "alinea": null,
+   "maximo": 55.0,
+   "pontuacao": 45.0,
+   "comentario": "O percentual da Resolução CNJ n. 219/2016 considerado nas comparações é 90,24% (considera o percentual mínimo dos últimos 3 anos menos 1%). Assim:\na) Percentual de servidores é 92,55%, logo maior que o percentual de casos novos: 10 pontos.\nb) Percentual de VCC é 75,05%, logo menor que o percentual de casos novos: 0 pontos.\nc) Percentual de FC é 92,76%, logo maior que o percentual de casos novos: 10 pontos.\nd) Percentual de servidores na área meio é 24,59%, logo menor que 30%: 5 pontos.\ne) Percentual de VCC na área meio é 29,65%, logo menor que 30%: 5 pontos.\nf) Percentual de FC na área meio é 25,28%, logo menor que 30%: 5 pontos.\ng) Percentual de orçamento de natureza não vinculada referente ao 1º Grau é 93,24%, logo maior que o percentual de casos novos: 10 pontos.\nPenalidade: 0,00\nO percentual da Resolução CNJ n. 219/2016 considerado nas comparações é 91,24% (considera o percentual mínimo dos últimos 3 anos menos 1%), logo, segundo o\ndisposto no §2º do art. 9º, temos que:\nI - Como o percentual de servidores de 1º Grau foi de 92,55% e a diferença ficou em -1,31%, o tribunal não foi penalizado.\nII - Como o percentual de funcões de confiança no 1º Grau foi de 92,76% e a diferença ficou em -1,52%, o tribunal não foi penalizado.\nIII - Como o percentual de cargos em comissão no 1º Grau foi de 75,05% e a diferença ficou em 16,19%, o tribunal não foi penalizado.\n1\nTribunal de Justiça do Estado do Acre\nJustificativa\nínea       Pontuação",
+   "atingido": "82%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, II",
+   "requisito": "Gestão Participativa na elaboração das metas nacionais do Poder Judiciário",
+   "alinea": null,
+   "maximo": 60.0,
+   "pontuacao": 60.0,
+   "comentario": "(100%)\nQuantidade de servidores considerados na(s) reunião(ões) : 195\nquantidade de magistrados na(s) reunião(ões): 47\nPercentual de servidores em relação ao total: 58,75%\nPercentual de magistrados em relação ao total: 58,75%",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, III",
+   "requisito": "Socioambiental",
+   "alinea": null,
+   "maximo": 25.0,
+   "pontuacao": 15.0,
+   "comentario": "O IDS do tribunal no ano de 2023 é igual a 70,9%, logo o tribunal recebe 15 pontos.\n(60%)",
+   "atingido": "60%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, IV",
+   "requisito": "Judicialização da Saúde",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 30.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, V",
+   "requisito": "Centro de Inteligência",
+   "alinea": null,
+   "maximo": 15.0,
+   "pontuacao": 15.0,
+   "comentario": "O tribunal apresentou 5 notas técnicas válidas, logo recebe a pontuação de 15 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, VI",
+   "requisito": "Política de Prevenção e Enfrentamento do Assédio Moral, do Assédio Sexual e da Discriminação",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)\n2\nTribunal de Justiça do Estado do Acre\nJustificativa\nlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, VII",
+   "requisito": "Gestão de Memória e Gestão Documental",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 30.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, VIII",
+   "requisito": "Justiça Restaurativa",
+   "alinea": null,
+   "maximo": 40.0,
+   "pontuacao": 40.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, IX",
+   "requisito": "Estruturar o Grupo de Monitoramento e Fiscalização dos Sistemas Carcerário e Socioeducativo (GMF)",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)\n3\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, X",
+   "requisito": "Realização de inspeções nos estabelecimentos penais",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 30.0,
+   "comentario": "O Tribunal de Justiça do Estado do Acre realizou 96 inspeções em 8 estabelecimentos prisionais.\n(100%)   O valor resultado da fórmula 'número de inspeções realizadas em 12 meses divido pelo (número de estabelecimentos penais*12)' é 100%, fazendo jus a 30 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XI",
+   "requisito": "Realização de inspeções nos estabelecimentos de cumprimento de medidas socioeducativas",
+   "alinea": "a)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O Tribunal de Justiça do Estado do Acre realizou 48 inspeções em 8 estabelecimentos de medidas socioeducativas inspeções em meio fechado.\n(100%)   O valor resultado da fórmula 'número de inspeções realizadas em 12 meses divido pelo (número de estabelecimentos de medidas socioeducativas inspeções em meio\nfechado*6)' é 100%, fazendo jus a 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XI",
+   "requisito": "Realização de inspeções nos estabelecimentos de cumprimento de medidas socioeducativas",
+   "alinea": "b)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "O TJAC possui 21 municípios com programas inspecionados no meio aberto de 21 municípios com programas ativos ou que não informaram a inatividade no sistema.\n(100%)   Diante disso, o percentual de programas inspecionados no período-base é de 100%, fazendo jus a 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XII",
+   "requisito": "Política Nacional de Incentivo à Participação Institucional Feminina no Poder Judiciário",
+   "alinea": "a)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\n(0%)    O tribunal informou que:\n. Número de magistradas (do sexo feminino) inscritas nos processos de promoção no período de referência: 2\n. Número de magistradas (do sexo feminino) promovidas por merecimento no período de referência: 0\n. Número de magistrados (do sexo masculino) inscritos nos processos de promoção no período de referência: 5\n. Número de magistrados (do sexo masculino) promovidos por merecimento no período de referência: 1\nCom estes valores, a resultante da divisão de [(mulheres promovidas)/(mulheres promovidas + homens promovidos)] é menor que o valor do indicador [(mulheres\ninscritas)/(mulheres inscritas + homens inscritos)]\n. O percentual de mulheres promovidas é de 0% em relação ao total de promoções no período de referência.\nAlém disso, o percentual de desembargadoras ativas no final do período de referência é de 33.33%.\nLogo o tribunal recebe 0 pontos.\n[Resposta ao recurso apresentado]:\nO tribunal alega que no período de referência do item a), apenas uma vaga foi aberta, tornando impossível o atendimento do item. No entanto, entende-se que, uma vez o\nregulamento estabelecido e devidamente impugnado, não é possível estabelecer uma regra específica para o tribunal, pois isto feriria o disposto no art. 16 da Portaria CNJ\nn. 353/2023. Logo, indefere-se o recurso.\n4\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XII",
+   "requisito": "Política Nacional de Incentivo",
+   "alinea": "b)",
+   "maximo": 0.0,
+   "pontuacao": 0.0,
+   "comentario": "Não se aplica. Não houve realização de concurso no período de 1º/8/2023 a 31/7/2024, logo o item não se aplica ao tribunal.",
+   "atingido": "N/A"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XII",
+   "requisito": "Política Nacional de Incentivo",
+   "alinea": "c)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "O tribunal informou que:\n(100%)       . Número de magistradas (sexo feminino) designadas como juíza auxiliar da presidência: 1\n. Número de magistrados (sexo masculino) designados como juiz auxiliar da presidência: 0\n. Número de magistradas (sexo feminino) designadas como juíza auxiliar da vice-presidência: 0\n. Número de magistrados (sexo masculino) designados como juiz auxiliar da vice-presidência: 0\n. Número de magistradas (sexo feminino) designadas como juíza auxiliar da corregedoria: 0\n. Número de magistrados (sexo masculino) designados como juiz auxiliar da corregedoria: 0\n. Número de magistradas (sexo feminino) designadas como diretora de escola judicial: 0\n. Número de magistrados (sexo masculino) designados como diretor de escola judicial: 0\n. Número de magistrados (sexo feminino) designados como ouvidor (incluindo ouvidoria da mulher): 0\n. Número de magistrados (sexo masculino) designados como ouvidor (incluindo ouvidoria da mulher): 0\nComo o tribunal informou a existência de indicação de uma pessoa e que era mulher, o tribunal recebe 10 pontos.\n5\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XII",
+   "requisito": "Política Nacional de Incentivo",
+   "alinea": "d)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "O tribunal informou que:\n(100%)   . Número de magistradas (sexo feminino) designadas para compor corte eleitoral como titulares no período de referência: 2\n. Número de magistradas (sexo masculino) designados para compor corte eleitoral como titulares no período de referência: 2\n. Número de magistradas (sexo feminino) designadas para compor corte eleitoral como substitutas no período de referência: 0\n. Número de magistrados (sexo masculino) designados para compor corte eleitoral como substitutos no período de referência: 0\nComo o percentual de mulheres é igual a 50%, o tribunal irá receber 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XII",
+   "requisito": "Política Nacional de Incentivo",
+   "alinea": "e)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "Quantidade de servidores do sexo masculino: 644\n(100%)   Quantidade de servidoras do sexo feminino: 707\nQuantidade de servidores do sexo masculino com cargos de chefia: 46\nQuantidade de servidoras do sexo feminino com cargos de chefia: 90\nLogo o tribunal:\n. Cumpre o item iv.1.\n. Cumpre o item iv.2.\n6\nTribunal de Justiça do Estado do Acre\nJustificativa\nlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XIII",
+   "requisito": "Instituir os Centros Especializados de Atenção às Vítimas de Crimes e Atos Infracionais, de acordo com a",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XIV",
+   "requisito": "Acessibilidade e Inclusão",
+   "alinea": null,
+   "maximo": 40.0,
+   "pontuacao": 30.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\n(75%)    a.1) Não há descrição de acessibilidade tecnológica, em conformidade com indicador 4.2 do anexo da Resolução.\na.2.1) Acessibilidade Comunicacional: o indicador é 66,67%.\na.2.2) Acessibilidade Tecnológica: o tribunal recebe 10 pontos.\na.2.3.1) Capacitação: o tribunal recebe 5 pontos.\na.2.3.2) Capacitação: o indicador é 10,7%.\n[Resposta ao recurso apresentado]:\nA pontuação referente ao item a.2.2) não estava sendo contabilizada, embora presente na ficha avaliativa. A retirada dos pontos foi decorrente da ausência da descrição da\nacessibilidade tecnológica no Relatório a que se refere o art. 23, VII da Resolução CNJ n. 401/2021. A comissão deliberou por reverter a avaliação, considerando que as\nações de acessibilidade tecnológica podem ter sido realizadas em períodos anteriores ao de referência da Portaria CNJ n. 353/2023, e, portanto, podem não constar do\nrelatório anual. Diante do exposto, defere-se o recurso com concessão de 10 pontos.\n7\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "75%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XV",
+   "requisito": "Instituir a Política de Gestão da Inovação",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XVI",
+   "requisito": "Implantar Núcleos de Cooperação Judiciária",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)\n8\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XVII",
+   "requisito": "Capacitação de magistrados(as) em direitos humanos, gênero, raça e etnia",
+   "alinea": null,
+   "maximo": 40.0,
+   "pontuacao": 40.0,
+   "comentario": "Anexou documentação que demonstrou realização de capacitação prevista na Resolução CNJ n.492/2023 e, para os tribunais de justiça, na Recomendação CNJ n.\n(100%)   79/2020 e capacitou 24 magistrados.\nAnexou documentação que demonstrou realização de capacitação na temática de especialização do(a) magistrado(a) conforme Resolução CNJ n. 159/2012 e capacitou 66\nmagistrados.\nAnexou documentação nos termos descritos no item a) do art. 9º, inciso XVII, referente à capacitação prevista na Recomendação CNJ n. 33/2010 e capacitou 23\nmagistrados.\nNúmero de magistrados: 81\nTotal de capacitados: 113\nPercentual de capacitados: 139,51%\nPontuação: 40 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XVIII",
+   "requisito": "Capacitação de facilitadores(as) para programas voltados à reflexão e sensibilização de autores de violência doméstica e familiar contra a mulher",
+   "alinea": null,
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XIX",
+   "requisito": "Estruturação de juizados de violência doméstica e familiar contra a mulher e de unidades judiciárias especializadas em crimes contra a criança e adolescente",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)\n9\nTribunal de Justiça do Estado do Acre\nJustificativa\nlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XX",
+   "requisito": "Redução das desigualdades e inclusão social no mercado de trabalho de mulheres integrantes de grupos vulneráveis",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)    - Houve edital de contratação com menos de 25 vagas.\n(a.1) Total de mulheres terceirizadas vítimas de violência física, moral, patrimonial, psicológica ou sexual, em razão do gênero, no contexto doméstico e familiar contratadas\nno período de referência: 6\n(a.2) Total de mulheres terceirizadas trans e travestis contratadas no período de referência: 0\n(a.3) Total de mulheres terceirizadas migrantes e refugiadas contratadas no período de referência: 1\n(a.4) Total de mulheres terceirizadas em situação de rua contratadas no período de referência: 0\n(a.5) Total de mulheres terceirizadas egressas do sistema prisional contratadas no período de referência: 0\n(a.6) Total de mulheres terceirizadas indígenas, campesinas e quilombolas contratadas no período de referência: 2\n(b.1) Total de homens e mulheres terceirizados(as) contratados(as) no período de referência: 121\n(b.2) Total de homens e mulheres terceirizados(as) contratados(as) por editais que tiveram menos de 25 vagas: 6\n(b.3) Total de homens e mulheres terceirizados(as) contratados(as) por editais com indisponibilidade de mão de obra com a qualificação necessária para atendimento do\nobjeto contratual: 0\nPercentual de a): 5,22%\nPercentual de b): 7,83%\nPontuação a): 10 pontos.\nPontuação b): 10 pontos.\n10\nTribunal de Justiça do Estado do Acre\nJustificativa\nlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XXI",
+   "requisito": "Ações voltadas à aposentadoria de magistrados(as)",
+   "alinea": null,
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XXII",
+   "requisito": "Protocolo Integrado de Prevenção e Medidas de Segurança voltado ao Enfrentamento da Violência Doméstica e Familiar contra a Mulher praticada em Face de Magistradas e Servidoras",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XXIII",
+   "requisito": "Aumentar o número de eleitores com indicação de deficiência no Cadastro Eleitoral",
+   "alinea": null,
+   "maximo": 0.0,
+   "pontuacao": 0.0,
+   "comentario": "Não se aplica.",
+   "atingido": "N/A"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XXIV",
+   "requisito": "Destinação ambientalmente adequada de material de eleições",
+   "alinea": null,
+   "maximo": 0.0,
+   "pontuacao": 0.0,
+   "comentario": "Não se aplica. \n11\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "N/A"
+  },
+  {
+   "eixo": "Governança",
+   "artigo_inciso": "Art. 9º, XXV",
+   "requisito": "Política Judiciária Nacional para a Primeira Infância e estruturação de varas de Infância e Juventude",
+   "alinea": null,
+   "maximo": 40.0,
+   "pontuacao": 40.0,
+   "comentario": "(100%)\nEixo Produtividade",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, I",
+   "requisito": "Alcança os melhores índices no IPC-Jus",
+   "alinea": null,
+   "maximo": 90.0,
+   "pontuacao": 0.0,
+   "comentario": "O IPC-Jus do tribunal é menor que 70% (62%), logo recebe 0 pontos.\n(0%)",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, II",
+   "requisito": "Reduzir a Taxa de Congestionamento líquida",
+   "alinea": null,
+   "maximo": 50.0,
+   "pontuacao": 50.0,
+   "comentario": "A taxa de congestionamento líquida é igual a 45,7% e a variação observada foi de -14,89 pontos percentuais. Logo, a pontuação do tribunal é igual a 50 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, III",
+   "requisito": "Tempo médio de duração dos processos pendentes",
+   "alinea": null,
+   "maximo": 50.0,
+   "pontuacao": 35.0,
+   "comentario": "O tempo médio de duração dos processos pendentes líquidos foi de 518,522 dias, valor entre 501 e 700 dias. Logo, o tribunal TJAC recebeu a pontuação de 35 pontos.\n(70%)",
+   "atingido": "70%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IV",
+   "requisito": "Índice de Conciliação. Alíne",
+   "alinea": "a)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "O total de audiências de conciliação e mediação realizadas na fase pré-processual e na fase de conhecimento, em relação à soma de procedimentos pré-processuais\n(100%)   recebidos e de casos novos de conhecimento não criminais é igual a 48,1%, valor maior ou igual que 30%, logo a pontuação do tribunal é de 10 pontos.\n12\nTribunal de Justiça do Estado do Acre\nJustificativa\na       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IV",
+   "requisito": "Índice de Conciliação",
+   "alinea": "b)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "O total de processos com sentenças e decisões terminativas homologatórias de acordo, em relação ao total de processos com sentenças e decisões terminativas,\n(100%)    considerando os processos de conhecimento não criminais de primeiro grau e juizados especiais é igual a 22%, valor maior ou igual que 17%, logo a pontuação do tribunal\né de 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IV",
+   "requisito": "Índice de Conciliação",
+   "alinea": "c)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "O total de processos com sentenças e decisões terminativas homologatórias de acordo, em relação ao total de processos com sentenças e decisões terminativas,\n(0%)     considerando os processos de conhecimento não criminais de segundo grau e de turmas recursais é 1%, valor menor que 1.2%, logo a pontuação do tribunal é de 0\npontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IV",
+   "requisito": "Índice de Conciliação",
+   "alinea": "d)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "O total de processos com sentenças de execução de títulos executivos extrajudiciais não fiscais homologatórias de acordo, em relação ao total de processos com\n(0%)     sentenças de execução de títulos executivos extrajudiciais não fiscais é igual a 29,2%, valor menor que 30%, logo a pontuação do tribunal é de 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IV",
+   "requisito": "Índice de Conciliação",
+   "alinea": "e)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "O total de processos não criminais com sentenças em execução judicial ou em cumprimento de sentença homologatórias de acordo, em relação ao total de processos não\n(0%)     criminais com sentenças em execução judicial ou em cumprimento de sentença é igual a 11,9%, valor menor que 13%, logo a pontuação do tribunal é de 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, V",
+   "requisito": "Metas Nacionais",
+   "alinea": null,
+   "maximo": 110.0,
+   "pontuacao": 110.0,
+   "comentario": "• Meta 1: Cumprimento de 173,8%, logo a pontuação é de 20 pontos.\n(100%)    • Meta 2: Cumprimento de 117,8%, logo a pontuação é de 20 pontos.\n• Meta 3: Cumprimento de 100,5%, logo a pontuação é de 10 pontos.\n• Meta 4: Cumprimento de 143,6%, logo a pontuação é de 10 pontos.\n• Meta 5: Cumprimento de 123,4%, logo a pontuação é de 10 pontos.\n• Meta 8: Cumprimento de 152,1%, logo a pontuação é de 10 pontos.\n• Meta 9: Cumprimento de 100%, logo a pontuação é de 10 pontos.\n• Meta 10: Cumprimento de 280,3%, logo a pontuação é de 10 pontos.\n• Meta 11: Cumprimento de 113,2%, logo a pontuação é de 10 pontos.\nDiante disso, a pontuação final do tribunal é de 110 pontos, do total de 110 pontos.\n13\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, VI",
+   "requisito": "Julgar os processos antigos",
+   "alinea": null,
+   "maximo": 50.0,
+   "pontuacao": 50.0,
+   "comentario": "Os processos ingressados até o ano de 2021 representam 13,4% dos casos pendentes líquidos, percentual inferior a 20%. Logo, o tribunal TJAC recebeu a pontuação de\n(100%)       50 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, VII",
+   "requisito": "Julgamento dos casos de violência doméstica e familiar contra a mulher e medidas protetivas de urgência",
+   "alinea": "a)",
+   "maximo": 20.0,
+   "pontuacao": 10.0,
+   "comentario": "O tempo médio decorrido entre a data do início da ação e a data do julgamento de mérito nos processos de violência doméstica e familiar contra a mulher foi de 506 dias,\n(50%)        valor entre 301 e 600 dias. Logo, o tribunal TJAC recebeu a pontuação de 10 pontos.",
+   "atingido": "50%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, VII",
+   "requisito": "Julgamento dos casos de violência doméstica e familiar contra a mulher e medidas protetivas de urgência",
+   "alinea": "b)",
+   "maximo": 20.0,
+   "pontuacao": 10.0,
+   "comentario": "O tempo médio decorrido entre a data do início da ação e a data do julgamento de mérito nos processos de feminicídio foi de 487 dias, valor entre 301 e 600 dias. Logo, o\n(50%)        tribunal TJAC recebeu a pontuação de 10 pontos.",
+   "atingido": "50%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, VII",
+   "requisito": "Julgamento dos casos de violência doméstica e familiar contra a mulher e medidas protetivas de urgência",
+   "alinea": "c)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O tempo médio decorrido entre a data do recebimento/ajuizamento e a data da primeira concessão ou denegação da medida protetiva, nos processos de violência\n(100%)       doméstica das classes de medidas protetivas de urgência foi de 1 dia, valor abaixo de 2 dias. Logo, o tribunal TJAC recebeu a pontuação de 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, VIII",
+   "requisito": "Celeridade processual no julgamento das Ações de Judicialização da Saúde",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 10.0,
+   "comentario": "O tempo médio decorrido entre a data do início da ação e o julgamento de mérito nos processos de judicialização da saúde foi de 299 dias, valor entre 251 e 350 dias.\n(50%)        Logo, o tribunal TJAC recebeu a pontuação de 10 pontos.",
+   "atingido": "50%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, IX",
+   "requisito": "Celeridade processual no julgamento das Ações de Direito Assistencial",
+   "alinea": null,
+   "maximo": 0.0,
+   "pontuacao": 0.0,
+   "comentario": "Não se aplica.",
+   "atingido": "N/A"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, X",
+   "requisito": "Adoção e Acolhimento",
+   "alinea": "a)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "a) Total de acolhimentos iniciados antes de 30/04/2024: 57\n(100%)       Total de acolhimentos com reavaliação nos 90 dias subsequentes: 56\nPorcentagem de acolhimentos com reavaliação nos 90 dias subsequentes: 98%\nPontuação a): 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, X",
+   "requisito": "Adoção e Acolhimento",
+   "alinea": "b.1)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "b.1) Total de processos de adoção no SNA em 31/7: 16\n(100%)       Total de processos de adoção do SNA que tramitam há 240 dias ou menos, considerando 31/07: 16\nPorcentagem de adoções que tramitam há 240 dias ou menos: 100%\nPontuação b.1: 10 pontos.\n14\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, X",
+   "requisito": "Adoção e Acolhimento",
+   "alinea": "b.2)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "b.2) Total de processos de destituição do SNA em 31/7: 15\n(100%)    Total de processos de destituição do SNA que tramitam há 120 dias ou menos, considerando 31/7: 15\nPorcentagem de processos de destituição que tramitam há 120 dias ou menos: 100%\nPontuação b.2: 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, X",
+   "requisito": "Adoção e Acolhimento",
+   "alinea": "c)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "c) Total de de acolhidos há mais de 30 dias, considerando 31/07: 88\n(100%)    Total de acolhidos há mais de 30 dias com CPF, considerando 31/07: 0\nPorcentagem de acolhidos há mais de 30 dias com CPF: 100%\nPontuação: 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XI",
+   "requisito": "Celeridade processual na tramitação das Ações Penais",
+   "alinea": "a)",
+   "maximo": 20.0,
+   "pontuacao": 10.0,
+   "comentario": "O tempo médio dos processos pendentes líquidos foi de 807 dias, valor entre 701 e 1100 dias. Logo, o tribunal TJAC recebeu a pontuação de 10 pontos.\n(50%)",
+   "atingido": "50%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XI",
+   "requisito": "Celeridade processual na tramitação das Ações Penais",
+   "alinea": "b)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O tempo médio decorrido entre a data do início da ação penal e o julgamento com resolução de mérito nos processos de ação penal de competência do júri foi de 1070\n(100%)    dias, valor abaixo de 1500 dias. Logo, o tribunal TJAC recebeu a pontuação de 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XII",
+   "requisito": "Julgamento de IRDR ou IAC",
+   "alinea": null,
+   "maximo": 15.0,
+   "pontuacao": 10.0,
+   "comentario": "Quantidade de IAC's julgados entre 01/08/2023 e 31/07/2024: 1\nQuantidade de IRDR's julgados entre 01/08/2023 e 31/07/2024: 1\nLogo, o tribunal pontua em 10 pontos.",
+   "atingido": "67%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XIII",
+   "requisito": "Unidades judiciárias com Índice de Atendimento à Demanda (IAD) acima de 100%",
+   "alinea": "a)",
+   "maximo": 30.0,
+   "pontuacao": 21.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\n(70%)     O percentual de unidades judiciárias de primeiro grau com IAD superior a 100% é 70,4%. Logo, a pontuação do tribunal é igual a 21 pontos.\n[Resposta ao recurso apresentado]:\nO órgão contesta o critério de avaliação, por considerar varas de plantão no cálculo do IAD. Contudo, as varas de plantão são unidades judiciárias e, portanto, abrangidas\nno requisito estabelecido no art. 10, XIII da Portaria CNJ n. 353/2023. Ademais, conforme art. 16 da Portaria CNJ 353/2023, o prazo para contestação dos critérios de\navaliação terminou em 31 de janeiro de 2024.\n\"Art. 16. Os tribunais terão até 31 de janeiro de 2024 para propor impugnação ao edital, conforme prevê o inciso I do art. 15, mediante envio de formulário eletrônico a ser\ndisponibilizado pelo CNJ e de ofício do(a) presidente do tribunal direcionado ao(à) presidente da Comissão Avaliadora, encaminhado para o e-mail\npremiocnjdequalidade@cnj.jus.br.\"\nQuanto ao processamento, informamos que todos os dados enviados até o prazo estipulado na portaria foram considerados. É possível verificar que ainda constam varas",
+   "atingido": "70%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XIII",
+   "requisito": "Unidades judiciárias com Índice de Atendimento à Demanda (IAD) acima de 100%",
+   "alinea": "b)",
+   "maximo": 20.0,
+   "pontuacao": 11.0,
+   "comentario": "de plantão node\nO percentual    Painel de Estatística\nunidades            (consulta\njudiciárias         em 29/10/2024).\nde segundo  grau com IAD igual ou superior a 100% é 52,9%. Logo, a pontuação do tribunal é igual a 11 pontos.\n(55%)\n15\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "55%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XIV",
+   "requisito": "Celeridade e julgamento de ações ambientais",
+   "alinea": "a)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O IAD nas ações ambientais é igual a 182,5%, valor superior ou igual a 100%. Logo, a pontuação do tribunal é igual a 20 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XIV",
+   "requisito": "Celeridade e julgamento de ações ambientais",
+   "alinea": "b)",
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O tribunal julgou 43,8% dos processos ambientais ingressados até 31/12/2020 e que não tinham sido julgados ou baixados até 31/07/2023, valor igual ou maior a 40%.\n(100%)     Logo, a pontuação do tribunal é igual a 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Produtividade",
+   "artigo_inciso": "Art. 10, XV",
+   "requisito": "Índice de Incidentes de Progressão de Regime vencidos no SEEU",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": -10.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\n(-33,3%)   JANEIRO: Quantidade de Incidentes: 31 | Quantidade de Processos: 20215 | Percentual de Incidentes Vencidos: 0,15%.\nFEVEREIRO: Quantidade de Incidentes: 112 | Quantidade de Processos: 20126 | Percentual de Incidentes Vencidos: 0,56%.\nMARÇO: Quantidade de Incidentes: 13 | Quantidade de Processos: 20136 | Percentual de Incidentes Vencidos: 0,06%.\nABRIL: Quantidade de Incidentes: 8 | Quantidade de Processos: 20083 | Percentual de Incidentes Vencidos: 0,04%.\nMAIO: Quantidade de Incidentes: 8 | Quantidade de Processos: 20035 | Percentual de Incidentes Vencidos: 0,04%.\nJUNHO: Quantidade de Incidentes: 5 | Quantidade de Processos: 20196 | Percentual de Incidentes Vencidos: 0,02%.\nJULHO: Quantidade de Incidentes: 1 | Quantidade de Processos: 20688 | Percentual de Incidentes Vencidos: 0%.\nMédia: 0,13% | Pontuação: -10 pontos.\n[Resposta ao recurso apresentado]:\nAssiste razão o recorrente quando afirma que a regra para o Prêmio de 2024 é bastante rígida, o que estaria em consonância com a própria natureza do processo em\nquestão, em que há previsão legal para que uma pessoa deve obter uma resposta do poder judiciário em determinada data, sendo este o objeto do art. 10, inciso XV da\nPortaria CNJ 353/2023.\nA rigidez estaria consubstanciada pelo fato que a lei não prevê a elasticidade desse direito, ela elege um fator matemático que deve ser seguido pelo magistrado\nresponsável pelo processo de execução de pena, devendo serem tomadas todas as medidas necessárias para o alcance da decisão até a data aprazada.\nLouvável a atuação do tribunal, que permitiu a redução dos índices gradativamente. Contudo, a portaria é clara ao estabelecer o critério de penalidade do art. 10, I: \"I –\npenalidade de 10 pontos quando o percentual estabelecido no critério do inciso XV, § 1º, estiver compreendido entre 0,1% e até 1,00% dos incidentes de progressão\nvencidos\".\nMesmo que se arredonde o valor de 0,13%, não se poderia enquadrar o critério como menor que 0,1% para fazer jus aos 30 pontos do requisito. Ademais, a fase de\nrecursos não pode ser utilizada para propor novos critérios de pontuação que levassem em consideração situações intermediárias.\nAssim, indefere-se o recurso, com manutenção da penalidade de 10 pontos aplicada.\nEixo Transparência\n16\nTribunal de Justiça do Estado do Acre\nJustificativa\nnea       Pontuação",
+   "atingido": "-33%"
+  },
+  {
+   "eixo": "Transparência",
+   "artigo_inciso": "Art. 11, I",
+   "requisito": "Ranking da Transparência",
+   "alinea": null,
+   "maximo": 100.0,
+   "pontuacao": 100.0,
+   "comentario": "Índice igual ou acima de 100% no Ranking da Transparência 2024 (100,6%), logo recebe 100 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Transparência",
+   "artigo_inciso": "Art. 11, II",
+   "requisito": "Atendimento ao cidadão- ouvidoria",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "O tribunal respondeu acima de 90% das demandas, com caráter resolutivo, em até 30 dias.\n(100%)    (recebidas: 41; respondidas: 41; percentual: 100,00%).\nEixo Dados e Tecnologia",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "a.1)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "99% dos registros estão com tipoAssuntoProcessual.codigoNacional e/ou tipoAssuntoLocal.codigoPaiNacional válidos que sejam folha (último nível) ou de nível 3 ou mais,\n(100%)    valor superior ou igual a 98%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "a.2)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "99% dos registros estão com tipoMovimentoNacional.codigoNacional e/ou tipoMovimentoLocal.codigoPaiNacional preenchidos, válidos e em último nível, valor superior ou\n(100%)    igual a 95%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "a.3)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "100% dos registros estão com movimentos que possuam complementos tabelados com os campos movimentoNacional.complemento e/ou movimentoLocal.complemento\n(100%)    preenchidos e em formato válido, no padrão do modelo XSD, valor superior ou igual a 90%. Logo, o tribunal recebe 10 pontos.\n17\nTribunal de Justiça do Estado do Acre\nJustificativa\ntuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "b.1)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "99% dos campos Pessoa.numeroDocumentoPrincipal estão preenchidos e em formato válido, em pessoa do polo ativo E PoloProcessual.polo, tipo igual AT: polo ativo\n(100%)   preenchido, valor superior ou igual a 95%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "b.2)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "97% dos campos Pessoa.numeroDocumentoPrincipal estão preenchidos e em formato válido, em pessoa do polo passivo PoloProcessual.polo, tipo igual PA: polo passivo\n(100%)   preenchido, valor superior ou igual a 95%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "b.3)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "94% dos campos advogado.tipoRepresentante, dos tipos tipoRepresentanteProcessual e modalidadeRepresentanteProcessual, estão preenchidos com uma das opções\n(100%)   válidas (“A” para advogado, “E” para escritório de advocacia, “M” para ministério público, “D” para defensoria pública e “P” para outros órgãos), valor inferior a 90%. Logo, o\ntribunal recebe 10 pontos.\n18\nTribunal de Justiça do Estado do Acre\nJustificativa\ntuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "b.4)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "92% dos campos advogado.inscricao de número de inscrição da OAB, dos tipos tipoRepresentanteProcessual e tipoCadastroOAB, estão preenchidos para os\n(100%)   tipoRepresentante=”A” (advogado), valor inferior a 90%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.1)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "99% dos movimentos de audiência (970 ou filhos) estão com complemento preenchido em formato válido, valor superior ou igual a 95%. Logo, o tribunal recebe 10 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.2)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "100% dos movimentos de remessa (123 ou 982) estão com complemento preenchido em formato válido, valor superior ou igual a 98%. Logo, o tribunal recebe 10 pontos.\n(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.3)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "93% dos movimentos 14739 (Evolução da Classe Processual), 14738 (Retificação de Classe Processual), 10966 (Mudança de Classe Processual), estão com\n(0%)    complemento preenchido em formato válido e com identificação das classes de acordo com as TPUs, valor inferior a 95%. Logo, o tribunal recebe 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.4)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "66% dos movimentos de suspensão estão com complemento preenchido em formato válido, e de acordo com os números dos temas existentes no BNP (ou BNPR),\n(0%)    instituído pela Resolução CNJ n. 444/2022, valor inferior a 95%. Logo, o tribunal recebe 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.5)",
+   "maximo": 5.0,
+   "pontuacao": 0.0,
+   "comentario": "78% dos movimentos de medidas protetivas de urgência (11423, 11424, 11426, 12476, 12479, 14733, 14681) estão com complemento tabelado preenchido em formato\n(0%)    válido, valor inferior a 95%. Logo, o tribunal recebe 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.6)",
+   "maximo": 5.0,
+   "pontuacao": 0.0,
+   "comentario": "81% das ações penais de competência do júri (classe 282) possuem assuntos da hierarquia 3369, valor inferior a 95%. Logo, o tribunal recebe 0 pontos.\n(0%)",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.7)",
+   "maximo": 5.0,
+   "pontuacao": 5.0,
+   "comentario": "96% dos movimentos de sessão do Tribunal do júri (movimento 313) estão com complemento preenchido e válido, valor superior ou igual a 95%. Logo, o tribunal recebe 5\n(100%)   pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.8)",
+   "maximo": 5.0,
+   "pontuacao": 5.0,
+   "comentario": "99% das ações penais de competência do júri (classe 282) com informações do polo passivo, valor superior ou igual a 95%. Logo, o tribunal recebe 5 pontos.\n(100%)\n19\nTribunal de Justiça do Estado do Acre\nJustificativa\ntuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "c.9)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "80% dos movimentos da hierarquia 193 (julgamento), com o campo movimento.tipoResponsavelMovimento igual a 1 (magistrado) E com número do CPF válido e\n(0%)    preenchido no campo movimento.responsavelMovimento, dos tipos tipoMovimentoProcessual e tipoCadastroIdentificador, valor inferior a 90%. Logo, o tribunal recebe 0\npontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.1)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "95% dos movimentos preenchidos com a classe processual correspondente na data da movimentação com o campo movimento.classeProcessual preenchido e em\n(100%)   formato válido, valor superior ou igual a 90%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.2)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "100% dos movimentos preenchidos com o órgão julgador correspondente na data da movimentação, com o campo movimento.orgaoJulgador.codigoOrgao preenchido e\n(100%)   em formato válido, valor superior ou igual a 90%. Logo, o tribunal recebe 10 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.3)",
+   "maximo": 5.0,
+   "pontuacao": 0.0,
+   "comentario": "0% dos movimentos preenchidos com o órgão julgador colegiado correspondente na data da movimentação, com o campo\n(0%)    movimento.orgaoJulgadorColegiado.codigoOrgao em formato válido, observadas, inclusive, as classificações de órgãos colegiados existentes no MPM e a abrangência do\ntribunal, valor inferior a 90%. Logo, o tribunal recebe 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.4)",
+   "maximo": 5.0,
+   "pontuacao": 5.0,
+   "comentario": "100% dos registros com o campo dadosBasicos.juizo100Digital preenchido, valor superior ou igual a 90%. Logo, o tribunal recebe 5 pontos.\n(100%)\n20\nTribunal de Justiça do Estado do Acre\nJustificativa\nea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.5)",
+   "maximo": 2.0,
+   "pontuacao": 0.0,
+   "comentario": "O tribunal não possui processos com preenchimento dos atributos: dadosBasicos.custasIniciais, dadosBasicos.custasRecursais ou dadosBasicos.custasFinais. Logo, o\n(0%)    tribunal recebe 0 pontos.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, I",
+   "requisito": "Datajud",
+   "alinea": "d.6)",
+   "maximo": 2.0,
+   "pontuacao": 2.0,
+   "comentario": "100% dos registros com o campo dadosBasicos.tipoPrioridade preenchido e em formato válido, quando dadosBasicos.pedidoPrioridade for assinalado como “True”, valor\n(100%)   superior ou igual a 90%. Logo, o tribunal recebe 2 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, II",
+   "requisito": "Módulo de Produtividade Mensal",
+   "alinea": null,
+   "maximo": 60.0,
+   "pontuacao": 60.0,
+   "comentario": "a) Percentual das serventias ativas com registro de inconsistência ou com ausência de informação no sistema MPM: 0% - 20 pontos.\n(100%)   b) Percentual de magistrados(as) com registro de inconsistência ou com ausência de informação no sistema MPM: 0% - 20 pontos.\nc) Percentual de servidores(as) com registro de inconsistência ou com ausência de informação no sistema MPM: 0% - 20 pontos.\n21\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, III",
+   "requisito": "DataJud por Unidade Judiciária",
+   "alinea": "a)",
+   "maximo": 10.0,
+   "pontuacao": 10.0,
+   "comentario": "Todas as unidades judiciárias possuem 100% dos registros com códigos classeProcessual válidos e que sejam folha (último nível). Logo, o tribunal recebe 10 pontos neste\n(100%)   item.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, III",
+   "requisito": "DataJud por Unidade",
+   "alinea": "b)",
+   "maximo": 10.0,
+   "pontuacao": 0.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\n(0%)    88% das unidades judiciárias possuem mais de 98% dos registros com tipoAssuntoProcessual.codigoNacional e/ou tipoAssuntoLocal.codigoPaiNacional válidos que sejam\nfolha (último nível) ou de nível 3 ou mais, valor inferior a 98%. Logo, o tribunal recebe 0 pontos neste item.\n[Resposta ao recurso apresentado]:\nO Tribunal alega que a correção de assuntos e unidades enviados 2 (dois) dias antes do termo final para as cargas não sobrescreveu o envio da base de dados,\nentretanto, analisando o processo 00005167420238010013, encaminhado pelo Tribunal, verificou-se que esse processo foi devidamente encaminhado no dia 06/07/2024\nna versão 1.1, sendo gravado com a chave TJAC_G1_00005167420238010013. No dia 26/08/2024 o Tribunal tentou excluir a chave\nTJAC_1268_G1_77856_00005167420238010013, que não existia mais, por já ter sido excluída no momento do envio na nova versão. Além disso, esse processo ainda\npermanece inconsistente mesmo no dia 08/11/2024, pois está informado com o assunto 4263 (Ação Penal), que é de segundo nível e, portanto, inconsistente. Diante disso,\nindefere-se o recurso.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, III",
+   "requisito": "DataJud por Unidade",
+   "alinea": "c.1)",
+   "maximo": 5.0,
+   "pontuacao": 5.0,
+   "comentario": "95% das unidades judiciárias possuem mais de 95% dos campos Pessoa.numeroDocumentoPrincipal preenchidos e em formato válido, em pessoa do polo ativo e\n(100%)   PoloProcessual.polo, tipo igual AT: polo ativo preenchido, valor superior ou igual a 95%. Logo, o tribunal recebe 5 pontos neste item.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, III",
+   "requisito": "DataJud por Unidade",
+   "alinea": "c.2)",
+   "maximo": 5.0,
+   "pontuacao": 0.0,
+   "comentario": "83% das unidades judiciárias possuem mais de 95% dos campos Pessoa.numeroDocumentoPrincipal preenchidos e em formato válido, em pessoa do polo passivo\n(0%)    PoloProcessual.polo, tipo igual PA: polo passivo preenchido, valor inferior a 95%. Logo, o tribunal recebe 0 pontos neste item.",
+   "atingido": "0%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, IV",
+   "requisito": "Tramitar as ações judiciais de forma Eletrônica",
+   "alinea": null,
+   "maximo": 50.0,
+   "pontuacao": 50.0,
+   "comentario": "O percentual de processos pendentes eletrônicos em relação ao total de processos pendentes no Datajud é igual 100%, valor superior a 99%. Logo, a pontuação do\n(100%)   tribunal é igual a 50 pontos.\n22\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, V",
+   "requisito": "Índice de Governança, Gestão e Infraestrutura em Tecnologia da Informação (iGov-TIC-JUD)",
+   "alinea": null,
+   "maximo": 60.0,
+   "pontuacao": 60.0,
+   "comentario": "a) O iGov-TIC-JUD 2024 do tribunal é 95,82 e está entre 90 e 100, classificando o tribunal no desempenho 'excelência'. Logo, recebe 30 pontos.\n(100%)   b) Servidores Efetivos - Especialidade TIC - lotados nas áreas de TIC (Conforme informações Item 17.1 do iGov-TIC-Jud): 50\nPergunta 13: Total de usuários internos que fazem uso dos recursos de TIC (TUlnt), segundo o Guia da ENTIC-JUD: 1493\nPergunta 14: Total de advogados, defensores ou procuradores registrados nas bases de dados de cada Tribunal. (TUExt), segundo o Guia da ENTIC-JUD: 5586\nAplicação Fórmula: Total de Usuários de Recursos de TIC (TURTIC), segundo o Guia da ENTIC-JUD: 2051,6\nMínimo necessário de profissionais do quadro permanente, conforme ENTIC-JUD: 60\nItem B - iGovTIC-JUD (%): 83,33%\nPontuação: 30 pontos.\n23\nMínimo necessário de profissionais do quadro permanente, conforme ENTIC-JUD: 60\nItem B - iGovTIC-JUD (%): 83,33%\nPontuação: 30 pontos.\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, VI",
+   "requisito": "Implantar Núcleo de Justiça 4.0",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 30.0,
+   "comentario": "O tribunal possuía 6 Núcleos de Justiça 4.0 em funcionamento em 31/7/2024.\n(100%)   Logo, o tribunal recebe 30 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, VII",
+   "requisito": "Implantar o Balcão Virtual",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "(100%)\n24\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, VIII",
+   "requisito": "Utilizar a integração com a Plataforma Digital do Poder Judiciário (PDPJ-BR)",
+   "alinea": null,
+   "maximo": 20.0,
+   "pontuacao": 20.0,
+   "comentario": "a) Considerando que o Painel não previu a divisão pelo coeficiente mensal e que a portaria não trouxe na fórmula a divisão por 12 meses, embora o texto deixasse explícito\n(100%)    que o regramento era a média mensal, e em face do grande volume de recursos recebidos, a comissão avaliadora deliberou por deduzir 30 pontos da base de cálculo, com\nretirada do requisito do item (a) da premiação.\nb) O tribunal possuía integração ativa ao serviço estruturante de notificações com 11 inscrições para recebimento de notificações ativas e que geraram efetivos envio em\nambiente de produção, logo recebe 20 pontos.",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, IX",
+   "requisito": "Implantar a Plataforma Codex",
+   "alinea": null,
+   "maximo": 115.0,
+   "pontuacao": 95.0,
+   "comentario": "[Comentário da Ficha Avaliativa Preliminar]:\na) A proporção de casos novos na plataforma Codex em relação ao DataJud é de 103,69%, logo recebe 25 pontos.\nb) A proporção de casos baixados na plataforma Codex em relação ao DataJud é de 83,4%, logo recebe 15 pontos.\nc) O percentual de registros de correlação entre os órgãos judiciais locais de primeira e segunda instância e aqueles cadastrados na tabela nacional de órgãos do sistema\nSCA Corporativo do CNJ, e que estejam cadastrados como unidades judiciárias no sistema MPM (tabela de–para) é de 98,78%, logo recebe 10 pontos.\nd) O percentual de processos eletrônicos carregados na plataforma Codex com classe processual válida e existente nas tabelas processuais unificadas, conforme a\nResolução CNJ nº 46/2007 é de 90,92%, logo recebe 10 pontos.\ne) A proporção de processos eletrônicos carregados na plataforma Codex com assuntos processuais válidos e existentes nas TPUs, conforme a Resolução CNJ n. 46/2007\né de 78,84%, logo recebe 0 pontos.\nf) A latência média de transmissão de metadados processuais entre a persistência no sistema de processo judicial e a comunicação à plataforma Codex é de 00:00:13,\nlogo recebe 35 pontos.\n[Resposta ao recurso apresentado]:\nO parecer do recurso impetrado pelo tribunal pode ser acessado no link https://cnjjusbr-\nmy.sharepoint.com/:w:/g/personal/dpj_cnj_jus_br/EZWaRubxPoRFlUHHVOXeNiQB3n05wRbTDqvFoeKkaY7PBw?e=BzuwHf. Diante disso, indefere-se o recurso.\n25\nTribunal de Justiça do Estado do Acre\nJustificativa\nAlínea       Pontuação",
+   "atingido": "83%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, X",
+   "requisito": "Implantar Pontos de Inclusão Digital (PID)",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 30.0,
+   "comentario": "(100%)",
+   "atingido": "100%"
+  },
+  {
+   "eixo": "Dados e Tecnologia",
+   "artigo_inciso": "Art. 12, XI",
+   "requisito": "Alimentar o BNMP com o total de pessoas privadas de liberdade",
+   "alinea": null,
+   "maximo": 30.0,
+   "pontuacao": 0.0,
+   "comentario": "JANEIRO: Presos no BNMP: 5923 | Presos SEAP/SEJU: 5618 | Diferença: 5,43%.\n(0%)       FEVEREIRO: Presos no BNMP: 5918 | Presos SEAP/SEJU: 5618 | Diferença: 5,34%.\nMARÇO: Presos no BNMP: 5917 | Presos SEAP/SEJU: 5618 | Diferença: 5,32%.\nABRIL: Presos no BNMP: 5884 | Presos SEAP/SEJU: 5563 | Diferença: 5,77%.\nMAIO: Presos no BNMP: 5860 | Presos SEAP/SEJU: 5590 | Diferença: 4,83%.\nJUNHO: Presos no BNMP: 5,721 | Presos SEAP/SEJU: 5,59 | Diferença: 2,34%.\nJULHO: Presos no BNMP: 5,63 | Presos SEAP/SEJU: 5,59 | Diferença: 0,72%.\nMédia: 4,25%. Pontuação: 0 pontos.\n1.719\n(81,51%)\n26",
+   "atingido": "0%"
+  }
+ ]
+}

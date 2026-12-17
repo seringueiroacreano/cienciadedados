@@ -28,16 +28,32 @@ A interface conversa com o servidor por um adaptador compatível com `supabase-j
 
 ## Edições (memória)
 
-| Edição | Situação | Conteúdo |
-|---|---|---|
-| 2025 | Memória (encerrada) | Vazia: os dados de 2025 não estavam no código recebido. Podem ser importados (ver abaixo). |
-| 2026 | Memória (encerrada) | **Resultado oficial do TJAC: Diamante, 2.085 de 2.375 pontos (87,79%).** São 96 itens com pontuação máxima, pontuação obtida e comentário do CNJ, extraídos da Ficha Avaliativa (`dados/ficha-avaliativa-tjac-2026.json`). |
-| 2027 | **Vigente** | 96 itens com estrutura **provisória**, copiada de 2026. É preciso conferir com a Portaria do Prêmio 2027. |
+| Edição | Situação | Conteúdo | Fonte |
+|---|---|---|---|
+| 2024 | Memória | Resultado do TJAC: **1.719 de 2.109 pontos (81,51%)**, em 94 itens | Ficha Avaliativa 2024 (Portaria CNJ 353/2023). Total conferido com o "Resultado Final" oficial. |
+| 2025 | Memória | Resultado do TJAC: **1.937,79 de 2.299 pontos (84,29%)**, em 93 itens | Ficha Avaliativa 2025. A ficha não traz o total oficial: a soma foi calculada item a item. |
+| 2026 | Memória | Resultado do TJAC: **Diamante, 2.085 de 2.375 pontos (87,79%)**, em 96 itens | Ficha Avaliativa 2026. Totais por eixo conferidos com a ficha. |
+| 2027 | **Vigente** | 56 requisitos, valendo **2.425 pontos** possíveis | Portaria Presidência CNJ nº 471/2025, Anexos V a VIII (incluídos pela Portaria nº 554/2026) |
+
+Os itens de memória trazem, para cada requisito, a pontuação máxima, a pontuação obtida, o percentual e o comentário do CNJ. Na planilha do Dashboard Detalhado, isso aparece na coluna "Valor" (passe o mouse para ver o comentário). Os dados extraídos estão em `dados/`, e os scripts que os geram em `frontend/scripts/`:
+
+- `extrair-ficha.py` lê a ficha de 2026;
+- `extrair-fichas-antigas.py` lê as fichas de 2024 e 2025;
+- `extrair-portaria-2027.py` lê os anexos da portaria;
+- `gerar-semente.mjs` gera `apps-script/SementesOficiais.gs`.
+
+**Unidades responsáveis em 2024 e 2025:** foram atribuídas pela semelhança do nome do requisito com 2026, e não pelo número do inciso, porque a numeração muda entre portarias. Requisitos que deixaram de existir (Centro de Inteligência, Balcão Virtual, BNMP etc.) aparecem como "Não mapeado".
+
+**Requisitos 2027:** em relação ao que foi cobrado do TJAC em 2026, mudam três incisos:
+
+- **9º X:** passa a valer 45 pontos. Em 2026 o TJAC teve alíneas "não aplicáveis", o que reduziu o máximo para 20.
+- **10 VIII:** é um requisito novo, sobre celeridade nas ações de direito assistencial (20 pontos).
+- **10 XII:** as ações ambientais passam de 40 para 45 pontos.
 
 - A edição é escolhida na barra lateral.
 - Edições encerradas ficam somente leitura para avaliadores. O administrador continua podendo registrar dados de memória nelas.
 - Ferramentas do editor do Apps Script:
-  - `definirEdicaoAtiva('2027', ['2025','2026'])`
+  - `definirEdicaoAtiva('2027', ['2024','2025','2026'])`
   - `copiarEstruturaEdicao('2027','2028')`
 
 ## Implantação na conta institucional
@@ -60,10 +76,12 @@ O administrador faz estes passos uma única vez, logado com **josue.silva@tjac.j
 4. **Instalar o banco:** no editor, abra `Instalacao.gs`, selecione `instalarSistema` e clique em **Executar**. Autorize as permissões. Essa função:
    - cria a planilha "BD - …" e a pasta "Arquivos - …" no seu Drive;
    - cria a conta do administrador com a senha 1234;
-   - carrega os itens de 2026 e 2027;
+   - carrega os resultados oficiais de 2024 a 2026 e os requisitos de 2027;
    - agenda os alertas diários de prazo para as 7h.
 5. **Publicar:** em **Implantar → Nova implantação → App da Web**, escolha "Executar como: **Eu**" e "Quem pode acessar: **Qualquer pessoa em tjac.jus.br**". O link gerado é o endereço do sistema.
 6. **Entrar e trocar a senha.** Em seguida, cadastre os usuários em **Usuários → Cadastro em lote**, com uma linha por pessoa no formato `email;Nome;UNIDADE`.
+
+**Se o sistema já estava instalado** com a versão anterior, publique o código novo (`clasp push`) e execute **`atualizarDadosOficiais()`** no editor. Essa função inclui a edição 2024, os resultados oficiais e as colunas novas. Ela também troca a estrutura provisória de 2027 pelos requisitos da portaria, mas só se ninguém tiver trabalhado nela ainda. Caso contrário, mantém o que existe e avisa no log.
 
 Para atualizar depois, rode `npm run build` em `frontend/`, depois `clasp push` em `apps-script/`, e por fim faça uma nova versão em **Implantar → Gerenciar implantações**.
 
@@ -99,6 +117,6 @@ Usuários não são importados: cadastre-os pelo **Cadastro em lote**. Os arquiv
 - **E-mails:** são enviados pela conta do administrador, com limite diário do Workspace (cerca de 1.500 por dia). A senha inicial **não** é enviada por e-mail.
 - **Assistente de IA:** fica desligado até que uma propriedade de script `GEMINI_API_KEY` seja configurada. Antes de ativar, avalie a política de IA e de proteção de dados do TJAC.
 - **Módulo "Externo"** (login de terceiros fora do domínio): foi removido, porque contraria o requisito de acesso exclusivo com conta institucional.
-- **Portaria do Prêmio 2027:** o site atos.cnj.jus.br recusou o acesso automatizado. Por isso a estrutura de 2027 é provisória e deve ser revisada pelo administrador, ou gerada a partir do PDF da portaria.
+- **Requisitos 2027:** a pontuação máxima foi extraída automaticamente dos anexos da portaria, que são tabelas em PDF com colunas que se misturam. A soma por eixo é coerente com 2026, mas vale uma conferência do administrador antes do uso oficial. A portaria permite ajustes nos anexos de 2027 (art. 1º, § 3º), e nesse caso basta atualizar `dados/requisitos-2027.json` e gerar as sementes de novo.
 
 `referencia-lovable/` guarda o código original das funções e migrações do Supabase, apenas para consulta.
