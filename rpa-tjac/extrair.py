@@ -365,7 +365,7 @@ def extract_assignments(browser):
     try:
         page.set_default_timeout(60000)
         page.goto(URL, wait_until="domcontentloaded")
-        page.get_by_role("button", name="Lotações", exact=True).click()
+        page.get_by_role("button", name="Lotações (Definitivo)", exact=True).click()
         heading = page.get_by_role("columnheader", name="Meses de Permanência", exact=True)
         heading.wait_for()
         source_version = page.get_by_text(re.compile(r"^Atualizado em:")).first.inner_text().strip()
