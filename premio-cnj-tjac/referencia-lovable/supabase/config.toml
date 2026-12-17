@@ -1,0 +1,13 @@
+project_id = "prqongzkxqocofjtlouc"
+
+[functions]
+  [functions.ai-assistant]
+    verify_jwt = false
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.rsvp-event]
+    verify_jwt = false
+  [functions.send-event-invites]
+    verify_jwt = false
+  [functions.send-update-reminder]
+    verify_jwt = false
