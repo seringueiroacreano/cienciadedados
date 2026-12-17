@@ -110,6 +110,7 @@ function semearItensPremio_(edicao) {
     return { numero: i.numero, eixo: i.eixo, artigo_inciso: i.artigo_inciso, requisito: i.requisito, alinea: i.alinea,
       setor_responsavel: i.setor_responsavel, valor_premio: i.valor_premio, status: i.status,
       pontuacao_obtida: i.pontuacao_obtida === undefined ? null : i.pontuacao_obtida,
+      pontuacao_maxima_cnj: i.pontuacao_obtida === undefined || i.pontuacao_obtida === null ? null : i.valor_premio,
       percentual_atingido: i.percentual_atingido || null, comentario_cnj: i.comentario_cnj || null };
   });
   Db.inserir('itens_premio', registros, { edicao: edicao, email: 'dados-oficiais' });

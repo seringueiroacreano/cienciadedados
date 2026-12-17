@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -116,11 +117,30 @@ export function createGasRuntime({ estadoArquivo, usuarioGoogle = '' } = {}) {
     createFolder: (n) => { const k = 'pasta-' + uuid(); estado.pastas[k] = { nome: n, pai: null }; return Pasta(k); },
     getFolderById: (id) => Pasta(id),
     getFileById: (id) => Arquivo(id),
+    getFilesByName: (n) => { const l = Object.keys(estado.arquivos).filter((k) => estado.arquivos[k].nome === n).map(Arquivo); let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] }; },
   };
 
   /* ── Utilities ── */
   function Blob(buf, mime, nome) {
-    return { _buf: buf, getBytes: () => Array.from(buf).map((b) => (b > 127 ? b - 256 : b)), getContentType: () => mime, getName: () => nome, getDataAsString: () => buf.toString('utf8') };
+    return { _buf: buf, getBytes: () => Array.from(buf).map((b) => (b > 127 ? b - 256 : b)), getContentType: () => mime, getName: () => nome,
+      getDataAsString: () => buf.toString('utf8'), setContentType(m) { mime = m; return this; } };
+  }
+  // Leitor de ZIP mínimo (diretório central + deflate), equivalente a Utilities.unzip.
+  function unzip(blob) {
+    const b = blob._buf; let fim = b.length - 22;
+    while (fim >= 0 && b.readUInt32LE(fim) !== 0x06054b50) fim--;
+    if (fim < 0) throw new Error('Arquivo não é ZIP');
+    const total = b.readUInt16LE(fim + 10); let p = b.readUInt32LE(fim + 16); const saida = [];
+    for (let i = 0; i < total; i++) {
+      const metodo = b.readUInt16LE(p + 10), tamC = b.readUInt32LE(p + 20), nLen = b.readUInt16LE(p + 28),
+        xLen = b.readUInt16LE(p + 30), cLen = b.readUInt16LE(p + 32), off = b.readUInt32LE(p + 42);
+      const nome = b.slice(p + 46, p + 46 + nLen).toString('utf8');
+      const ini = off + 30 + b.readUInt16LE(off + 26) + b.readUInt16LE(off + 28);
+      const dado = b.slice(ini, ini + tamC);
+      if (!nome.endsWith('/')) saida.push(Blob(metodo === 8 ? zlib.inflateRawSync(dado) : dado, 'application/octet-stream', nome));
+      p += 46 + nLen + xLen + cLen;
+    }
+    return saida;
   }
   const Utilities = {
     DigestAlgorithm: { SHA_256: 'sha256' },
@@ -133,6 +153,7 @@ export function createGasRuntime({ estadoArquivo, usuarioGoogle = '' } = {}) {
     sleep: () => {},
     formatDate: (d, tz, fmt) => new Intl.DateTimeFormat('pt-BR', { timeZone: tz, dateStyle: 'short', timeStyle: 'short' }).format(d),
     parseCsv: (txt, sep = ',') => txt.split(/\r?\n/).map((l) => l.split(sep)),
+    unzip,
   };
 
   const sandbox = {
@@ -189,6 +210,10 @@ export function createGasRuntime({ estadoArquivo, usuarioGoogle = '' } = {}) {
       for (const f of arquivos) vm.runInContext(fs.readFileSync(path.join(GAS_DIR, f), 'utf8'), ctx, { filename: f });
     },
     arquivo: (id) => estado.arquivos[id],
+    /** Coloca um arquivo na raiz do Drive emulado (para testes). */
+    colocarNoDrive(nome, buf, mime = 'application/zip') {
+      const k = 'arq-' + uuid(); estado.arquivos[k] = { nome, mime, base64: Buffer.from(buf).toString('base64'), pasta: null }; return k;
+    },
   };
   // Instala na primeira execução
   if (!estado.props.DB_ID) runtime.chamar('instalarSistema');

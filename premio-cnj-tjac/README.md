@@ -44,11 +44,12 @@ Os itens de memória trazem, para cada requisito, a pontuação máxima, a pontu
 
 **Unidades responsáveis em 2024 e 2025:** foram atribuídas pela semelhança do nome do requisito com 2026, e não pelo número do inciso, porque a numeração muda entre portarias. Requisitos que deixaram de existir (Centro de Inteligência, Balcão Virtual, BNMP etc.) aparecem como "Não mapeado".
 
-**Requisitos 2027:** em relação ao que foi cobrado do TJAC em 2026, mudam três incisos:
+**Requisitos 2027:** em relação à portaria de 2026 (2.400 pontos possíveis), mudam dois incisos, e o total vai a 2.425:
 
-- **9º X:** passa a valer 45 pontos. Em 2026 o TJAC teve alíneas "não aplicáveis", o que reduziu o máximo para 20.
 - **10 VIII:** é um requisito novo, sobre celeridade nas ações de direito assistencial (20 pontos).
 - **10 XII:** as ações ambientais passam de 40 para 45 pontos.
+
+O 9º X (Participação Feminina) já valia 45 pontos em 2026. Na ficha do TJAC, as alíneas a), b) e d) foram consideradas "não se aplica", e por isso o máximo aplicável caiu para 20. Essa é a diferença entre os 2.400 pontos da portaria e os 2.375 da ficha.
 
 - A edição é escolhida na barra lateral.
 - Edições encerradas ficam somente leitura para avaliadores. O administrador continua podendo registrar dados de memória nelas.
@@ -97,18 +98,29 @@ npm run build                   # gera ../apps-script/Index.html
 
 O emulador (`scripts/gas-emulator-plugin.mjs`) executa os próprios arquivos `.gs` com versões em memória de Planilha, Drive e Cache. O estado é salvo em `.gas-emulador/` (fora do Git). Os scripts de dados são:
 
-- `scripts/gerar-semente.mjs`: gera `SementeItens.gs` e `SementeResultado2026.gs`;
+- `scripts/gerar-semente.mjs`: gera `SementeItens.gs` e `SementesOficiais.gs`;
 - `scripts/extrair-ficha.py`: lê a Ficha Avaliativa a partir de um PDF convertido com `pdftotext -layout`.
 
 ## Importar dados do sistema antigo
 
-O código recebido **não contém os registros** do Supabase: ações, evidências, indicadores, agenda e arquivos.
+O sistema anterior (Lovable/Supabase) foi exportado num ZIP, `sistema-cnj-dados.zip`, com as tabelas em CSV e os anexos. **Esse ZIP tem dados institucionais e pessoais e não deve ser colocado neste repositório.**
 
-1. No Supabase/Lovable, exporte cada tabela como CSV, com o nome do arquivo igual ao da tabela (por exemplo, `acoes.csv`).
-2. Coloque os CSVs numa pasta do Drive.
-3. No editor, execute `importarCsvDoDrive('ID_DA_PASTA', '2026')`.
+1. Envie o ZIP, sem descompactar, para o seu Drive institucional.
+2. No editor do Apps Script, execute **`importarDadosLegados`**.
+3. Confira o relatório no registro de execução. Se executar de novo, nada é duplicado.
 
-Usuários não são importados: cadastre-os pelo **Cadastro em lote**. Os arquivos anexados precisam ser reenviados ou copiados para a pasta do sistema.
+O que a rotina faz:
+
+- **Tabelas:** ações, evidências, indicadores e itens do Prêmio entram na **edição 2026**, com os IDs originais. A agenda (eventos e convites) não tem edição. Os eventos passam a pertencer ao administrador, porque os autores do sistema antigo não existem aqui.
+- **Itens do Prêmio 2026:** os 96 itens semeados a partir da ficha são **substituídos** pelos 290 itens de trabalho, com setores, status, observações e evidências. O resultado oficial do CNJ é anexado a cada item correspondente:
+  - quando o resultado é por alínea, vai para a linha com o mesmo código (a.1, b.2…) ou, se ela não existir, para a alínea-mãe;
+  - quando o resultado é do inciso inteiro, vai para a primeira linha do inciso, com o máximo oficial em `pontuacao_maxima_cnj` (por exemplo, "65 de 85" no 9º I).
+
+  Os totais conferem: 2.085 pontos obtidos de 2.375 aplicáveis.
+- **Proteção:** se algum item de 2026 já tiver sido alterado neste sistema, a importação para e não grava nada. Para forçar a substituição, use `importarDadosLegadosSubstituindoItens`.
+- **Anexos:** os arquivos vão para `evidencias/2026` no Drive, com os mesmos caminhos lógicos, e os links dos registros continuam funcionando. Arquivos sem registro vinculado ficam em `evidencias/2026/sem-vinculo`.
+
+Usuários, perfis e configurações não vêm no pacote: cadastre as pessoas pelo **Cadastro em lote**. Para CSVs avulsos, continua disponível `importarCsvDoDrive('ID_DA_PASTA', '2026')`.
 
 ## Limitações e riscos
 

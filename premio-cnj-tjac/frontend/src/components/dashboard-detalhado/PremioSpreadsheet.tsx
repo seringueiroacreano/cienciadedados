@@ -46,6 +46,7 @@ interface ItemPremio {
   alinea: string | null;
   valor_premio: number;
   pontuacao_obtida?: number | null;
+  pontuacao_maxima_cnj?: number | null;
   percentual_atingido?: string | null;
   comentario_cnj?: string | null;
   status: string;
@@ -433,12 +434,12 @@ export function PremioSpreadsheet({ selectedUnidade, isAdmin }: Props) {
                       {item.pontuacao_obtida !== null && item.pontuacao_obtida !== undefined ? (
                         <span
                           className="flex flex-col items-center leading-tight cursor-help"
-                          title={`Resultado oficial CNJ: ${item.pontuacao_obtida} de ${item.valor_premio} pontos (${item.percentual_atingido || ''})${item.comentario_cnj ? '\n\n' + item.comentario_cnj : ''}`}
+                          title={`Resultado oficial CNJ: ${item.pontuacao_obtida} de ${item.pontuacao_maxima_cnj ?? item.valor_premio} pontos (${item.percentual_atingido || ''})${item.comentario_cnj ? '\n\n' + item.comentario_cnj : ''}`}
                         >
-                          <span className={cn('font-bold text-xs sm:text-sm', item.pontuacao_obtida >= item.valor_premio ? 'text-status-success' : item.pontuacao_obtida > 0 ? 'text-status-warning' : 'text-status-danger')}>
+                          <span className={cn('font-bold text-xs sm:text-sm', item.pontuacao_obtida >= (item.pontuacao_maxima_cnj ?? item.valor_premio) ? 'text-status-success' : item.pontuacao_obtida > 0 ? 'text-status-warning' : 'text-status-danger')}>
                             {item.pontuacao_obtida}
                           </span>
-                          <span className="text-[9px] text-muted-foreground">de {item.valor_premio}</span>
+                          <span className="text-[9px] text-muted-foreground">de {item.pontuacao_maxima_cnj ?? item.valor_premio}</span>
                         </span>
                       ) : (
                         <span className="font-bold text-xs sm:text-sm text-primary">

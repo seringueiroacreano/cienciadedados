@@ -66,7 +66,8 @@ var SCHEMA = {
       id: 'id', numero: 'int', setor_responsavel: 'text', eixo: 'text', artigo_inciso: 'text', requisito: 'text',
       art_requisito: 'text', alinea: 'text', valor_premio: 'num', status: 'text', observacoes: 'text',
       evidencia_nome: 'text', evidencia_url: 'text', evidencia_link: 'text', evidencia_validada: 'bool',
-      evidencia_validada_em: 'ts', pontuacao_obtida: 'num', percentual_atingido: 'text', comentario_cnj: 'text',
+      evidencia_validada_em: 'ts', pontuacao_obtida: 'num', pontuacao_maxima_cnj: 'num', percentual_atingido: 'text',
+      comentario_cnj: 'text',
       created_at: 'ts', updated_at: 'ts'
     },
     defaults: { status: 'pendente', valor_premio: 0, evidencia_validada: false }
@@ -185,7 +186,7 @@ var REGRAS = {
   itens_premio:            { read: 'all', insert: 'admin', update: 'fill', del: 'admin',
                              protect: ['status', 'evidencia_validada', 'evidencia_validada_em', 'valor_premio', 'numero',
                                        'eixo', 'artigo_inciso', 'requisito', 'art_requisito', 'alinea', 'setor_responsavel',
-                                       'pontuacao_obtida', 'percentual_atingido', 'comentario_cnj'] },
+                                       'pontuacao_obtida', 'pontuacao_maxima_cnj', 'percentual_atingido', 'comentario_cnj'] },
   cnj_submissions:         { read: 'all', insert: 'all', update: 'own', del: 'admin' },
   cnj_submission_versions: { read: 'all', insert: 'all', update: 'admin', del: 'admin' },
   cnj_documentos:          { read: 'all', insert: 'all', update: 'own', del: 'own' },

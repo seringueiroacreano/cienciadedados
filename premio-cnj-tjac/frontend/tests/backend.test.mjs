@@ -1,6 +1,7 @@
 // Teste de integração do backend Apps Script executado no emulador local.
 // Uso: node tests/backend.test.mjs
 import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
 import { createGasRuntime } from '../scripts/gas-emulator-plugin.mjs';
 
 const rt = createGasRuntime({});
@@ -155,5 +156,85 @@ t('token inválido → SESSION_EXPIRED', () => {
 t('auditoria registrada', () => {
   const aud = rt.estado().planilhas[rt.estado().props.DB_ID].abas.find((a) => a.nome === '_auditoria');
   assert.ok(aud.linhas.length > 5);
+});
+
+/* ── Importação do sistema anterior (ZIP sintético, sem dados reais) ── */
+function montarZip(arquivos) {
+  const partes = [], central = []; let off = 0;
+  for (const [nome, conteudo] of Object.entries(arquivos)) {
+    const dado = Buffer.from(conteudo), n = Buffer.from(nome), crc = zlib.crc32(dado);
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt32LE(crc, 14);
+    h.writeUInt32LE(dado.length, 18); h.writeUInt32LE(dado.length, 22); h.writeUInt16LE(n.length, 26);
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 6); c.writeUInt32LE(crc, 16);
+    c.writeUInt32LE(dado.length, 20); c.writeUInt32LE(dado.length, 24); c.writeUInt16LE(n.length, 28); c.writeUInt32LE(off, 42);
+    partes.push(h, n, dado); central.push(c, n); off += 30 + n.length + dado.length;
+  }
+  const cd = Buffer.concat(central), e = Buffer.alloc(22);
+  e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(Object.keys(arquivos).length, 8); e.writeUInt16LE(Object.keys(arquivos).length, 10);
+  e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
+  return Buffer.concat([...partes, cd, e]);
+}
+const CAB_ITENS = 'id,numero,setor_responsavel,eixo,artigo_inciso,requisito,art_requisito,alinea,valor_premio,status,observacoes,created_at,updated_at,evidencia_nome,evidencia_url,evidencia_link,evidencia_validada,evidencia_validada_em';
+const pacote = () => montarZip({
+  'dados-cnj/tabelas/acoes.csv': '\uFEFFid,eixo,criterio,subcriterio,descricao,unidade_responsavel,responsavel,prazo_inicial,prazo_final,status,percentual_execucao,observacoes,created_at,updated_at,artigo,requisito_atual\n' +
+    'a1,governanca,"Art. 9º, I",,"Ação com ""aspas"", vírgula\ne quebra de linha",SEGEP,Fulano,2026-03-01,2026-05-31,em_execucao,40,,2026-03-23 15:42:47.687145+00,2026-03-23 16:22:31.425862+00,"Art. 9º, I",Primeiro Grau\n',
+  'dados-cnj/tabelas/evidencias.csv': 'id,acao_id,nome_arquivo,tipo_arquivo,url,status,data_envio,responsavel,observacoes,created_at,artigo,requisito_atual,unidade_responsavel\n' +
+    'e1,a1,Portaria.pdf,PDF,a1/111-x.pdf,validada,2026-03-16 18:04:29+00,Fulano,,2026-03-16 18:04:29+00,,,\n',
+  'dados-cnj/tabelas/itens_premio.csv': CAB_ITENS + '\n' +
+    'i1,1,SEGEP,Governança,"Art. 9º, I",Primeiro Grau,,a) distribuição (20 pontos),20,concluido,"obs 1",2026-02-27 17:14:23+00,2026-06-01 10:00:00+00,Doc,premio/i1/222.pdf,,t,2026-06-02 10:00:00+00\n' +
+    'i2,2,SEGEP,Governança,"Art. 9º, I",Primeiro Grau,,b) orçamento (20 pontos),20,pendente,,2026-02-27 17:14:23+00,2026-02-27 17:14:23+00,,,,f,\n',
+  'dados-cnj/tabelas/agenda_events.csv': 'id,title,description,start_time,end_time,location,meeting_link,color,all_day,recurrence,reminder_minutes,created_by,created_at,updated_at\n' +
+    'ev1,Reunião,,2026-03-13 15:00:00+00,2026-03-13 16:00:00+00,Sala,,#3b82f6,f,,30,usuario-antigo,2026-03-11 19:43:42+00,2026-03-11 19:43:42+00\n',
+  'dados-cnj/tabelas/agenda_invites.csv': 'id,event_id,email,name,status,token,responded_at,created_at\ninv1,ev1,convidado@tjac.jus.br,Convidado,pendente,tok-1,,2026-03-10 04:51:07+00\n',
+  'dados-cnj/anexos/_indice_anexos.csv': 'arquivo_no_zip,nome_original,tabela_origem,id_registro,bytes,enviado_em\n' +
+    'a1/111-x.pdf,Portaria.pdf,evidencias,e1,7,2026-03-16\npremio/i1/222.pdf,,itens_premio,i1,7,2026-06-01\norfao/333-y.pdf,,sem registro vinculado,,7,2026-02-06\n',
+  'dados-cnj/anexos/a1/111-x.pdf': '%PDF-a1', 'dados-cnj/anexos/premio/i1/222.pdf': '%PDF-i1', 'dados-cnj/anexos/orfao/333-y.pdf': '%PDF-or',
+});
+t('importação do sistema anterior: tabelas, anexos e resultado oficial (2026)', () => {
+  const r3 = createGasRuntime({});
+  r3.colocarNoDrive('sistema-cnj-dados.zip', pacote());
+  const rel = r3.chamar('importarDadosLegados');
+  assert.match(rel, /acoes: 1 importado/);
+  assert.match(rel, /itens_premio: 2 importado/);
+  assert.match(rel, /anexos: 3 importado\(s\), 1 sem registro vinculado/);
+  assert.match(rel, /96 itens da base anterior substituídos/);
+  const call = (action, payload = {}, token = null, edicao = '2026') => JSON.parse(r3.chamar('api', JSON.stringify({ action, payload, token, edicao })));
+  const tk = call('auth.login', { email: ADMIN, password: '1234' }).data.token;
+  call('auth.changePassword', { currentPassword: '1234', password: 'Premio2026x' }, tk);
+  const itens = call('db', { table: 'itens_premio', op: 'select', order: [{ col: 'numero', asc: true }] }, tk).data;
+  assert.equal(itens.length, 2);
+  const [i1, i2] = itens.sort((a, b) => a.numero - b.numero);
+  assert.equal(i1.evidencia_validada, true);
+  assert.equal(i2.evidencia_validada, false);
+  assert.equal(i1.observacoes, 'obs 1');
+  // 9º I tem resultado só no inciso inteiro (65 de 85): vai para a primeira linha.
+  assert.equal(i1.pontuacao_obtida, 65);
+  assert.equal(i1.pontuacao_maxima_cnj, 85);
+  assert.match(i1.comentario_cnj, /inciso Art\. 9º, I completo/);
+  assert.equal(i2.pontuacao_obtida ?? null, null);
+  const acao = call('db', { table: 'acoes', op: 'select' }, tk).data[0];
+  assert.equal(acao.descricao, 'Ação com "aspas", vírgula\ne quebra de linha');
+  assert.equal(acao.created_at, '2026-03-23T15:42:47.687Z');
+  assert.equal(call('db', { table: 'acoes', op: 'select' }, tk, '2027').data.length, 0);
+  const ev = call('db', { table: 'agenda_events', op: 'select' }, tk).data[0];
+  assert.notEqual(ev.created_by, 'usuario-antigo');
+  assert.ok(call('storage.url', { bucket: 'evidencias', path: 'premio/i1/222.pdf' }, tk).data.url);
+  assert.ok(call('storage.url', { bucket: 'evidencias', path: 'a1/111-x.pdf' }, tk).data.url);
+  // Repetir não duplica
+  const rel2 = r3.chamar('importarDadosLegados');
+  assert.match(rel2, /acoes: 0 importado\(s\), 1 já existiam/);
+  assert.match(rel2, /anexos: 0 importado\(s\), 3 já existiam/);
+  assert.equal(call('db', { table: 'itens_premio', op: 'select' }, tk).data.length, 2);
+});
+t('importação recusa substituir itens 2026 já trabalhados neste sistema', () => {
+  const r4 = createGasRuntime({});
+  const call = (action, payload = {}, token = null, edicao = '2026') => JSON.parse(r4.chamar('api', JSON.stringify({ action, payload, token, edicao })));
+  const tk = call('auth.login', { email: ADMIN, password: '1234' }).data.token;
+  call('auth.changePassword', { currentPassword: '1234', password: 'Premio2026x' }, tk);
+  const um = call('db', { table: 'itens_premio', op: 'select', limit: 1 }, tk).data[0];
+  assert.equal(call('db', { table: 'itens_premio', op: 'update', values: { observacoes: 'trabalho novo' }, filters: [{ op: 'eq', col: 'id', value: um.id }] }, tk).error, null);
+  r4.colocarNoDrive('sistema-cnj-dados.zip', pacote());
+  assert.throws(() => r4.chamar('importarDadosLegados'), /Nada foi importado/);
+  assert.equal(call('db', { table: 'acoes', op: 'select' }, tk).data.length, 0);
 });
 console.log(`\n${ok} testes aprovados.`);

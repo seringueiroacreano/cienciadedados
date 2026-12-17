@@ -12,6 +12,7 @@ interface ItemPremio {
   eixo: string;
   valor_premio: number;
   pontuacao_obtida?: number | null;
+  pontuacao_maxima_cnj?: number | null;
   status: string;
 }
 
@@ -25,7 +26,7 @@ export function PremioKPIs({ selectedUnidade }: Props) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('itens_premio')
-        .select('id, numero, setor_responsavel, eixo, valor_premio, status, pontuacao_obtida')
+        .select('id, numero, setor_responsavel, eixo, valor_premio, status, pontuacao_obtida, pontuacao_maxima_cnj')
         .order('numero');
       if (error) throw error;
       return data as ItemPremio[];
@@ -40,10 +41,13 @@ export function PremioKPIs({ selectedUnidade }: Props) {
 
   const stats = useMemo(() => {
     const total = filtered.length;
-    const totalPontos = filtered.reduce((s, i) => s + (i.valor_premio || 0), 0);
     const concluidos = filtered.filter(i => i.status === 'concluido');
-    // Havendo resultado oficial do CNJ (edição encerrada), usa a pontuação obtida.
+    // Havendo resultado oficial do CNJ (edição encerrada), usa a pontuação obtida e o máximo aplicável ao TJAC.
     const temResultado = filtered.some(i => i.pontuacao_obtida !== null && i.pontuacao_obtida !== undefined);
+    const temMaximoCnj = filtered.some(i => i.pontuacao_maxima_cnj !== null && i.pontuacao_maxima_cnj !== undefined);
+    const totalPontos = temMaximoCnj
+      ? filtered.reduce((s, i) => s + (Number(i.pontuacao_maxima_cnj) || 0), 0)
+      : filtered.reduce((s, i) => s + (i.valor_premio || 0), 0);
     const pontosConquistados = temResultado
       ? filtered.reduce((s, i) => s + (Number(i.pontuacao_obtida) || 0), 0)
       : concluidos.reduce((s, i) => s + (i.valor_premio || 0), 0);
