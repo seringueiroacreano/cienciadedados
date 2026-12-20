@@ -72,3 +72,20 @@ ser testada com `pytest` sem abrir o navegador, e reaproveitada em notebooks.
 Veja `exercicios/TRILHA.md`. Para publicar, o caminho mais simples é o
 [Streamlit Community Cloud](https://streamlit.io/cloud), que lê direto do GitHub. Antes de
 publicar, confirme com a instituição se os dados podem ficar públicos.
+
+## Versão web (sem servidor)
+
+`web/construir.py` gera em `web/dist/` uma versão que roda o próprio Streamlit dentro
+do navegador, com o [stlite](https://github.com/whitphx/stlite) (Python via WebAssembly).
+Os arquivos `.py` e os JSON são copiados sem alteração.
+
+```bash
+python web/construir.py
+cd web/dist && python -m http.server 8000   # abra http://localhost:8000
+```
+
+Detalhes da hospedagem no claude.ai, que só serve alguns tipos de arquivo:
+- `.py`, `.toml` e `.json` vão com extensão `.txt` (dentro do navegador voltam ao nome original);
+- os pacotes que o stlite buscaria no PyPI (plotly e mais três) vão em base64 e são
+  descompactados direto na pasta de pacotes do Python;
+- um pequeno script no `web/modelo.html` troca URLs `data:` por `blob:`, que a página aceita.

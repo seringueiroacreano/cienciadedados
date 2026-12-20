@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prêmio CNJ de Qualidade — TJAC</title>
+<meta name="claude:search" content="Painel em Streamlit com o resultado de um tribunal no Prêmio CNJ de Qualidade, edições 2024 a 2026, e um simulador da edição 2027. Mostra indicadores, evolução por eixo, pontos não obtidos por requisito e uma tabela editável de expectativas. Também chamado de dashboard, painel de desempenho ou scorecard.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@__VERSAO__/build/stlite.css">
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif}
+  #carregando{padding:48px 24px;max-width:640px;margin:auto;color:#1A1A1A}
+  #carregando h1{font-size:32px;line-height:1.1;margin:0 0 12px}
+</style>
+</head>
+<body>
+<div id="raiz">
+  <div id="carregando">
+    <h1>Prêmio CNJ de Qualidade — TJAC</h1>
+    <p>Carregando o Python e o Streamlit no seu navegador. Na primeira vez leva de 20 a 60 segundos; depois fica em cache.</p>
+  </div>
+</div>
+<script>
+// A página publicada só aceita scripts e workers de blob: ou de endereços liberados,
+// nunca de URLs data:. O stlite embute o código do seu worker Python como data:;
+// este trecho converte essas URLs em blob: no momento em que são criadas.
+{
+  const cache = new Map();
+  const paraBlob = (texto) => {
+    if (!cache.has(texto)) {
+      const virgula = texto.indexOf(",");
+      const meta = texto.slice(5, virgula), corpo = texto.slice(virgula + 1);
+      const dados = meta.includes(";base64")
+        ? Uint8Array.from(atob(corpo), (c) => c.charCodeAt(0))
+        : decodeURIComponent(corpo);
+      cache.set(texto, URL.createObjectURL(new Blob([dados], { type: "text/javascript" })));
+    }
+    return cache.get(texto);
+  };
+  const ehScript = (u) => typeof u === "string" && /^data:(text|application)\/javascript/.test(u);
+  const URLOriginal = window.URL;
+  window.URL = class extends URLOriginal {
+    constructor(u, base) { const s = String(u); super(ehScript(s) ? paraBlob(s) : u, base); }
+  };
+  for (const nome of ["Worker", "SharedWorker"]) {
+    const Original = window[nome];
+    if (Original) window[nome] = class extends Original {
+      constructor(u, opcoes) { const s = String(u); super(ehScript(s) ? paraBlob(s) : u, opcoes); }
+    };
+  }
+}
+</script>
+<script type="module">
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@__VERSAO__/build/stlite.js";
+
+const arquivos = __ARQUIVOS__;
+const pacotes = __PACOTES__;  // nomes dos .whl (ver construir.py)
+const aviso = document.querySelector("#carregando p");
+
+// Cada pacote vem como texto base64; aqui volta a ser o .whl original (um zip),
+// que o stlite descompacta direto na pasta de pacotes do Python antes de iniciar.
+const arquivosZip = [];
+let feitos = 0;
+await Promise.all(pacotes.map(async (nome) => {
+  const texto = await (await fetch("./pacotes/" + nome + ".b64.txt")).text();
+  const binario = atob(texto);
+  const bytes = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+  arquivosZip.push({
+    url: URL.createObjectURL(new Blob([bytes], { type: "application/zip" })),
+    format: "zip",
+    options: { extractDir: "/lib/python3.14/site-packages" },
+  });
+  aviso.textContent = `Preparando pacotes (${++feitos} de ${pacotes.length})…`;
+}));
+aviso.textContent = "Carregando o Python e o Streamlit no seu navegador. Na primeira vez leva de 20 a 60 segundos.";
+
+mount(
+  {
+    requirements: ["plotly"],  // já descompactado acima: nada é baixado do PyPI
+    archives: arquivosZip,
+    entrypoint: "painel-streamlit/app.py",
+    files: arquivos,
+  },
+  document.getElementById("raiz"),
+);
+</script>
+</body>
+</html>
