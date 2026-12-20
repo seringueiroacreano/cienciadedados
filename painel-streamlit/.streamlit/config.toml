@@ -1,0 +1,14 @@
+# Tema do painel. Documentação: https://docs.streamlit.io/develop/api-reference/configuration/config.toml
+[theme]
+base = "light"
+primaryColor = "#1F4E79"          # azul institucional (destaque principal)
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F5F9"
+textColor = "#1A1A1A"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
