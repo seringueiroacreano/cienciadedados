@@ -1,0 +1,7 @@
+# Painel Streamlit — dependências mínimas
+streamlit>=1.68.0
+pandas>=2.1.0
+plotly>=5.18.0
+
+# Testes
+pytest>=8.0.0
